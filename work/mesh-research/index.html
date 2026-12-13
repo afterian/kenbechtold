@@ -980,6 +980,11 @@ body.leaving { opacity:0; transition:opacity .24s; }
 @media (min-width:561px) { .portfolio-shell .code input { font-size:inherit; letter-spacing:.32em; } }
 @media (max-width:900px) { .portfolio-shell .bar__links a:nth-child(n + 3) { display:none; } .portfolio-shell .foot__row nav { display:none; } }
 @media (max-width:560px) { .portfolio-shell .bar { gap:14px; } .portfolio-shell .bar__id span, .portfolio-shell .bar__links .l { display:none; } .portfolio-shell .bar__links .s { display:inline; } .portfolio-shell .bar__links { gap:14px; } .portfolio-shell .foot__row { flex-wrap:wrap; gap:18px; } }
+@media (max-width:560px) {
+  .portfolio-shell .cs__next { gap:12px; }
+  .portfolio-shell .cs__next strong { font-size:clamp(22px,7.2vw,36px); text-wrap:balance; }
+  .portfolio-shell .cs__next .media { width:min(28vw,120px); }
+}
 @media (prefers-reduced-motion:reduce) { .portfolio-shell *, .portfolio-shell *::before, .portfolio-shell *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 @media print { .portfolio-shell { display:none!important; } body { padding-top:0; } .plate { scroll-margin-top:0; } .progress { top:0; } }
 </style>
@@ -2003,9 +2008,9 @@ html.collection-embed { scroll-behavior:auto; }
 </main>
 <div class="portfolio-shell" id="portfolio-footer">
   <nav class="portfolio-return" aria-label="Portfolio navigation"><a href="../../">&#8592; All work</a></nav>
-  <a class="cs__next" data-next href="../deep-capture/">
-    <div><small class="mono">Next project</small><strong data-next-title>Deep Capture</strong></div>
-    <div data-next-media></div>
+  <a class="cs__next" data-next href="../deep-capture-image-edit/">
+    <div><small class="mono">Next project</small><strong data-next-title>Deep Capture / Image Edit</strong></div>
+    <div class="media media--frame" data-next-media><img src="../deep-capture-image-edit/media/cover.webp" loading="lazy" alt="Air Jordan 1 Mid in the finished blue and white colorway"></div>
   </a>
   <footer class="foot">
     <div class="foot__row">
