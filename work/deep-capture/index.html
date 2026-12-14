@@ -1705,49 +1705,6 @@ body[data-project="deep-capture"] .code input:focus-visible {
   body[data-project="deep-capture"] .bar__links { gap: 8px; }
   body[data-project="deep-capture"] .code__toggle { padding-inline: 7px; }
 }
-
-/* Frame the complete artwork and keep the finished stage inside the reading area. */
-#segmentation .dc-illustration {
-  position: relative;
-  width: min(100%, 65rem);
-  margin: 0 auto;
-}
-
-#segmentation .dc-illustration > img {
-  display: block;
-  aspect-ratio: 1180 / 785;
-  object-fit: contain;
-  background: #0a1011;
-  outline: 1px solid #ffffff1f;
-  outline-offset: -1px;
-}
-
-#segmentation .dc-illustration > figcaption { justify-content: center; text-align: center; }
-
-@media (min-width: 761px) and (min-height: 650px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #segmentation {
-    scroll-margin-top: calc(var(--bar) + var(--dc-nav-height) + 12px - var(--dc-section));
-  }
-
-  #segmentation .dc-beat-track .dc-illustration {
-    width: min(100%, 65rem, calc((100svh - var(--dc-pin-top) - 2 * var(--dc-pin-gap) - max(158px, 68px + 12svh)) * 1180 / 785));
-  }
-
-  .dc-sequence #segmentation .dc-beat-track .dc-illustration::after {
-    --dc-illustration-sweep: calc(var(--dc-move, 1) * 108% - 4%);
-    position: absolute;
-    inset: 0 0 auto;
-    aspect-ratio: 1180 / 785;
-    background: linear-gradient(90deg,
-      transparent calc(var(--dc-illustration-sweep) - 24px),
-      #b9fdd129 calc(var(--dc-illustration-sweep) - 1px),
-      #c5ffdb var(--dc-illustration-sweep),
-      transparent calc(var(--dc-illustration-sweep) + 1px));
-    opacity: .58;
-    pointer-events: none;
-    content: "";
-  }
-}
 </style>
   <style data-source="sequence.css?v=dc-20261213">/* The outlined handoff crosses behind the last illustrated studio beat. */
 .dc-handoff-ribbon {
@@ -3815,11 +3772,21 @@ body[data-project="deep-capture"] .cs { --dc-pin-gap: 12px; }
             <p class="dc-kicker mono">Part recognition</p>
             <h3 id="segmentation-title">Segmentation</h3>
           </div>
-          <p>Segmentation lets you select the heel, laces or outsole and inspect each part separately.</p>
+          <p>Colors identify individual parts of the same shoe, from the laces and leather panels to the sole.</p>
         </header>
-        <figure class="dc-illustration">
-          <img src="media/dc-20261213/segmentation.svg" alt="Side-view illustration of a shoe with leader lines identifying its laces, heel, and outsole" width="1180" height="785" loading="lazy" decoding="async">
-          <figcaption class="dc-caption mono"><span>Shoe segmentation / Illustration</span></figcaption>
+        <figure class="dc-jordan">
+          <figure class="dc-jordan-shot">
+            <img src="media/dc-20261213/jordan-photo.jpg" alt="Side photograph of a white Air Jordan high-top against black" width="1280" height="812" loading="lazy" decoding="async">
+            <figcaption><strong class="mono">Capture</strong> <span>White Air Jordan photograph</span></figcaption>
+          </figure>
+          <figure class="dc-jordan-shot">
+            <img src="media/dc-20261213/jordan-parts.jpg" alt="The same side view with red laces and separate colors for the panels, Swoosh and sole" width="1280" height="812" loading="lazy" decoding="async">
+            <figcaption><strong class="mono">SAM3 part map</strong> <span>Color labels on the source view</span></figcaption>
+          </figure>
+          <figure class="dc-jordan-shot">
+            <img src="media/dc-20261213/jordan-concept.jpg" alt="A studio-lit render of the high-top using the colors from the part map" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong class="mono">AI concept</strong> <span>AI recreation of the mapped shoe</span></figcaption>
+          </figure>
         </figure>
       </section>
 
