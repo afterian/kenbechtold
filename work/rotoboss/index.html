@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotoboss — Ken Bechtold</title>
+  <meta name="description" content="An illustrated making-of for Rotoboss, a rotoscoping desk I built inside Visualization Lab. Compare marks, follow the hatching and replay a drawing stroke by stroke.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2333ff99'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="rotoboss.css">
+</head>
+<body class="rb-page" id="top" data-project="rotoboss">
+  <header class="bar">
+    <a class="bar__id" href="../../"><b>Ken Bechtold</b><span>AI · 3D · Motion</span></a>
+    <nav class="bar__links" aria-label="Contact">
+      <a href="mailto:ken@afterthehomework.com"><span class="l">ken@afterthehomework.com</span><span class="s">Email</span></a>
+      <a href="../../cv/">CV <span aria-hidden="true">→</span></a>
+      <a href="https://www.linkedin.com/in/ken-bechtold-9ba5773">LinkedIn</a>
+    </nav>
+    <div class="code" data-code>
+      <button type="button" class="code__toggle" data-code-toggle>Have a code?</button>
+      <form autocomplete="off"><input maxlength="5" placeholder="•••••" aria-label="Access code" spellcheck="false" autocapitalize="characters"><button type="submit" aria-label="Enter code">→</button></form>
+      <span class="code__on">For <b data-code-name></b><button type="button" data-code-clear aria-label="Clear code">×</button></span>
+    </div>
+  </header>
+
+  <main class="cs rb">
+    <header class="rb-hero" id="pencil" aria-labelledby="rb-title">
+      <div class="rb-hero-top">
+        <a href="../../#work">← All work</a>
+        <span>Case study <span data-count>09 / 17</span></span>
+      </div>
+      <div class="rb-hero-copy">
+        <p class="rb-hero-kicker">Visualization Lab</p>
+        <h1 id="rb-title">Rotoboss</h1>
+        <p class="rb-deck">AI drawing,<br> stroke by stroke.</p>
+        <div class="rb-hero-notes">
+          <p class="rb-pencil-total"><strong>470</strong> <span>pencil strokes</span></p>
+          <p class="rb-hero-meta"><span>Design + engineering</span><span>2026</span></p>
+        </div>
+      </div>
+      <figure class="rb-pencil" data-rb-pencil>
+        <figcaption class="rb-pencil-caption">
+          <span><strong>Two heads</strong><span class="rb-pencil-reference"> / After Raphael</span></span>
+          <a href="media/pencil-470.webp">Full print ↗</a>
+        </figcaption>
+        <div class="rb-pencil-stage" data-rb-pencil-stage>
+          <img src="media/pencil-470.webp" width="2048" height="1992" fetchpriority="high" alt="Pencil study of two overlapping faces after Raphael, one in profile and one turning outward" data-rb-pencil-print>
+          <svg viewBox="0 0 512 498" fill="none" stroke="#302820" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-rb-pencil-svg></svg>
+        </div>
+        <div class="rb-pencil-controls" role="group" aria-label="Pencil drawing playback" data-rb-pencil-controls inert>
+          <div class="rb-pencil-transport">
+            <button type="button" class="rb-pencil-play" data-rb-pencil-play aria-label="Replay drawing"><span aria-hidden="true" data-rb-pencil-icon>↻</span> <span data-rb-pencil-action>Replay</span></button>
+            <input id="rb-pencil-scrub" type="range" min="0" max="470" value="470" aria-label="Drawing progress in pencil strokes" aria-valuetext="470 of 470 strokes, finished pencil print" data-rb-pencil-scrub>
+            <output for="rb-pencil-scrub" aria-live="off" data-rb-pencil-count>470 / 470</output>
+            <button type="button" class="rb-pencil-speed" data-rb-pencil-speed aria-label="Half speed" aria-pressed="false">½×</button>
+          </div>
+          <div class="rb-pencil-stops" role="group" aria-label="Drawing stages">
+            <button type="button" data-pencil-stop="110" aria-pressed="false"><span>110</span> Contours</button>
+            <button type="button" data-pencil-stop="290" aria-pressed="false"><span>290</span> Features</button>
+            <button type="button" data-pencil-stop="470" aria-pressed="true"><span>470</span> Finished</button>
+          </div>
+        </div>
+      </figure>
+    </header>
+
+    <nav class="rb-chapters" aria-label="Jump to a chapter">
+      <div class="rb-chapter-inner">
+        <a href="#line"><span class="rb-chapter-prefix">The </span>line</a>
+        <a href="#medium"><span class="rb-chapter-prefix">The </span>mark</a>
+        <a href="#parts">Parts</a>
+        <a href="#form">Form</a>
+        <a href="#curves">Curves</a>
+        <a href="#time">Time</a>
+      </div>
+      <div class="rb-progress" aria-hidden="true"></div>
+    </nav>
+
+    <article class="rb-article" aria-label="The making of Rotoboss">
+      <section id="line" class="rb-chapter rb-lines">
+        <div class="rb-spread">
+          <div class="rb-copy" data-rb-reveal>
+            <h2>What earns<br>a line?</h2>
+            <p>I turned the automatic trace down to zero and asked an AI agent to <a href="#pencil">redraw the two heads</a> on blank paper. The first stroke joins the lips of the younger man. The second jumps across the sheet to the older man’s brow. Only then does the pencil come back for the nose.</p>
+            <p>Stop at 110 strokes and you can already read both faces. By 290, the curls have taken shape. The last 180 strokes build up the hatching. Each mark is a Bézier curve I can still edit. I set the pace of the replay for this page and kept the original drawing order.</p>
+            <p>I started with the lower eyelid in Raphael’s <em>Studies of Two Apostles</em>. A dark stroke under the eye gives it weight. The bridge of the nose almost disappears into the light, and the face still turns. If I join those two edges with the same dark line, the head goes flat.</p>
+            <p>I built Rotoboss as a local rotoscoping desk inside Visualization Lab to make that choice editable. The Ashmolean describes how Raphael transferred the outlines from a full-size design before developing the heads in chalk. I took a cue from that sequence. I let one pass decide where a path should run. A separate pass decides how the mark starts, thickens, skips across the paper and lifts.</p>
+            <p>The chalk pass keeps a running tally of pigment at each pixel. Before starting another stroke, it compares what’s already there with how dark that spot should be. If the gap is small enough, it skips the stroke. Up close, tiny variations in the grain let flecks of paper show through the darkest marks.</p>
+            <p>In the drapery study, the upper arm gets one long sweep. Under it, shorter strokes gather at the pinches and darken into the trailing cloth. I wanted the quill to keep that wide stretch of untouched paper beside the figure, even as I brought out more detail in the hem.</p>
+          </div>
+          <figure class="rb-plate rb-drapery">
+            <img src="media/drapery-quill.webp" width="603" height="900" loading="lazy" decoding="async" alt="Brown quill study of drapery with a long sweep at the upper arm and tightly gathered folds below">
+            <figcaption><span>Drapery, brown quill treatment</span><span>Artist unconfirmed</span></figcaption>
+          </figure>
+        </div>
+        <figure class="rb-plate rb-screenshot rb-line-screen">
+          <a href="media/chalk-board.webp" data-rb-zoom aria-label="Enlarge the black chalk desk screenshot"><img src="media/chalk-board.webp" width="1400" height="880" loading="lazy" decoding="async" alt="Rotoboss inside the board, with outlines controls beside the two heads in chalk"></a>
+          <figcaption><span>Working screen · Black chalk at the desk</span><a href="media/chalk-board.webp">Full image ↗</a></figcaption>
+        </figure>
+        <p class="rb-credit">Drawing reference <a href="https://www.ashmolean.org/studies-two-apostles">Raphael, <em>Studies of Two Apostles</em>, Ashmolean Museum ↗</a></p>
+      </section>
+
+      <section id="medium" class="rb-chapter rb-medium">
+        <div class="rb-spread rb-spread--reverse">
+          <div class="rb-copy" data-rb-reveal>
+            <h2>Same pose.<br>Different mark.</h2>
+            <p>A drawing can lend an automatic trace its good decisions. I used Lav Varshney’s CC0 photograph <em>Cameraman</em> to see which decisions the tool would make on its own. Grass and tripod both register as contrast. I wanted enough of the tripod to carry the weight of the camera, and only enough grass to set the figure on the ground.</p>
+            <p>The trace starts with strong edges, then follows fainter ones only where they connect. That gives a thin tripod leg a chance to survive even when its contrast drops halfway down.</p>
+            <p>Slide the divider over the sleeve. Chalk builds up a dark mass out of little deposits. Switch to quill and watch the grass along the bottom break into small loops. With pencil, my eye goes straight to the hard edge of the jacket.</p>
+          </div>
+          <figure class="rb-plate rb-compare" data-rb-compare>
+            <div class="rb-compare-stage">
+              <img src="media/camera-source.webp" width="819" height="819" loading="lazy" decoding="async" alt="Black-and-white source photograph of a man leaning over a camera on a tripod in a field">
+              <div class="rb-compare-result">
+                <img src="media/camera-chalk.webp" width="819" height="819" loading="lazy" decoding="async" alt="Black chalk treatment of Cameraman, with short marks across the dark sleeve" data-rb-treatment>
+              </div>
+              <div class="rb-split-line" aria-hidden="true"><span>‹ ›</span></div>
+              <span class="rb-split-label rb-split-label--source" aria-hidden="true">Source</span>
+              <span class="rb-split-label rb-split-label--result" aria-hidden="true" data-rb-treatment-label>Chalk</span>
+              <input class="rb-wipe" type="range" min="0" max="100" value="48" aria-label="Position of the source and treatment divider" hidden>
+            </div>
+            <figcaption>
+              <span><em>Cameraman</em> · Lav Varshney, CC0</span>
+              <div class="rb-options" role="group" aria-label="Drawing medium" data-rb-compare-options hidden>
+                <button type="button" data-treatment="chalk" aria-pressed="true">Chalk</button>
+                <button type="button" data-treatment="quill" aria-pressed="false">Quill</button>
+                <button type="button" data-treatment="pencil" aria-pressed="false">Pencil</button>
+              </div>
+              <span class="rb-static-links" data-rb-compare-fallback><a href="media/camera-source.webp">Source</a> / <a href="media/camera-chalk.webp">Chalk</a> / <a href="media/camera-quill.webp">Quill</a> / <a href="media/camera-pencil.webp">Pencil</a></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="parts" class="rb-chapter rb-parts" aria-labelledby="rb-parts-title">
+        <div class="rb-parts-study" data-rb-parts>
+          <h2 id="rb-parts-title" data-rb-reveal>Who owns<br>the line?</h2>
+          <div class="rb-copy rb-parts-copy">
+            <p>Look at the planted foot. Where the sock disappears into the shoe, both shapes claim the same edge. Drawing it twice leaves a dark seam.</p>
+            <p>I ran SAM 3 locally on this photograph. It found nine shapes, including two tiny patches it mistook for eyes. A 55% confidence cutoff left seven masks. Select the full figure to see the silhouette underneath the clothes and shoes.</p>
+            <p>Rotoboss snaps the two contours together so they share a single line. Then I can let details back in, like the tread on the raised heel.</p>
+          </div>
+          <figure class="rb-plate rb-parts-plate">
+            <div class="rb-parts-stage" data-rb-parts-stage>
+              <img src="media/figure-parts.svg" width="900" height="900" loading="lazy" decoding="async" alt="Seven stacked color masks of a crouching figure with one foot planted and one heel raised" data-rb-parts-fallback-image>
+              <svg width="900" height="900" viewBox="0 0 900 900" shape-rendering="crispEdges" role="img" aria-label="Stacked color masks of the crouching figure" data-rb-parts-image="masks" hidden></svg>
+              <img src="media/figure-photo.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Photograph of the crouching figure in shorts and a loose shirt, with the front shoe planted and the back heel raised" data-rb-parts-image="photo" hidden>
+              <img src="media/figure-lines.webp" width="900" height="900" loading="lazy" decoding="async" alt="Traced outlines of the crouching figure, with a few fabric creases and the tread of the raised shoe" data-rb-parts-image="linework" hidden>
+            </div>
+            <figcaption>
+              <div class="rb-options" role="group" aria-label="Figure view" data-rb-parts-views hidden>
+                <button type="button" data-parts-view="photo" aria-pressed="false">Photo</button>
+                <button type="button" data-parts-view="masks" aria-pressed="true">Masks</button>
+                <button type="button" data-parts-view="linework" aria-pressed="false">Linework</button>
+              </div>
+              <span class="rb-parts-status" data-rb-parts-status role="status" hidden>All seven masks</span>
+              <span class="rb-static-links" data-rb-parts-fallback><a href="media/figure-photo.webp">Photo</a> / <a href="media/figure-parts.svg">Masks</a> / <a href="media/figure-lines.webp">Linework</a></span>
+            </figcaption>
+          </figure>
+          <div class="rb-parts-key" role="group" aria-label="Isolate a mask" data-rb-parts-key hidden>
+            <button type="button" data-part="all" aria-pressed="true"><span class="rb-part-swatch" aria-hidden="true"></span>All</button>
+            <button type="button" data-part="figure" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #d99c78" aria-hidden="true"></span>Full figure</button>
+            <button type="button" data-part="shirt" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #79b8a6" aria-hidden="true"></span>Shirt</button>
+            <button type="button" data-part="shorts" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #9c9bd2" aria-hidden="true"></span>Shorts</button>
+            <button type="button" data-part="front-sock" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #efbc65" aria-hidden="true"></span>Front sock</button>
+            <button type="button" data-part="back-sock" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #df858e" aria-hidden="true"></span>Back sock</button>
+            <button type="button" data-part="front-shoe" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #80bcdf" aria-hidden="true"></span>Front shoe</button>
+            <button type="button" data-part="back-shoe" aria-pressed="false"><span class="rb-part-swatch" style="--rb-part: #c8d887" aria-hidden="true"></span>Back shoe</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" class="rb-chapter rb-form">
+        <div class="rb-section-head" data-rb-reveal>
+          <h2>Light misses<br>the fold.</h2>
+          <div class="rb-copy">
+            <p>In the crouching figure, there’s a fold behind the knee where two dark areas meet. An edge detector looking at the photograph has little to work with there. On the board I connected the source image and two additional passes so Rotoboss could read the shape of the turn.</p>
+            <p>The Depth + Normals node runs MoGe locally. From one still it estimates how far away each point is and which way the surface faces. Those directions are called normals. Inside the silhouette I can trace sharp turns in the normals, even where the photograph stays nearly the same brightness.</p>
+          </div>
+        </div>
+        <div class="rb-board-spread">
+          <figure class="rb-plate rb-screenshot">
+            <a href="media/flow-board.webp" data-rb-zoom aria-label="Enlarge the connected geometry board screenshot"><img src="media/flow-board.webp" width="1440" height="870" loading="lazy" decoding="async" alt="Board with lines connecting a crouching figure image to Depth and Normals and to a form hatching node"></a>
+            <figcaption><span>Working screen · Image, geometry, hatching</span><a href="media/flow-board.webp">Full image ↗</a></figcaption>
+          </figure>
+          <figure class="rb-plate rb-screenshot">
+            <a href="media/crease-board.webp" data-rb-zoom aria-label="Enlarge the outline and crease board screenshot"><img src="media/crease-board.webp" width="1580" height="1010" loading="lazy" decoding="async" alt="Visualization Lab board branching a source figure and its geometry into outline and crease studies"></a>
+            <figcaption><span>Working screen · With and without creases</span><a href="media/crease-board.webp">Full image ↗</a></figcaption>
+          </figure>
+        </div>
+        <div class="rb-spread rb-hatch-spread">
+          <div class="rb-copy" data-rb-reveal>
+            <h3>Turn the hatching.</h3>
+            <p>Brightness still decides <em>where</em> to shade. On a scale from black at zero to white at 100%, I start laying down strokes below 80%. Below 50%, a second set crosses the first. Only the deepest shadows, below 15%, get a third pass.</p>
+            <p>Direction is a separate choice. Fixed strokes keep their angle across the sheet. Along follows the length of a fold, while Wrap bends the strokes across it. I watch the trouser leg, where the same shadow changes character just by turning the hatch.</p>
+            <div class="rb-gates" aria-label="Hatch layers enter below 80, 50 and 15 percent brightness" role="img"><span>80%</span><span>50%</span><span>15%</span></div>
+          </div>
+          <figure class="rb-plate rb-hatch" data-rb-hatch>
+            <div class="rb-hatch-stage">
+              <img src="media/form-fixed.webp" width="512" height="512" loading="lazy" decoding="async" alt="Crouching figure rendered with diagonal hatching at a constant angle" data-hatch-image="fixed">
+              <img src="media/form-along.webp" width="512" height="512" loading="lazy" decoding="async" alt="Hatch strokes running along the long folds of the crouching figure’s trousers" data-hatch-image="along" hidden>
+              <img src="media/form-wrap.webp" width="512" height="512" loading="lazy" decoding="async" alt="Hatch strokes wrapping across the folds of the crouching figure’s trousers" data-hatch-image="wrap" hidden>
+              <img src="media/form-normal.webp" width="512" height="512" loading="lazy" decoding="async" alt="Blue, green and purple normal map encoding the direction of the figure’s surfaces" data-hatch-image="normal" hidden>
+            </div>
+            <figcaption>
+              <div class="rb-options" role="group" aria-label="Hatching comparison" data-rb-hatch-options hidden>
+                <button type="button" data-hatch="fixed" aria-pressed="true">Fixed</button>
+                <button type="button" data-hatch="along" aria-pressed="false">Along</button>
+                <button type="button" data-hatch="wrap" aria-pressed="false">Wrap</button>
+                <button type="button" data-hatch="normal" aria-pressed="false">Normals</button>
+              </div>
+              <span class="rb-static-links" data-rb-hatch-fallback><a href="media/form-fixed.webp">Fixed</a> / <a href="media/form-along.webp">Along</a> / <a href="media/form-wrap.webp">Wrap</a> / <a href="media/form-normal.webp">Normals</a></span>
+              <p class="rb-hatch-note" aria-live="polite">One diagonal runs through the leg and the ground.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="rb-plate rb-screenshot rb-inset-screen">
+          <a href="media/rotoboss-board-wipe.webp" data-rb-zoom aria-label="Enlarge the in-tool split-screen screenshot"><img src="media/rotoboss-board-wipe.webp" width="1580" height="1010" loading="lazy" decoding="async" alt="Rotoboss split view with the source photograph of a crouching figure on the left and the hatched drawing on the right"></a>
+          <figcaption><span>Working screen · Split view at the desk</span><a href="media/rotoboss-board-wipe.webp">Full image ↗</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="curves" class="rb-chapter rb-curves">
+        <div class="rb-spread">
+          <div class="rb-copy" data-rb-reveal>
+            <h2>A line<br>with a job.</h2>
+            <p>I hid all but the first 16 of the agent’s 80 strokes. How much car was left? The roof, the rake of the windshield and the lean of the front wheel were already there. Bringing the rest back added reflections and a few stray lines beyond the bodywork. I could still reshape each Bézier curve by dragging its handles. Another 36 shapes hold the shading.</p>
+            <p>I gave curves three jobs. A Hero curve can carry the turn over the hood with varying pressure. An Outline can stop a hatch at the edge of a panel. A Flow guide can steer the graphite without leaving ink of its own. The replay draws the saved SVG centerlines in order, then lays in the fills beneath them. The finished sheet brings back the pressure, grain and graphite shading of the render.</p>
+          </div>
+          <figure class="rb-plate rb-car" data-rb-car>
+            <div class="rb-car-stage">
+              <img src="media/car-drawn.webp" width="670" height="621" loading="lazy" decoding="async" alt="Three-quarter concept car in graphite, with bold sweeping lines and shaded reflections">
+              <svg viewBox="0 0 670 621" fill="none" stroke="#161410" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-rb-car-svg hidden></svg>
+            </div>
+            <figcaption>
+              <div class="rb-car-controls" hidden>
+                <div class="rb-replay">
+                  <button type="button" data-rb-car-play>Replay drawing <span aria-hidden="true">↻</span></button>
+                  <output for="rb-car-scrub" data-rb-car-count aria-live="off">116 / 116 marks</output>
+                </div>
+                <input type="range" id="rb-car-scrub" min="0" max="116" value="116" aria-label="Scrub the concept car drawing">
+                <div class="rb-options rb-car-stops" role="group" aria-label="Drawing stages">
+                  <button type="button" data-car-stop="16" aria-pressed="false">16 strokes</button>
+                  <button type="button" data-car-stop="80" aria-pressed="false">80 strokes</button>
+                  <button type="button" data-car-stop="116" aria-pressed="true">Finished</button>
+                </div>
+              </div>
+              <span class="rb-static-links" data-rb-car-fallback>Concept car, graphite study</span>
+              <a class="rb-car-download" href="media/car-curves.svg">SVG centerlines ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="rb-plate rb-screenshot rb-curve-screen">
+          <a href="media/curve-board.webp" data-rb-zoom aria-label="Enlarge the car and tone studies board screenshot"><img src="media/curve-board.webp" width="2975" height="1260" loading="lazy" decoding="async" alt="Visualization Lab board with successive drawings of the concept car above a row of outline, flow and shadow tests on the same patch of tone"></a>
+          <figcaption><span>Above, the car in stages. Below, the same curve stops the hatching, then bends it.</span><a href="media/curve-board.webp">Full image ↗</a></figcaption>
+        </figure>
+        <figure class="rb-plate rb-screenshot rb-inset-screen rb-shading-screen">
+          <a href="media/rotoboss-board-shading.webp" data-rb-zoom aria-label="Enlarge the pencil shading controls screenshot"><img src="media/rotoboss-board-shading.webp" width="1580" height="1010" loading="lazy" decoding="async" alt="The concept car in the Rotoboss inspector with pencil shading sliders open"></a>
+          <figcaption><span>Working screen · Pencil shading and the concept car</span><a href="media/rotoboss-board-shading.webp">Full image ↗</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="time" class="rb-chapter rb-time">
+        <div class="rb-spread rb-spread--reverse">
+          <div class="rb-copy" data-rb-reveal>
+            <h2>Hold the drawing.</h2>
+            <p>At 24 frames a second, shooting on twos holds the same drawing for two frames. I get twelve places a second to make a new decision. When I flip between those drawings, I want the paper to stay steady so a change in the line reads as a redraw.</p>
+            <p>A brush correction stays at fixed image coordinates, so a sleeve can move right out of it. I can correct each held drawing, but I still have to decide whether the little edge I kept in one view should survive the next. I end up back at the eyelid and the nose. Some marks need to hold their place. Others have done their job by disappearing.</p>
+            <a class="rb-return" href="../visualization-lab/">Back to Visualization Lab <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="rb-plate rb-cadence" data-rb-cadence>
+            <div class="rb-cadence-sheet">
+              <svg viewBox="0 0 480 270" fill="none" role="img" aria-label="A drawn line bends into four slightly different shapes, each held across two frames">
+                <path class="rb-registration" d="M24 36h16m-8-8v16m408 192h16m-8-8v16M24 236h16m-8-8v16m408-208h16m-8-8v16"/>
+                <g data-drawing="1"><path d="M94 168c47-41 111-57 149-44 44 15 44 44 71 39 33-6 41-40 72-44"/><path d="M105 171c42-35 98-52 135-43m62 39c23 2 38-12 49-29"/></g>
+                <g data-drawing="2" hidden><path d="M94 168c55-44 103-62 148-50 43 13 48 44 73 38 34-8 42-43 72-47"/><path d="M104 170c49-39 98-58 136-47m64 36c24 0 39-16 50-33"/></g>
+                <g data-drawing="3" hidden><path d="M94 168c54-45 104-69 149-56 48 14 51 43 75 35 32-11 43-48 71-52"/><path d="M105 171c47-41 96-65 135-54m65 33c26-2 41-22 51-39"/></g>
+                <g data-drawing="4" hidden><path d="M94 168c51-46 105-74 150-62 49 14 53 41 76 31 33-14 40-52 71-59"/><path d="M105 170c48-41 96-71 136-59m66 31c26-5 40-28 51-48"/></g>
+              </svg>
+            </div>
+            <figcaption>
+              <span>On twos · Cadence diagram slowed down</span>
+              <div class="rb-cadence-controls" hidden>
+                <div class="rb-exposures" aria-hidden="true"><span>1</span><span>1</span><span>2</span><span>2</span><span>3</span><span>3</span><span>4</span><span>4</span></div>
+                <div class="rb-replay">
+                  <div class="rb-options"><button type="button" data-rb-cadence-play>Play</button><button type="button" data-rb-cadence-step>Step frame</button></div>
+                  <span data-rb-cadence-count>Frame 1 · Drawing 1</span>
+                </div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+
+    <a class="cs__next" data-next href="../ink/"><div><small class="mono">Next project</small><strong data-next-title>Visualization Studio INK</strong></div><div class="media media--frame" data-next-media><img src="../ink/media/cover.webp" width="680" height="425" loading="lazy" alt=""></div></a>
+    <footer class="foot"><div class="foot__row"><span>&copy; 2026 Ken Bechtold</span><nav aria-label="Links"><a href="mailto:ken@afterthehomework.com">Email</a></nav><a href="#top">Top &uarr;</a></div></footer>
+  </main>
+
+  <dialog class="rb-dialog" aria-labelledby="rb-dialog-title">
+    <div class="rb-dialog-header">
+      <h2 id="rb-dialog-title">Working screen</h2>
+      <div class="rb-dialog-actions">
+        <a data-rb-full href="media/chalk-board.webp" target="_blank" rel="noopener">Full image ↗</a>
+        <button type="button" data-rb-zoom-size aria-controls="rb-dialog-view" aria-pressed="false">Actual size</button>
+        <button type="button" data-rb-close autofocus>Close <span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <div id="rb-dialog-view" class="rb-dialog-view" role="region" aria-label="Screenshot. In actual size, scroll to pan the image." tabindex="0"></div>
+  </dialog>
+  <script type="module" src="../../assets/js/case.js?v=portfolio-20261117"></script>
+  <script type="module" src="rotoboss.js"></script>
+  <script type="module" src="pencil-replay.js"></script>
+</body>
+</html>

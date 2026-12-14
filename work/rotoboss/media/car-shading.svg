@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="621" viewBox="0 0 670 621" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="rb-shade-1" gradientUnits="userSpaceOnUse" x1="254.99999000000003" y1="333.00007200000005" x2="336.00030999999996" y2="290.999979">
+      <stop offset="0" stop-color="black" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-2" gradientUnits="userSpaceOnUse" x1="275.00016" y1="352.000188" x2="282.00032" y2="323.00010899999995">
+      <stop offset="0" stop-color="black" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-3" gradientUnits="userSpaceOnUse" x1="225.00007" y1="218.999997" x2="230.00027999999998" y2="241.00016399999998">
+      <stop offset="0" stop-color="black" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-4" gradientUnits="userSpaceOnUse" x1="282.00032" y1="212.999895" x2="279.9997" y2="190.999728">
+      <stop offset="0" stop-color="black" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-5" gradientUnits="userSpaceOnUse" x1="316.00014" y1="202.999932" x2="297.99992000000003" y2="219.999807">
+      <stop offset="0" stop-color="black" stop-opacity="0.59"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-6" gradientUnits="userSpaceOnUse" x1="232.00023" y1="337.99974299999997" x2="249.00014" y2="304.999803">
+      <stop offset="0" stop-color="black" stop-opacity="0.99"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-7" gradientUnits="userSpaceOnUse" x1="258.99989" y1="297.000081" x2="184.99973" y2="251.00012700000002">
+      <stop offset="0" stop-color="black" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-8" gradientUnits="userSpaceOnUse" x1="180.00018999999998" y1="248.000076" x2="184.99973" y2="273.000294">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.83"/>
+    </linearGradient>
+    <radialGradient id="rb-shade-9" gradientUnits="userSpaceOnUse" cx="201" cy="372.99992399999996" r="70.45599676515154">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.04"/>
+    </radialGradient>
+    <linearGradient id="rb-shade-10" gradientUnits="userSpaceOnUse" x1="210.99975" y1="421.000119" x2="217.99991000000003" y2="468.99969300000004">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-11" gradientUnits="userSpaceOnUse" x1="201" y1="418.000068" x2="212.99970000000002" y2="415.000017">
+      <stop offset="0" stop-color="black" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-12" gradientUnits="userSpaceOnUse" x1="228.00033000000002" y1="513.000027" x2="217.99991000000003" y2="483.99994799999996">
+      <stop offset="0" stop-color="black" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-13" gradientUnits="userSpaceOnUse" x1="225.00007" y1="443.00028599999996" x2="273.00021000000004" y2="431.99989200000005">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-14" gradientUnits="userSpaceOnUse" x1="245.99988" y1="471.99974399999996" x2="314.00019" y2="493.000101">
+      <stop offset="0" stop-color="black" stop-opacity="0.93"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-15" gradientUnits="userSpaceOnUse" x1="186.99968" y1="343.000035" x2="232.99987" y2="369.99987300000004">
+      <stop offset="0" stop-color="black" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-16" gradientUnits="userSpaceOnUse" x1="249.00014" y1="352.000188" x2="247.00019" y2="372.000114">
+      <stop offset="0" stop-color="black" stop-opacity="0.94"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-17" gradientUnits="userSpaceOnUse" x1="312.00023999999996" y1="411.000156" x2="297.99992000000003" y2="420.00030899999996">
+      <stop offset="0" stop-color="black" stop-opacity="0.91"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="rb-shade-18" gradientUnits="userSpaceOnUse" cx="275.00016" cy="421.000119" r="19.104794167014738">
+      <stop offset="0" stop-color="black" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.88"/>
+    </radialGradient>
+    <linearGradient id="rb-shade-19" gradientUnits="userSpaceOnUse" x1="303.99977" y1="425.99979" x2="320.00004" y2="437.999994">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.97"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-20" gradientUnits="userSpaceOnUse" x1="422.00017" y1="456.0003" x2="437.00013" y2="432.999702">
+      <stop offset="0" stop-color="black" stop-opacity="0.53"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-21" gradientUnits="userSpaceOnUse" x1="461.0002" y1="327.99978" x2="478.00011" y2="310.99990499999996">
+      <stop offset="0" stop-color="black" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-22" gradientUnits="userSpaceOnUse" x1="415.00001000000003" y1="275.999724" x2="519.99973" y2="368.00025300000004">
+      <stop offset="0" stop-color="black" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.17"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-23" gradientUnits="userSpaceOnUse" x1="550.99996" y1="360.99971999999997" x2="558.00012" y2="339.999984">
+      <stop offset="0" stop-color="black" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-24" gradientUnits="userSpaceOnUse" x1="372.99971999999997" y1="468.99969300000004" x2="377.99993" y2="493.99991099999994">
+      <stop offset="0" stop-color="black" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.19"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-25" gradientUnits="userSpaceOnUse" x1="325.99989" y1="470.00012399999997" x2="338.9999" y2="506.99992499999996">
+      <stop offset="0" stop-color="black" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-26" gradientUnits="userSpaceOnUse" x1="442.99998" y1="463.00021200000003" x2="455.99999" y2="489.00024">
+      <stop offset="0" stop-color="black" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-27" gradientUnits="userSpaceOnUse" x1="591.99994" y1="418.000068" x2="595.9998400000001" y2="409.99972499999996">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-28" gradientUnits="userSpaceOnUse" x1="517.00014" y1="418.999878" x2="530.9997900000001" y2="411.000156">
+      <stop offset="0" stop-color="black" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-29" gradientUnits="userSpaceOnUse" x1="329.00015" y1="520.999749" x2="342.00016" y2="548.000208">
+      <stop offset="0" stop-color="black" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-30" gradientUnits="userSpaceOnUse" x1="87.99981" y1="235.00006199999999" x2="93.00002" y2="218.999997">
+      <stop offset="0" stop-color="black" stop-opacity="0.94"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-31" gradientUnits="userSpaceOnUse" x1="98.00023" y1="235.99987199999998" x2="81.99996" y2="265.99976100000003">
+      <stop offset="0" stop-color="black" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-32" gradientUnits="userSpaceOnUse" x1="74.9998" y1="264.00014100000004" x2="134" y2="241.00016399999998">
+      <stop offset="0" stop-color="black" stop-opacity="0.81"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-33" gradientUnits="userSpaceOnUse" x1="83.00027" y1="251.00012700000002" x2="93.00002" y2="333.999882">
+      <stop offset="0" stop-color="black" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-34" gradientUnits="userSpaceOnUse" x1="94.99997" y1="343.000035" x2="83.99991000000001" y2="283.000257">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.11"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-35" gradientUnits="userSpaceOnUse" x1="128.00015" y1="330.99983100000003" x2="145.00006" y2="369.99987300000004">
+      <stop offset="0" stop-color="black" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="rb-shade-36" gradientUnits="userSpaceOnUse" x1="143.00011" y1="323.999919" x2="117.99973" y2="349.99994699999996">
+      <stop offset="0" stop-color="black" stop-opacity="1"/>
+      <stop offset="1" stop-color="black" stop-opacity="0.87"/>
+    </linearGradient>
+  </defs>
+  <path data-role="fill" d="M 247.00019 268.999812 C 262.00015 281.999826 290.99976 330.999831 383.00014 372.999924 C 336.00031 371.000304 295.00033 356.000049 260.99984 340.999794 C 260.99984 311.999715 258.00025 287.000118 247.00019 268.999812 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-1)" fill-opacity="1"/>
+  <path data-role="fill" d="M 247.99983 313.000146 C 290.99976 346.999896 388.99999 395.000091 448.00019 352.000188 C 435.00018 378.000216 355.00017 394.000281 256.99994 346.000086 C 256.0003 334.999692 251.99973 323.999919 247.99983 313.000146 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-2)" fill-opacity="1"/>
+  <path data-role="fill" d="M 143.99975 245.999835 C 178.99988 218.999997 215.00032 209.000034 277.99975 215.000136 C 223.99976 224.000289 197.99974 235.999872 165.99987 241.000164 C 158.00007 244.000215 152.00022 247.000266 143.99975 245.999835 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-3)" fill-opacity="1"/>
+  <path data-role="fill" d="M 187.99999 221.000238 C 225.00007 213.999705 251.00009 206.999793 288.99981 192.000159 C 305.99972 186.000057 323.0003 185.000247 336.00031 195.00021 C 314.00019 195.00021 301.99982 206.999793 286.99986 215.999946 C 256.99994 219.999807 228.99997 215.999946 187.99999 221.000238 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-4)" fill-opacity="1"/>
+  <path data-role="fill" d="M 282.00032 213.999705 C 295.00033 202.999932 318.00009 183.999816 342.9998 198.000261 C 331.0001 192.000159 318.99973 199.000071 314.00019 209.000034 C 333.00005 215.000136 364.99992 228.00015 381.99983 245.999835 C 357.00012 228.99996 305.00008 215.000136 282.00032 213.999705 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-5)" fill-opacity="1"/>
+  <path data-role="fill" d="M 182.99978 265.999761 C 199.99969 294.00003 240.00003 322.000299 260.0002 333.000072 C 262.00015 333.999882 262.00015 339.000174 262.00015 343.000035 C 223.00012 319.000248 189.0003 290.999979 182.99978 265.999761 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-6)" fill-opacity="1"/>
+  <path data-role="fill" d="M 167.00018 241.000164 C 189.99994 232.999821 221.99981 245.000025 247.00019 274.999914 C 262.00015 297.000081 258.00025 319.000248 262.00015 342.000225 C 227.00002 319.000248 176.99993 294.99984 167.00018 241.000164 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-7)" fill-opacity="1"/>
+  <path data-role="fill" d="M 169.00013 241.000164 C 176.99993 238.000113 195.00015 239.999733 204.9999 244.000215 C 193.99984 248.000076 184.00009 264.000141 182.99978 275.999724 C 176.00029 264.999951 171.00008 251.999937 169.00013 241.000164 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-8)" fill-opacity="1"/>
+  <path data-role="fill" d="M 197.0001 372.999924 C 214.00001 369.999873 245.99988 493.999911 230.00028 516.999888 C 214.00001 520.999749 184.99973 395.999901 197.0001 372.999924 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-9)" fill-opacity="1"/>
+  <path data-role="fill" d="M 199.00005 372.000114 C 219.00022 371.000304 256.99994 513.999837 228.99997 519.999939 C 238.00008 490.99986 223.99976 388.000179 199.00005 372.000114 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-10)" fill-opacity="1"/>
+  <path data-role="fill" d="M 202.00031 383.999697 C 208.00016 381.000267 223.00012 417.000258 228.00033 457.99992 C 217.99991 425.99979 212.9997 408.000105 208.9998 405.999864 C 206.00021 444.999906 215.99996 486.000189 227.00002 506.000115 C 208.9998 486.999999 191.00025 402.000003 202.00031 383.999697 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-11)" fill-opacity="1"/>
+  <path data-role="fill" d="M 197.0001 432.999702 C 210.99975 486.000189 221.99981 512.000217 230.00028 510.999786 C 234.00018 506.999925 234.99982 486.000189 230.99992 454.999869 C 238.99972 489.00024 238.99972 509.999976 228.99997 516.999888 C 215.00032 517.999698 202.99995 473.000175 197.0001 432.999702 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-12)" fill-opacity="1"/>
+  <path data-role="fill" d="M 186.00004 339.999984 C 215.00032 356.999859 249.00014 395.000091 269.00031 457.99992 C 284.99991 463.000212 303.00013 467.999883 329.99979 471.999744 C 307.00003 483.000138 290.00012 499.000203 273.99985 509.000166 C 262.00015 505.000305 249.00014 496.999962 238.99972 480.999897 C 232.99987 424.00017 212.9997 371.000304 199.99969 366.999822 C 193.99984 366.000012 189.99994 372.000114 184.99973 376.999785 C 184.99973 366.000012 186.00004 350.999757 186.00004 339.999984 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-13)" fill-opacity="1"/>
+  <path data-role="fill" d="M 240.00003 450.000198 C 254.99999 451.999818 286.00022 464.999832 318.00009 470.999934 C 299.00023 477.000036 286.99986 496.999962 273.99985 509.000166 C 251.00009 503.999874 240.99967 480.999897 240.00003 450.000198 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-14)" fill-opacity="1"/>
+  <path data-role="fill" d="M 186.99968 343.000035 C 195.99979 356.999859 228.00033 379.000026 249.99978 408.000105 C 241.99998 385.000128 221.99981 359.0001 210.00011 353.999808 C 243.99993 350.999757 271.00026 362.999961 286.99986 372.999924 C 258.99989 346.999896 215.99996 327.99978 186.99968 343.000035 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-15)" fill-opacity="1"/>
+  <path data-role="fill" d="M 186.99968 342.000225 C 219.00022 334.999692 269.00031 350.999757 292.00007 375.000165 C 258.00025 359.99991 228.00033 355.000239 195.00015 352.000188 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-16)" fill-opacity="1"/>
+  <path data-role="fill" d="M 282.99996 366.999822 C 305.00008 388.999989 331.99974 414.000207 327.99984 443.000286 C 320.99968 428.000031 314.99983 421.999929 308.99998 418.999878 C 312.00024 404.000244 292.99971 379.999836 282.99996 366.999822 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-17)" fill-opacity="1"/>
+  <path data-role="fill" d="M 251.00009 407.000295 C 271.00026 408.999915 340.99985 428.000031 327.0002 443.000286 C 312.00024 457.00011 264.99974 435.999753 251.00009 407.000295 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-18)" fill-opacity="1"/>
+  <path data-role="fill" d="M 251.00009 407.000295 C 269.00031 411.000156 310.99993 417.000258 325.00025 437.999994 C 299.99987 422.999739 281.00001 420.000309 264.0001 417.000258 C 269.99995 424.99998 284.00027 431.000082 292.99971 437.000184 C 271.00026 434.000133 254.99999 415.000017 251.00009 407.000295 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-19)" fill-opacity="1"/>
+  <path data-role="fill" d="M 279.9997 349.999947 C 331.99974 369.999873 377.00029 407.000295 444.99993 456.0003 C 435.00018 460.000161 420.00022 464.000022 411.00011 467.000073 C 375.99998 415.000017 336.00031 386.999748 279.9997 349.999947 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-20)" fill-opacity="1"/>
+  <path data-role="fill" d="M 396.00015 261.9999 C 437.99977 268.000002 496.99997 336.999933 539.9999 369.000063 C 496.00033 359.0001 459.99989 322.000299 424.99976 291.999789 C 413.00006 278.999775 405.00026 271.000053 396.00015 261.9999 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-21)" fill-opacity="1"/>
+  <path data-role="fill" d="M 396.00015 261.9999 C 435.99982 271.000053 496.99997 336.000123 526.99989 359.0001 C 472.00026 339.000174 416.00032 281.000016 396.00015 261.9999 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-22)" fill-opacity="1"/>
+  <path data-role="fill" d="M 556.00017 323.000109 C 558.00012 340.999794 534.00005 359.0001 537.99995 368.000253 C 552.99991 375.000165 575.00003 376.999785 556.00017 323.000109 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-23)" fill-opacity="1"/>
+  <path data-role="fill" d="M 262.00015 513.000027 C 282.00032 499.000203 295.99997 473.000175 321.99999 470.999934 C 409.00016 477.999846 506.00008 435.999753 575.99967 394.000281 C 565.00028 412.999776 521.00004 441.000045 504.00013 460.000161 C 489.00017 451.999818 483.00032 447.999957 476.00016 451.000008 C 452.99973 457.99992 424.99976 467.999883 416.00032 481.999707 C 415.00001 490.00005 420.00022 496.000152 426.99971 500.000013 C 413.9997 496.000152 398.0001 483.999948 387.99968 474.999795 C 349.99996 477.999846 307.00003 499.000203 282.99996 526.999851 C 271.9999 519.999939 268 517.999698 262.00015 513.000027 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-24)" fill-opacity="1"/>
+  <path data-role="fill" d="M 277.99975 516.000078 C 299.99987 477.000036 362.99997 468.999693 388.99999 474.999795 C 394.0002 477.999846 398.0001 486.999999 409.00016 496.000152 C 370.00013 499.000203 312.99988 500.999823 277.99975 516.000078 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-25)" fill-opacity="1"/>
+  <path data-role="fill" d="M 411.99975 481.999707 C 429.99997 460.999971 467.99969 453.000249 483.99996 445.999716 C 506.00008 451.999818 513.99988 461.999781 521.99968 461.999781 C 487.00022 470.999934 452.00009 484.999758 420.00022 499.000203 C 416.99996 490.99986 413.00006 486.999999 411.99975 481.999707 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-26)" fill-opacity="1"/>
+  <path data-role="fill" d="M 567.00023 405.000054 C 584.00014 409.999725 593.00025 409.999725 604.99995 408.000105 C 599.0001 418.999878 601.99969 431.000082 604.00031 440.000235 C 597.00015 417.000258 588.99968 415.000017 567.99987 414.000207 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-27)" fill-opacity="1"/>
+  <path data-role="fill" d="M 452.00009 313.000146 C 485.99991 355.000239 506.99972 402.999813 519.00009 425.99979 C 526.00025 421.000119 537.99995 414.000207 537.00031 412.999776 C 517.99978 405.000054 478.00011 343.000035 452.00009 313.000146 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-28)" fill-opacity="1"/>
+  <path data-role="fill" d="M 273.00021 520.999749 C 299.00023 543.999726 400.99969 526.000041 554.99986 471.999744 C 515.00019 500.000013 396.00015 536.999814 323.99994 542.999916 C 301.99982 542.999916 279.00006 529.999902 273.00021 520.999749 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-29)" fill-opacity="1"/>
+  <path data-role="fill" d="M 46.99983 232.999821 C 81.00032 202.000122 160.00002 202.000122 206.99985 198.000261 C 158.00007 206.999793 137.00026 218.000187 124.99989 228.99996 C 113.99983 225.999909 76.99975 228.99996 46.99983 232.999821 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-30)" fill-opacity="1"/>
+  <path data-role="fill" d="M 72.99985 238.000113 C 87.99981 225.000099 126.0002 234.000252 141.9998 248.999886 C 145.9997 257.000229 152.00022 260.00028 163.99992 249.999696 C 150.99991 271.000053 137.00026 262.99971 122.99994 248.000076 C 102.99977 231.000201 87.99981 239.999733 72.99985 238.000113 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-31)" fill-opacity="1"/>
+  <path data-role="fill" d="M 74.9998 239.999733 C 85.99986 235.999872 126.99984 284.000067 148.99996 300.000132 C 132.99969 300.000132 98.99987 290.000169 76.99975 268.999812 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-32)" fill-opacity="1"/>
+  <path data-role="fill" d="M 72.99985 255.999798 C 68.00031 283.000257 76.00011 330.999831 94.00033 352.000188 C 100.00018 346.999896 83.00027 251.000127 72.99985 255.999798 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-33)" fill-opacity="1"/>
+  <path data-role="fill" d="M 72.99985 254.999988 C 91.99971 278.999775 102.00013 345.000276 94.99997 352.999998 C 81.99996 343.000035 72.99985 291.999789 72.99985 254.999988 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-34)" fill-opacity="1"/>
+  <path data-role="fill" d="M 89.99976 284.000067 C 119.00004 298.999701 158.00007 323.999919 180.99983 369.000063 C 156.99976 336.999933 145.9997 343.000035 130.99974 356.999859 C 139.00021 363.999771 148.00032 371.000304 158.00007 373.999734 C 126.99984 369.000063 106.00003 342.000225 94.00033 313.999956 C 98.99987 317.999817 106.00003 326.00016 113.99983 330.000021 C 117.99973 326.00016 120.99999 322.000299 124.99989 317.000007 C 113.00019 307.000044 102.00013 297.999891 89.99976 284.000067 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-35)" fill-opacity="1"/>
+  <path data-role="fill" d="M 109.99993 346.000086 C 119.99968 333.999882 130.99974 320.999868 135.99995 310.000095 C 150.00027 317.999817 154.99981 327.99978 163.00028 340.999794 C 152.99986 332.000262 130.99974 343.999845 120.99999 359.99991 C 113.99983 355.000239 111.99988 352.000188 109.99993 346.000086 Z" stroke="none" fill-rule="evenodd" fill="url(#rb-shade-36)" fill-opacity="1"/>
+  <path data-role="hero" d="M 48.00014 234.000252 C 132.00005 179.000145 201 208.000224 286.00022 189.999918 C 353.99986 175.000284 362.00033 212.000085 400.00005 248.999886" stroke-width="4.1" stroke-opacity="1"/>
+  <path data-role="hero" d="M 141.9998 244.000215 C 199.99969 206.999793 336.00031 211.000275 377.99993 249.999696 C 418.00027 287.000118 454.99968 330.000021 452.00009 349.999947 C 446.99988 391.00023 333.99969 379.999836 260.0002 340.999794" stroke-width="3.5" stroke-opacity="0.99"/>
+  <path data-role="hero" d="M 78.9997 238.999923 C 100.00018 239.999733 143.00011 324.999729 184.00009 365.000202 C 195.00015 379.999836 199.00005 448.999767 221.99981 499.000203" stroke-width="2.8" stroke-opacity="1"/>
+  <path data-role="hero" d="M 377.00029 248.000076 C 409.9998 277.000155 446.99988 278.999775 476.00016 275.999724 C 550.00032 270.000243 573.00008 320.000058 576.99998 379.000026 C 582.99983 408.999915 519.00009 428.000031 482.00001 445.999716 C 413.9997 480.999897 344.00011 470.000124 303.99977 470.000124" stroke-width="4.7" stroke-opacity="1"/>
+  <path data-role="hero" d="M 238.00008 487.999809 C 253.99968 516.999888 292.99971 536.999814 310.00029 542.000106 C 333.99969 548.000208 424.00012 519.000129 457.0003 505.000305 C 502.99982 487.999809 547.9997 460.999971 575.00003 463.000212 C 582.99983 454.999869 595.99984 444.999906 616.00001 428.000031" stroke-width="4.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 186.00004 342.000225 C 232.99987 329.000211 277.99975 350.999757 307.00003 392.00004 C 336.99995 432.999702 314.99983 448.999767 342.9998 451.999818" stroke-width="4.5" stroke-opacity="1"/>
+  <path data-role="hero" d="M 176.00029 398.000142 C 184.00009 366.000012 199.00005 347.999706 215.99996 383.999697 C 240.99967 434.000133 232.99987 515.000268 256.99994 519.000129" stroke-width="5.9" stroke-opacity="1"/>
+  <path data-role="outline" d="M 197.0001 372.999924 C 217.00027 366.999822 254.99999 506.999925 228.99997 517.999698 C 201 516.999888 173.99967 395.000091 197.0001 372.999924" stroke-width="6.1" stroke-opacity="0.98"/>
+  <path data-role="hero" d="M 46.99983 232.000011 C 74.9998 213.999705 102.00013 228.00015 128.00015 225.999909 C 165.99987 222.999858 212.00006 206.999793 262.99979 212.999895 C 336.00031 215.000136 366.99987 235.999872 396.00015 261.9999" stroke-width="3.1" stroke-opacity="1"/>
+  <path data-role="hero" d="M 50.00009 234.000252 C 72.00021 235.999872 72.00021 260.00028 76.00011 287.999928 C 78.9997 313.999956 96.00028 346.000086 124.00025 372.999924" stroke-width="3.1" stroke-opacity="1"/>
+  <path data-role="outline" d="M 72.99985 255.999798 C 68.00031 283.000257 76.00011 330.999831 94.00033 352.000188 C 100.00018 346.999896 83.00027 251.000127 72.99985 255.999798" stroke-width="3.2" stroke-opacity="1"/>
+  <path data-role="outline" d="M 167.00018 241.000164 C 189.99994 232.999821 221.99981 245.000025 247.00019 274.999914 C 262.00015 297.000081 258.00025 319.000248 262.00015 342.000225 C 227.00002 319.000248 176.99993 294.99984 167.00018 241.000164" stroke-width="3.2" stroke-opacity="1"/>
+  <path data-role="hero" d="M 94.00033 281.999826 C 115.00014 293.00022 143.99975 309.000285 158.99971 333.999882 C 171.00008 352.999998 186.00004 366.999822 189.99994 385.000128 C 163.00028 369.000063 113.00019 388.000179 96.00028 323.999919" stroke-width="4.4" stroke-opacity="0.98"/>
+  <path data-role="outline" d="M 251.00009 407.000295 C 271.00026 408.999915 340.99985 428.000031 327.0002 443.000286 C 312.00024 457.00011 264.99974 435.999753 251.00009 407.000295" stroke-width="4" stroke-opacity="1"/>
+  <path data-role="outline" d="M 556.00017 323.000109 C 558.00012 340.999794 534.00005 359.0001 537.99995 368.000253 C 552.99991 375.000165 575.00003 376.999785 556.00017 323.000109" stroke-width="3.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 264.99974 507.999735 C 303.00013 496.999962 312.00024 470.000124 346.00006 471.999744 C 407.99985 471.999744 433.00023 457.00011 474.00021 447.000147 C 502.99982 441.999855 547.9997 408.000105 571.99977 392.99985" stroke-width="3.8" stroke-opacity="1"/>
+  <path data-role="hero" d="M 254.99999 340.999794 C 297.99992 360.99972 362.99997 372.999924 418.00027 372.999924 C 454.99968 369.999873 459.99989 345.000276 437.99977 317.000007 C 387.00004 258.999849 362.99997 205.999983 303.00013 196.00002" stroke-width="2.3" stroke-opacity="0.95"/>
+  <path data-role="hero" d="M 398.0001 247.000266 C 435.00018 277.999965 483.99996 333.000072 517.99978 353.999808 C 541.99985 369.999873 558.99976 376.999785 578.99993 373.999734" stroke-width="2.4" stroke-opacity="0.93"/>
+  <path data-role="hero" d="M 46.99983 238.999923 C 94.00033 221.000238 128.99979 218.999997 167.00018 209.000034 C 245.00024 186.999867 290.99976 196.99983 325.00025 190.999728" stroke-width="2.2" stroke-opacity="0.96"/>
+  <path data-role="hero" d="M 72.00021 264.000141 C 70.9999 216.999756 104.99972 224.000289 141.00016 251.000127 C 163.00028 268.000002 163.00028 241.000164 195.99979 238.999923" stroke-width="2" stroke-opacity="0.93"/>
+  <path data-role="hero" d="M 254.99999 286.000308 C 277.00011 249.999696 355.99981 245.000025 387.00004 254.999988" stroke-width="2.5" stroke-opacity="0.99"/>
+  <path data-role="hero" d="M 195.99979 212.000085 C 286.00022 206.999793 299.99987 179.000145 338.9999 196.00002 C 377.00029 212.999895 374.99967 238.999923 409.00016 264.000141" stroke-width="2.1" stroke-opacity="1"/>
+  <path data-role="hero" d="M 260.0002 507.999735 C 284.99991 513.000027 295.99997 539.000055 318.99973 541.000296 C 351.00027 542.999916 390.99994 530.999712 409.9998 515.000268 C 472.00026 492.000291 519.99973 481.999707 563.99997 454.000059" stroke-width="3.2" stroke-opacity="0.94"/>
+  <path data-role="hero" d="M 171.99972 404.000244 C 182.00014 395.000091 187.99999 414.000207 184.99973 434.000133 C 189.99994 457.00011 201 483.000138 217.00027 509.000166" stroke-width="3.7" stroke-opacity="1"/>
+  <path data-role="hero" d="M 268 523.9998 C 286.99986 496.000152 312.99988 480.000087 342.00016 476.000226 C 294.00002 494.999721 279.9997 530.999712 268 523.9998" stroke-width="3.8" stroke-opacity="0.98"/>
+  <path data-role="hero" d="M 307.00003 470.000124 C 279.00006 464.999832 260.0002 454.000059 240.00003 450.000198 C 243.00029 483.000138 251.00009 502.000254 275.00016 509.999976" stroke-width="2.5" stroke-opacity="0.96"/>
+  <path data-role="hero" d="M 254.99999 411.000156 C 288.99981 418.999878 316.99978 427.000221 327.99984 438.999804" stroke-width="3" stroke-opacity="1"/>
+  <path data-role="hero" d="M 67 228.99996 C 122.0003 196.00002 174.99998 196.00002 223.99976 186.999867 C 260.0002 179.000145 308.99998 183.000006 348.00001 193.999779" stroke-width="1.3" stroke-opacity="0.97"/>
+  <path data-role="hero" d="M 273.99985 346.999896 C 329.00015 369.999873 446.99988 431.999892 476.9998 444.999906" stroke-width="1.2" stroke-opacity="0.84"/>
+  <path data-role="hero" d="M 249.99978 284.000067 C 247.00019 264.000141 221.00017 245.999835 195.99979 245.000025 C 193.0002 255.999798 173.99967 273.000294 193.99984 287.999928 C 208.00016 306.000234 240.00003 324.999729 262.00015 342.000225" stroke-width="1.6" stroke-opacity="0.98"/>
+  <path data-role="hero" d="M 426.00007 287.000118 C 470.00031 319.000248 506.99972 382.999887 528.0002 422.999739" stroke-width="1.8" stroke-opacity="0.96"/>
+  <path data-role="hero" d="M 186.00004 340.999794 C 227.00002 346.999896 268 340.999794 303.99977 388.000179 C 325.00025 415.999827 329.99979 418.000068 329.00015 438.999804" stroke-width="1.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 199.99969 392.00004 C 214.00001 362.999961 249.99978 499.000203 228.00033 506.999925 C 210.00011 497.999772 189.99994 405.000054 199.99969 392.00004" stroke-width="2.1" stroke-opacity="0.9"/>
+  <path data-role="hero" d="M 81.99996 235.999872 C 130.0001 218.000187 137.00026 311.999715 187.99999 366.000012" stroke-width="1.25" stroke-opacity="0.93"/>
+  <path data-role="hero" d="M 202.99995 382.000077 C 197.0001 421.000119 212.9997 489.00024 230.99992 509.000166" stroke-width="1.25" stroke-opacity="0.89"/>
+  <path data-role="hero" d="M 115.99978 339.000174 C 126.0002 322.000299 132.00005 320.999868 135.99995 309.000285 C 148.00032 313.999956 163.99992 342.000225 171.99972 352.999998" stroke-width="2.05" stroke-opacity="1"/>
+  <path data-role="hero" d="M 143.99975 247.000266 C 189.99994 249.999696 186.00004 314.999766 251.00009 334.999692 C 262.99979 339.999984 277.99975 345.000276 290.00012 360.99972" stroke-width="1.75" stroke-opacity="0.99"/>
+  <path data-role="hero" d="M 390.0003 473.000175 C 409.9998 493.999911 409.9998 502.000254 426.99971 500.999823 C 407.00021 480.000087 413.9997 473.000175 452.99973 456.0003" stroke-width="2.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 491.99976 441.000045 C 506.99972 454.000059 515.99983 466.000263 498.99992 458.99973 C 476.00016 443.000286 493.99971 447.000147 532.0001 425.99979" stroke-width="3.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 567.00023 405.000054 C 584.00014 409.999725 593.00025 409.999725 604.99995 408.000105 C 599.0001 418.999878 601.99969 431.000082 604.00031 440.000235 C 597.00015 417.000258 588.99968 415.000017 567.99987 414.000207" stroke-width="2.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 143.99975 309.000285 C 130.0001 320.999868 119.00004 333.999882 109.00029 346.000086 C 132.99969 329.000211 150.99991 324.999729 163.99992 345.000276" stroke-width="2.6" stroke-opacity="0.99"/>
+  <path data-role="hero" d="M 115.99978 346.000086 C 130.99974 333.000072 145.00006 322.000299 150.00027 330.000021 C 137.9999 327.99978 122.0003 340.999794 119.99968 355.000239" stroke-width="4.6" stroke-opacity="0.95"/>
+  <path data-role="hero" d="M 120.99999 356.999859 C 134 343.000035 150.99991 330.000021 161.99997 342.000225" stroke-width="2.3" stroke-opacity="0.96"/>
+  <path data-role="hero" d="M 163.99992 241.999974 C 206.00021 238.000113 186.00004 241.999974 182.00014 274.999914" stroke-width="2.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 264.0001 421.000119 C 281.00001 415.000017 340.00021 435.999753 320.00004 443.000286" stroke-width="2.3" stroke-opacity="1"/>
+  <path data-role="hero" d="M 279.00006 431.000082 C 292.99971 431.000082 305.99972 437.000184 320.99968 441.000045" stroke-width="4.5" stroke-opacity="0.95"/>
+  <path data-role="hero" d="M 275.00016 424.00017 C 288.00017 422.999739 305.99972 430.000272 316.00014 434.999943" stroke-width="3.8" stroke-opacity="0.95"/>
+  <path data-role="hero" d="M 457.0003 434.999943 C 470.00031 438.999804 480.00006 434.999943 487.99986 427.000221 C 485.99991 435.999753 480.00006 438.999804 472.00026 437.999994" stroke-width="1.6" stroke-opacity="0.85"/>
+  <path data-role="hero" d="M 221.00017 245.999835 C 243.00029 258.000039 256.0003 277.000155 262.00015 310.000095" stroke-width="1.4" stroke-opacity="0.8"/>
+  <path data-role="hero" d="M 94.99997 280.000206 C 117.00009 294.99984 163.00028 324.999729 189.99994 359.99991" stroke-width="1.05" stroke-opacity="0.84"/>
+  <path data-role="hero" d="M 424.00012 277.000155 C 469 293.00022 519.99973 349.000137 545.00011 352.999998" stroke-width="1.35" stroke-opacity="0.91"/>
+  <path data-role="hero" d="M 269.00031 360.99972 C 325.99989 408.999915 355.99981 427.000221 381.99983 470.000124" stroke-width="1.05" stroke-opacity="0.73"/>
+  <path data-role="hero" d="M 465.0001 284.000067 C 526.00025 261.9999 550.99996 303.000183 554.00022 329.000211" stroke-width="1.2" stroke-opacity="0.78"/>
+  <path data-role="hero" d="M 251.99973 216.999756 C 292.99971 225.000099 297.00028 313.000146 329.00015 349.000137" stroke-width="1.05" stroke-opacity="0.79"/>
+  <path data-role="hero" d="M 187.99999 273.000294 C 215.99996 291.999789 236.99977 323.999919 258.00025 332.000262" stroke-width="0.9" stroke-opacity="0.73"/>
+  <path data-role="hero" d="M 227.00002 218.999997 C 279.00006 218.000187 282.99996 242.999784 295.00033 254.999988" stroke-width="1.6" stroke-opacity="0.9"/>
+  <path data-role="hero" d="M 558.99976 347.999706 C 563.99997 355.000239 556.99981 368.000253 543.9998 368.000253 C 537.00031 366.000012 547.9997 358.00029 556.00017 342.000225" stroke-width="3.4" stroke-opacity="1"/>
+  <path data-role="hero" d="M 68.99995 281.000016 C 72.00021 258.999849 68.99995 241.000164 98.99987 235.999872 C 130.99974 231.000201 135.00031 251.000127 154.99981 251.000127" stroke-width="2.2" stroke-opacity="0.83"/>
+  <path data-role="hero" d="M 292.00007 506.000115 C 344.99975 499.000203 377.99993 492.000291 411.00011 500.999823" stroke-width="1.5" stroke-opacity="0.91"/>
+  <path data-role="hero" d="M 307.00003 467.999883 C 329.99979 480.000087 374.99967 476.000226 394.99984 470.999934" stroke-width="1.25" stroke-opacity="0.9"/>
+  <path data-role="hero" d="M 184.99973 342.000225 C 238.99972 385.999938 230.99992 454.999869 245.99988 490.99986" stroke-width="1.6" stroke-opacity="0.81"/>
+  <path data-role="hero" d="M 260.0002 345.000276 C 316.00014 373.999734 394.99984 386.999748 444.99993 356.000049" stroke-width="1.1" stroke-opacity="0.76"/>
+  <path data-role="hero" d="M 565.99992 405.000054 C 547.00006 420.000309 519.99973 457.99992 506.99972 460.999971" stroke-width="1.4" stroke-opacity="0.82"/>
+  <path data-role="hero" d="M 282.00032 483.999948 C 292.00007 468.999693 301.00018 470.999934 323.0003 471.999744" stroke-width="1.1" stroke-opacity="0.66"/>
+  <path data-role="hero" d="M 303.00013 481.999707 C 351.00027 470.999934 364.00028 479.000277 392.00025 476.000226" stroke-width="1.55" stroke-opacity="0.94"/>
+  <path data-role="hero" d="M 171.00008 402.999813 C 191.99989 451.999818 208.9998 515.000268 243.99993 523.9998" stroke-width="1.55" stroke-opacity="0.81"/>
+  <path data-role="hero" d="M 109.99993 578.000097 C 167.00018 528.000282 362.99997 526.000041 461.99984 487.999809 C 500.99987 474.999795 576.99998 453.000249 638.00013 457.00011" stroke-width="1.15" stroke-opacity="0.68"/>
+  <path data-role="hero" d="M 7.9998 294.00003 C 80.00001 304.999803 109.99993 316.000197 174.99998 339.000174" stroke-width="1" stroke-opacity="0.58"/>
+  <path data-role="hero" d="M 35.00013 206.999793 C 93.00002 258.999849 167.99982 329.000211 204.9999 378.000216" stroke-width="0.9" stroke-opacity="0.51"/>
+  <path data-role="hero" d="M 59.99984 238.999923 C 111.00024 224.000289 286.00022 180.999765 359.99971 179.000145" stroke-width="0.85" stroke-opacity="0.57"/>
+  <path data-role="hero" d="M 197.99974 186.000057 C 312.99988 189.000108 441.00003 241.999974 608.99985 297.999891" stroke-width="0.95" stroke-opacity="0.61"/>
+  <path data-role="hero" d="M 359.00007 211.000275 C 409.00016 270.000243 472.9999 363.999771 537.00031 474.999795" stroke-width="1.1" stroke-opacity="0.7"/>
+  <path data-role="hero" d="M 14.00032 451.999818 C 137.00026 425.99979 245.00024 392.00004 409.9998 301.999752" stroke-width="0.8" stroke-opacity="0.48"/>
+  <path data-role="hero" d="M 173.00003 192.000159 C 215.00032 176.000094 299.00023 172.000233 340.99985 179.999955" stroke-width="0.9" stroke-opacity="0.48"/>
+  <path data-role="hero" d="M 46.00019 281.000016 C 94.99997 271.999863 152.00022 301.999752 223.99976 356.000049" stroke-width="0.9" stroke-opacity="0.54"/>
+  <path data-role="hero" d="M 85.00022 268.000002 C 100.00018 343.999845 147.00001 434.000133 215.99996 503.000064" stroke-width="1.05" stroke-opacity="0.68"/>
+  <path data-role="hero" d="M 234.00018 185.000247 C 308.99998 199.999881 349.00032 290.999979 377.00029 422.999739" stroke-width="0.8" stroke-opacity="0.41"/>
+  <path data-role="hero" d="M 268 396.999711 C 357.00012 349.000137 482.00001 303.000183 591.99994 215.999946" stroke-width="0.75" stroke-opacity="0.45"/>
+  <path data-role="hero" d="M 338.00026 565.999893 C 415.00001 512.000217 487.99986 473.000175 608.00021 444.000096" stroke-width="1.25" stroke-opacity="0.65"/>
+  <path data-role="hero" d="M 206.99985 505.000305 C 262.99979 558.999981 325.00025 552.999879 489.99981 496.000152" stroke-width="1" stroke-opacity="0.62"/>
+</svg>
