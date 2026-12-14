@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeldSDF — Ken Bechtold</title>
+  <meta name="description" content="MeldSDF is a Blender modeler for AI agents and designers. Explore a live gyroid and watch a tread built from editable shapes.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2333ff99'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="meldsdf.css">
+</head>
+<body class="meld-page" id="top" data-project="meldsdf">
+  <header class="bar">
+    <a class="bar__id" href="../../"><b>Ken Bechtold</b><span>AI · 3D · Motion</span></a>
+    <nav class="bar__links" aria-label="Contact">
+      <a href="mailto:ken@afterthehomework.com"><span class="l">ken@afterthehomework.com</span><span class="s">Email</span></a>
+      <a href="../../cv/">CV <span aria-hidden="true">→</span></a>
+      <a href="https://www.linkedin.com/in/ken-bechtold-9ba5773">LinkedIn</a>
+    </nav>
+    <div class="code" data-code>
+      <button type="button" class="code__toggle" data-code-toggle>Have a code?</button>
+      <form autocomplete="off"><input maxlength="5" placeholder="•••••" aria-label="Access code" spellcheck="false" autocapitalize="characters"><button type="submit" aria-label="Enter code">→</button></form>
+      <span class="code__on">For <b data-code-name></b><button type="button" data-code-clear aria-label="Clear code">×</button></span>
+    </div>
+  </header>
+
+  <main class="cs meld">
+    <header class="meld-hero meld-wrap" aria-labelledby="meld-title">
+      <div class="meld-top meld-label">
+        <a href="../../#work">← All work</a>
+        <span>Case study <span data-count>09 / 18</span></span>
+      </div>
+      <div class="meld-hero-spread" id="gyroid">
+        <div class="meld-intro">
+          <p class="meld-kicker meld-label">Visualization Lab</p>
+          <h1 id="meld-title">MeldSDF</h1>
+          <p class="meld-deck">A Blender modeler for AI agents and designers.</p>
+          <p class="meld-hero-copy">An agent builds with named shapes. I can open the same file, drag a cutter and soften its edge by hand.</p>
+          <p class="meld-meta meld-label"><span>Design + engineering</span><span>Blender 5.2</span><span>2026</span></p>
+        </div>
+        <figure class="meld-field" data-field>
+          <div class="field-stage">
+            <img data-field-poster src="media/cover.webp" width="1600" height="1280" fetchpriority="high" alt="A pale jade gyroid sheet folds through a rounded cube, with light catching the rims of its curved openings">
+            <canvas data-field-canvas hidden tabindex="0" aria-label="Rotate the field with the arrow keys or drag"></canvas>
+          </div>
+          <figcaption class="meld-field-caption">
+            <div class="meld-field-top">
+              <div class="meld-options" data-field-modes role="group" aria-label="Field volume" hidden>
+                <button type="button" data-field-mode="sheet" aria-pressed="true">Gyroid</button>
+                <button type="button" data-field-mode="orb" aria-pressed="false">Orb</button>
+                <button type="button" data-field-mode="ring" aria-pressed="false">Ring</button>
+              </div>
+              <span class="meld-label" data-field-hint>Gyroid sheet</span>
+            </div>
+            <div data-field-controls role="group" aria-label="Gyroid dimensions" hidden>
+              <label for="field-pitch">Pitch <output for="field-pitch" data-field-pitch-value>9.0 mm</output></label>
+              <input id="field-pitch" data-field-pitch type="range" min="7" max="14" step="0.5" value="9">
+              <label for="field-wall">Wall <output for="field-wall" data-field-wall-value>1.2 mm</output></label>
+              <input id="field-wall" data-field-wall type="range" min="0.6" max="2" step="0.1" value="1.2">
+              <button class="meld-text-button" type="button" data-field-reset>Reset</button>
+            </div>
+          </figcaption>
+        </figure>
+        <nav class="meld-jumps meld-label" aria-label="Jump to a section">
+          <a href="#outsole">Outsole <span aria-hidden="true">↘</span></a>
+          <a href="#editing">Agent edits <span aria-hidden="true">↘</span></a>
+          <a href="#sdf">SDF math <span aria-hidden="true">↘</span></a>
+          <a href="#films">Sculpture <span aria-hidden="true">↘</span></a>
+          <a href="#nodes">Nodes <span aria-hidden="true">↘</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <article class="meld-wrap meld-article" aria-label="Making MeldSDF">
+      <section class="meld-section meld-outsole" id="outsole" aria-labelledby="outsole-title">
+        <div class="meld-outsole-head">
+          <p class="meld-kicker meld-label">Footwear study</p>
+          <h2 id="outsole-title">An outsole in nine Areas</h2>
+        </div>
+        <figure class="meld-film meld-film--lead">
+          <video id="film-tread" width="1920" height="1080" controls muted loop playsinline preload="none" poster="media/tread.webp" aria-label="Megagrip tread study. 30 seconds with stereo sound and no speech.">
+            <source src="media/tread.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <div class="meld-lead-caption">
+              <h3>Megagrip tread study <span class="meld-label">0:30</span></h3>
+              <p>At 0:17 the heel lug rises. Eight teeth extend along its edge, each with a quiet snap. I isolated the teeth by comparing the same tread with the tooth rows switched on and off in Meld.</p>
+            </div>
+            <div class="meld-film-actions meld-label">
+              <button type="button" data-film-seek="0" aria-controls="film-tread" aria-label="Restart the Megagrip tread study" hidden>Restart</button>
+              <button type="button" data-film-seek="3" aria-controls="film-tread" hidden>Nine flex grooves at 0:03 <span aria-hidden="true">↗</span></button>
+              <button type="button" data-film-seek="17.1" aria-controls="film-tread" hidden>Heel teeth at 0:17 <span aria-hidden="true">↗</span></button>
+              <button type="button" data-film-sound aria-controls="film-tread" hidden>Sound on</button>
+              <a href="media/tread.mp4">Open MP4 <span aria-hidden="true">↗</span></a>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="meld-outsole-detail">
+          <div class="meld-prose">
+            <p>I modeled the tread from one photograph and inferred the depth. Nine editable Areas hold 74 additions and 66 cuts. Each Area has its own stack, so I can edit one tread bank at a time.</p>
+            <p>I grouped 693 teeth into 17 mesh inputs. Each center lug has its own pin cutter so I can move its recess by hand.</p>
+          </div>
+          <figure class="meld-plate">
+            <a href="media/outsole.webp" data-meld-zoom="Megagrip trail outsole" aria-label="Enlarge the outsole render"><img src="media/outsole.webp" width="2800" height="1400" loading="lazy" decoding="async" alt="Raking view of a Megagrip trail outsole, showing banks of tread lugs, small teeth and pin recesses"></a>
+            <figcaption class="meld-label"><span>Megagrip trail outsole · Oblique view</span><a href="media/outsole.webp" data-meld-zoom="Megagrip trail outsole">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="meld-section" id="editing" aria-labelledby="editing-title">
+        <div class="meld-section-head">
+          <h2 id="editing-title">Editing an agent’s model</h2>
+          <div class="meld-prose">
+            <p>The agent assembles each Area with Meld’s Python API. Each input stays in Blender as a named object with its own modifier. I can use the same name to find the cutter in the Outliner or in Python.</p>
+          </div>
+        </div>
+        <div class="meld-edit-grid">
+          <div>
+            <h3>Set Blend from Python</h3>
+            <p class="meld-source-note">In Blender, with Meld available and <em>Megagrip.blend</em> open, set the pin cutter’s Blend from 0.05 mm to 0.10 mm. The API takes distances in meters.</p>
+            <pre><code><span class="meld-code-key">import</span> bpy, meld
+
+pin = bpy.data.objects[<span class="meld-code-string">"Bridge inner Y | Blind mold pin"</span>]
+meld.set_param(pin, <span class="meld-code-string">"Blend"</span>, <span class="meld-code-key">0.0001</span>)</code></pre>
+          </div>
+          <div class="meld-prose">
+            <h3>Set the same value by hand</h3>
+            <ol class="meld-steps">
+              <li>In the Outliner, expand the Area’s <strong>Shapes</strong> collection. Use the eye icon to reveal <strong>Bridge inner Y | Blind mold pin</strong> and select it. Show viewport overlays to see the cutter.</li>
+              <li>Set <strong>Blend</strong> to <strong>0.10 mm</strong> in the Meld panel or the <strong>Meld Shape</strong> modifier. Drag the cutter to move the recess. Blender reevaluates that Area from the existing stack.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="meld-edit-note meld-prose">The Shapes arrows in the Meld panel change the order of an input. A cut works on the solid built by the earlier shapes in the stack. Put the cut before a lug and that lug stays intact.</p>
+      </section>
+
+      <section class="meld-section meld-distance" id="sdf" aria-labelledby="sdf-title">
+        <div class="meld-prose">
+          <h2 id="sdf-title">What is a signed distance field?</h2>
+          <p>At any point, a signed distance field (SDF) gives the distance to the nearest point on the surface. The value is negative inside, zero on the surface and positive outside.</p>
+          <div class="meld-formula"><code>d(p) = ‖p − c‖ − r</code></div>
+          <p>For this sphere, start with the distance from a sample point <var>p</var> to the center <var>c</var> and subtract the radius <var>r</var>, 12 mm. Meld combines values like these to add or cut material.</p>
+        </div>
+        <img src="media/distance.svg" width="720" height="420" loading="lazy" decoding="async" alt="Cross section of a sphere with a 12 mm radius. Three points along a ray are 6, 12 and 18 mm from the center. Their signed distances to the surface are −6 mm inside, 0 mm at the surface and +6 mm outside.">
+      </section>
+
+      <section class="meld-section meld-gyroid-explainer" id="gyroid-math" aria-labelledby="gyroid-title">
+        <div class="meld-prose">
+          <h2 id="gyroid-title">A sheet made from waves</h2>
+          <p>Three waves form a repeating gyroid. Pitch sets the distance between repeats. Wall sets the thickness of the sheet around the zero surface.</p>
+          <div class="meld-formula"><code>ω = 2π / pitch</code><code>(x, y, z) = ωp</code><code>g = sin x cos y + sin y cos z + sin z cos x</code><code>d ≈ g / (ω max(‖∇g‖, 0.25))</code><code>sheet = |d| − wall / 2</code></div>
+          <p>Scale a point <var>p</var> in millimeters to get the angles <var>x</var>, <var>y</var> and <var>z</var>. Dividing by the local slope gives an approximate distance near the surface. The 0.25 floor keeps the divisor from vanishing.</p>
+          <p>I built the Blender gyroid through Meld’s Python API. At 9 mm pitch and 1.2 mm wall thickness, the rounded box yielded one closed mesh with 132,480 vertices on a 0.25 mm grid.</p>
+          <a class="meld-gyroid-return meld-label" href="#gyroid">Back to the live gyroid <span aria-hidden="true">↑</span></a>
+        </div>
+        <figure class="meld-plate">
+          <a href="media/shapes.webp" data-meld-zoom="Early Meld shape studies" aria-label="Enlarge the early shape studies"><img src="media/shapes.webp" width="1600" height="750" loading="lazy" decoding="async" alt="Forty early Meld studies in four rows, from stars and curved sweeps to ripples, gyroids and patterned cuts"></a>
+          <figcaption class="meld-label"><span>Early studies · Profiles, sweeps, patterns, meshes</span><a href="media/shapes.webp" data-meld-zoom="Early Meld shape studies">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </section>
+
+      <section class="meld-section" id="field-math" aria-labelledby="math-title">
+        <div class="meld-section-head">
+          <div>
+            <p class="meld-kicker meld-label">Smooth subtraction</p>
+            <h2 id="math-title">Round the lip</h2>
+          </div>
+          <div class="meld-prose">
+            <p>A sphere 45 mm across cuts into a 40 mm cube. Its center sits on the right face, 20 mm from the cube’s center. Change Blend and watch the lip in the magnified view. Both shapes stay put.</p>
+            <p>In Blender, with 0.5 mm voxels, the 5 mm blend removed 1,282 mm³ more material than the sharp cut. That rounded lip changes the silhouette.</p>
+          </div>
+        </div>
+        <figure class="meld-section-figure" data-cut>
+          <div class="meld-cut-plots">
+            <div class="meld-cut-main">
+              <svg viewBox="0 0 440 310" role="img" aria-labelledby="cut-main-title">
+                <title id="cut-main-title">Cross section of a box with a sphere cutting its right side</title>
+                <defs>
+                  <pattern id="cut-grid" width="25.75" height="25.75" patternUnits="userSpaceOnUse"><path d="M25.75 0H0V25.75" fill="none" stroke="#242c29" stroke-width="1"/></pattern>
+                </defs>
+                <rect width="440" height="310" fill="url(#cut-grid)"/>
+                <circle class="meld-cut-sphere" cx="293" cy="158" r="115.875"/>
+                <path class="meld-cut-live" data-cut-main d="M87 55H239.92A115.875 115.875 0 0 0 239.92 261H87Z"/>
+                <path class="meld-cut-hard" d="M87 55H239.92A115.875 115.875 0 0 0 239.92 261H87Z"/>
+                <path class="meld-cut-dim" d="M87 275v12m0-6h206m0-6v12M190 152v12m-6-6h12m91 0h12m-6-6v12m-103 14h103m-103-4v8m103-8v8"/>
+                <text x="190" y="301" text-anchor="middle">40 mm box</text>
+                <text x="241.5" y="201" text-anchor="middle">20 mm</text>
+                <text x="300" y="112">Ø 45 mm</text>
+                <path class="meld-cut-mark" d="M194.25 24.35h54.5v61.5h-54.5Z"/>
+              </svg>
+            </div>
+            <div class="meld-cut-lip">
+              <svg viewBox="0 0 268 310" role="img" aria-labelledby="cut-lip-title">
+                <title id="cut-lip-title">Enlargement of the lip at the top of the cut</title>
+                <defs><clipPath id="lip-window"><rect x="25" y="29" width="218" height="246"/></clipPath></defs>
+                <rect width="268" height="310" fill="url(#cut-grid)"/>
+                <g clip-path="url(#lip-window)">
+                  <path class="meld-cut-live" data-cut-lip d="M0 151.6H207.66A463.5 463.5 0 0 0 207.66 975.6H0Z"/>
+                  <path class="meld-cut-hard" d="M0 151.6H207.66A463.5 463.5 0 0 0 207.66 975.6H0Z"/>
+                </g>
+                <rect class="meld-cut-mark" x="25" y="29" width="218" height="246"/>
+                <text x="134" y="301" text-anchor="middle">Lip · 4× section</text>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="meld-cut-caption">
+            <div class="meld-cut-legend meld-label"><span><i aria-hidden="true"></i> Blended cut</span><span><i aria-hidden="true"></i> Hard contour</span></div>
+            <div class="meld-cut-controls" data-cut-controls hidden>
+              <span class="meld-label">Blend</span>
+              <div class="meld-options" role="group" aria-label="Cut blend distance">
+                <button type="button" data-cut-blend="0" aria-pressed="true">0 mm</button>
+                <button type="button" data-cut-blend="2" aria-pressed="false">2 mm</button>
+                <button type="button" data-cut-blend="5" aria-pressed="false">5 mm</button>
+              </div>
+              <output class="meld-visually-hidden" aria-live="polite" data-cut-status>Hard cut, 0 mm Blend</output>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="meld-math-grid">
+          <div class="meld-prose">
+            <h3>Combine two fields</h3>
+            <p>Call the solid’s field <var>a</var> and the new shape’s field <var>b</var>.</p>
+            <dl class="meld-equations">
+              <div><dt>Union</dt><dd><code>min(a, b)</code></dd></div>
+              <div><dt>Cut</dt><dd><code>max(a, −b)</code></dd></div>
+              <div><dt>Overlap</dt><dd><code>max(a, b)</code></dd></div>
+            </dl>
+            <p>A union keeps a point if either field is negative. For a cut, reversing the sign of <var>b</var> turns the cutter inside out. Taking the larger value keeps only points inside the solid and outside the cutter.</p>
+          </div>
+          <div class="meld-prose">
+            <h3>Blend stays near the seam</h3>
+            <p>For Blend <var>k</var> greater than zero, the smooth minimum adjusts the result where the two distances are close.</p>
+            <div class="meld-formula"><code>h = max(1 − |a − b| / k, 0)</code><code>smin(a, b, k) = min(a, b) − k h² / 4</code><code>smooth cut = −smin(−a, b, k)</code></div>
+            <p>At zero Blend, use the hard operation. When the two inputs to <code>smin</code> differ by at least <var>k</var>, the correction drops to zero. That’s why the far corners keep their shape.</p>
+          </div>
+        </div>
+        <div class="meld-math-grid">
+          <div class="meld-prose">
+            <h3>How fine is fine enough?</h3>
+            <p>The drawing follows the equation directly. Blender samples it on a grid of tiny cells called voxels. I held Blend at 2 mm and compared each mesh vertex with the surface calculated independently in Python.</p>
+            <p>At 1 mm spacing the largest error exceeded my half-voxel limit. Both finer grids passed. The tradeoff was time to rebuild the mesh.</p>
+          </div>
+          <div class="meld-prose">
+            <table class="meld-sampling">
+              <caption class="meld-label">Cube test · Blender 5.2 · Four CPU threads</caption>
+              <thead><tr><th scope="col">Voxel</th><th scope="col">Max error</th><th scope="col">Rebuild</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1.00 mm</th><td>0.531 mm</td><td>0.09 s</td></tr>
+                <tr><th scope="row">0.50 mm</th><td>0.207 mm</td><td>0.21 s</td></tr>
+                <tr><th scope="row">0.25 mm</th><td>0.103 mm</td><td>1.10 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="meld-section" id="films" aria-labelledby="films-title">
+        <div class="meld-section-head">
+          <div>
+            <p class="meld-kicker meld-label">Two short films</p>
+            <h2 id="films-title">Female Pose</h2>
+          </div>
+          <div class="meld-prose">
+            <p>I modeled the figure from a photograph of a small stone sculpture. Both films follow the same six additions and six cuts.</p>
+          </div>
+        </div>
+        <div class="meld-films">
+          <figure class="meld-film">
+            <video id="film-build" width="1080" height="1350" controls muted loop playsinline preload="none" poster="media/build.webp" aria-label="Female Pose, Build. 30 seconds with stereo sound and no speech.">
+              <source src="media/build.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <div class="meld-film-head"><h3>Build</h3><span class="meld-label">0:30</span></div>
+              <p>The brass cutter lifts to reveal the incised leaf.</p>
+              <div class="meld-film-actions meld-label">
+                <button type="button" data-film-seek="0" aria-controls="film-build" aria-label="Restart Build" hidden>Restart</button>
+                <button type="button" data-film-seek="12" aria-controls="film-build" hidden>Leaf at 0:12 <span aria-hidden="true">↗</span></button>
+                <button type="button" data-film-sound aria-controls="film-build" hidden>Sound on</button>
+                <a href="media/build.mp4">Open MP4 <span aria-hidden="true">↗</span></a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="meld-film">
+            <video id="film-merge-cut" width="1080" height="1350" controls muted loop playsinline preload="none" poster="media/merge-cut.webp" aria-label="Female Pose, Merge and Cut. 30 seconds with stereo sound and no speech.">
+              <source src="media/merge-cut.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <div class="meld-film-head"><h3>Merge and Cut</h3><span class="meld-label">0:30</span></div>
+              <p>A transparent cutter shows the leaf at three depths.</p>
+              <div class="meld-film-actions meld-label">
+                <button type="button" data-film-seek="0" aria-controls="film-merge-cut" aria-label="Restart Merge and Cut" hidden>Restart</button>
+                <button type="button" data-film-seek="10" aria-controls="film-merge-cut" hidden>Leaf at 0:10 <span aria-hidden="true">↗</span></button>
+                <button type="button" data-film-sound aria-controls="film-merge-cut" hidden>Sound on</button>
+                <a href="media/merge-cut.mp4">Open MP4 <span aria-hidden="true">↗</span></a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="meld-film-details meld-label">
+          <a href="media/process.webp" data-meld-zoom="Three stages of Female Pose">Three modeling stages <span aria-hidden="true">↗</span></a>
+          <a href="media/fold.webp" data-meld-zoom="Detail of the carved fold">Carved fold detail <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="meld-section" id="nodes" aria-labelledby="nodes-title">
+        <div class="meld-section-head">
+          <div>
+            <p class="meld-kicker meld-label">Blender Geometry Nodes</p>
+            <h2 id="nodes-title">Inside the graph</h2>
+          </div>
+          <div class="meld-prose">
+            <p>Python builds the node groups once. Blender saves them in the file, so I can keep modeling after the agent leaves and even with the Meld panel switched off. Follow a shape through the graph and open any view to inspect the connections.</p>
+          </div>
+        </div>
+        <figure class="meld-plate meld-workspace">
+          <a href="media/workspace.webp" data-meld-zoom="Meld panel in Blender" aria-label="Enlarge the Blender modeling workspace"><img src="media/workspace.webp" width="1900" height="1180" loading="lazy" decoding="async" alt="Blender viewport with three tread tiles and the Meld panel showing a selected hexagonal lug, its dimensions and a 1 mm Blend"></a>
+          <figcaption class="meld-label"><span>Separate lug study · Hexagonal lug with a 1 mm Blend</span><a href="media/workspace.webp" data-meld-zoom="Meld panel in Blender">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <div class="meld-atlas" data-node-atlas>
+          <div class="meld-node-tabs" role="tablist" aria-label="Geometry Nodes stages" hidden>
+            <button type="button" role="tab" id="tab-shape" aria-controls="node-shape" aria-selected="true">Shape</button>
+            <button type="button" role="tab" id="tab-area" aria-controls="node-area" aria-selected="false">Area</button>
+            <button type="button" role="tab" id="tab-distance" aria-controls="node-distance" aria-selected="false">Distance</button>
+            <button type="button" role="tab" id="tab-blend" aria-controls="node-blend" aria-selected="false">Blend</button>
+          </div>
+          <section class="meld-node" id="node-shape" data-node-pane aria-label="Shape modifier">
+            <figure class="meld-plate">
+              <a href="media/nodes-shape.webp" data-meld-zoom="Meld Shape node graph" aria-label="Enlarge the Meld Shape node graph"><img src="media/nodes-shape.webp" width="1900" height="1110" loading="lazy" decoding="async" alt="Meld Shape Geometry Nodes group showing the modifier inputs and paths for previews, copies and settings"></a>
+              <figcaption><h3>Meld Shape</h3><p>The Shape modifier builds a preview and sends one point per copy. Each point carries settings such as size, operation and Blend to the Area.</p><a class="meld-label" href="media/nodes-shape.webp" data-meld-zoom="Meld Shape node graph">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+          </section>
+          <section class="meld-node" id="node-area" data-node-pane aria-label="Area modifier">
+            <figure class="meld-plate">
+              <a href="media/nodes-area.webp" data-meld-zoom="Meld Area node graph" aria-label="Enlarge the Meld Area node graph"><img src="media/nodes-area.webp" width="1900" height="1110" loading="lazy" decoding="async" alt="Meld Area Geometry Nodes group arranged in three stages, ending with the mesh output"></a>
+              <figcaption><h3>Meld Area</h3><p>The Area gathers Shape points from its collection, sorts them by Order and applies them one at a time. After the last shape it meshes the zero surface of the combined field.</p><a class="meld-label" href="media/nodes-area.webp" data-meld-zoom="Meld Area node graph">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+          </section>
+          <section class="meld-node" id="node-distance" data-node-pane aria-label="Primitive distance">
+            <figure class="meld-plate">
+              <a href="media/nodes-distance.webp" data-meld-zoom="Meld Primitive Distance node graph" aria-label="Enlarge the Meld Primitive Distance node graph"><img src="media/nodes-distance.webp" width="1900" height="1110" loading="lazy" decoding="async" alt="Meld Primitive Distance group with separate branches for outline, round forms and pattern fields"></a>
+              <figcaption><h3>Primitive Distance</h3><p>The group evaluates a point in the shape’s local coordinates and chooses a distance formula. Profiles gain height and rounded edges here. Round primitives and repeating fields have their own branches.</p><a class="meld-label" href="media/nodes-distance.webp" data-meld-zoom="Meld Primitive Distance node graph">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+          </section>
+          <section class="meld-node" id="node-blend" data-node-pane aria-label="Blend block">
+            <figure class="meld-plate">
+              <a href="media/nodes-blend.webp" data-meld-zoom="Meld Area, block 10" aria-label="Enlarge Meld Area block 10"><img src="media/nodes-blend.webp" width="1900" height="1110" loading="lazy" decoding="async" alt="Block 10 inside Meld Area, with field calculations followed by grid operations"></a>
+              <figcaption><h3>Block 10 · Blend</h3><p>A grid only carries a sign where values have been written. Block 10 builds a bounded voxel region around the shape so the grid operation has a solid interior to work with. That keeps the blend from producing a hollow shell.</p><a class="meld-label" href="media/nodes-blend.webp" data-meld-zoom="Meld Area, block 10">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
+            </figure>
+          </section>
+        </div>
+      </section>
+    </article>
+
+    <a class="cs__next" data-next href="../rotoboss/"><div><small class="mono">Next project</small><strong data-next-title>Rotoboss</strong></div><div class="media media--frame" data-next-media><img src="../rotoboss/media/cover.webp" width="680" height="425" loading="lazy" alt=""></div></a>
+    <footer class="foot"><div class="foot__row"><span>&copy; 2026 Ken Bechtold</span><nav aria-label="Links"><a href="mailto:ken@afterthehomework.com">Email</a></nav><a href="#top">Top &uarr;</a></div></footer>
+  </main>
+
+  <dialog class="meld-dialog" aria-labelledby="meld-dialog-title" data-meld-dialog>
+    <header class="meld-dialog-head">
+      <h2 id="meld-dialog-title" data-zoom-title>Full image</h2>
+      <button type="button" class="meld-text-button" data-zoom-size aria-controls="meld-dialog-view" aria-pressed="false">Actual size</button>
+      <button type="button" class="meld-text-button" data-zoom-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="meld-dialog-view" id="meld-dialog-view" tabindex="0" role="region" aria-label="Image viewer. At actual size use the arrow keys, scroll or drag to pan."><img data-zoom-image alt=""></div>
+  </dialog>
+  <script type="module" src="../../assets/js/case.js?v=portfolio-20261117"></script>
+  <script type="module" src="meldsdf.js"></script>
+  <script type="module" src="field.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="distance-title distance-desc">
+  <title id="distance-title">Signed distance across a sphere</title>
+  <desc id="distance-desc">A circle shows a cross-section of a sphere with a 12 mm radius. Three points on a ray lie 6, 12, and 18 mm from the center. Their signed distances from the surface are −6 mm inside, 0 mm on the surface, and +6 mm outside.</desc>
+
+  <defs>
+    <radialGradient id="interior" cx="42%" cy="44%" r="64%">
+      <stop stop-color="#173c2a"/>
+      <stop offset="1" stop-color="#10231a"/>
+    </radialGradient>
+  </defs>
+
+  <path fill="#08080a" d="M0 0h720v420H0z"/>
+  <g fill="none" stroke-width="1.35">
+    <circle cx="215" cy="210" r="198" stroke="#24312b"/>
+    <circle cx="215" cy="210" r="165" stroke="#31483b"/>
+    <circle cx="215" cy="210" r="132" fill="url(#interior)" stroke="#77e8ad" stroke-opacity=".13" stroke-width="10"/>
+    <circle cx="215" cy="210" r="99" stroke="#3f6852"/>
+    <circle cx="215" cy="210" r="66" stroke="#3f6852"/>
+  </g>
+
+  <path d="M215 210h253" fill="none" stroke="#7ba18a" stroke-width="1.65"/>
+  <path d="m460 204 8 6-8 6" fill="none" stroke="#7ba18a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215 218v124m-6 0h12" fill="none" stroke="#6b9780" stroke-width="1.65"/>
+  <circle cx="215" cy="210" r="132" fill="none" stroke="#87e9b6" stroke-width="3"/>
+  <path d="M207 210h16m-8-8v16" fill="none" stroke="#b2d2be" stroke-width="1.8"/>
+  <g fill="#b2d2be" font-family="ui-monospace, Consolas, monospace" font-size="24" text-anchor="end">
+    <text x="200" y="198">c</text>
+    <text x="201" y="289" paint-order="stroke" stroke="#163624" stroke-linejoin="round" stroke-width="5">12 mm</text>
+  </g>
+
+  <g fill="none" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M281 210v-45l65-65h167" stroke="#669983"/>
+    <path d="m347 210 30-30h100l22 22h14" stroke="#87e9b6"/>
+    <path d="M413 210v22l82 82h18" stroke="#8c9994"/>
+  </g>
+  <g stroke="#08080a" stroke-width="3">
+    <circle cx="281" cy="210" r="7.5" fill="#a2d5b8"/>
+    <circle cx="347" cy="210" r="9" fill="#87e9b6"/>
+    <circle cx="413" cy="210" r="7.5" fill="#e5ece8"/>
+  </g>
+  <circle cx="347" cy="210" r="2.25" fill="#08080a"/>
+
+  <g font-family="system-ui, sans-serif" font-size="25" font-weight="550">
+    <text x="532" y="83" fill="#b2d2be">Inside</text>
+    <text x="532" y="185" fill="#87e9b6">Surface</text>
+    <text x="532" y="297" fill="#c8d1cc">Outside</text>
+  </g>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="37" font-weight="600" letter-spacing="-1.4">
+    <text x="530" y="128" fill="#e5ece8">−6 mm</text>
+    <text x="530" y="230" fill="#87e9b6">0 mm</text>
+    <text x="530" y="342" fill="#e5ece8">+6 mm</text>
+  </g>
+</svg>
