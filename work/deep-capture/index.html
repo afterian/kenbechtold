@@ -4,15 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deep Capture — Ken Bechtold</title>
-  <meta name="description" content="Systems architecture connecting physical product capture with 3D, AI and creative workflows.">
+  <meta name="description" content="How Ken Bechtold built Deep Capture Studio at Nike to turn physical samples into reusable digital product assets.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#08080a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; fill=&#x27;%2308080a&#x27;/%3E%3Ccircle cx=&#x27;16&#x27; cy=&#x27;16&#x27; r=&#x27;6&#x27; fill=&#x27;%2333ff99&#x27;/%3E%3C/svg%3E">
   <script>document.documentElement.classList.remove('no-js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media=&#x27;all&#x27;">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media=&#x27;all&#x27;"></noscript>
+  <link rel="preload" href="media/dc-20261213/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <style data-source="../../assets/css/site.css?v=portfolio-20261117">/* ==========================================================================
    Ken Bechtold — site stylesheet ("Monolith")
    Documented in /StyleGuide.md. Living reference: /work/template/
@@ -335,6 +332,9 @@ figcaption, .caption { margin-top: 10px; font: 500 var(--t-label)/1.4 var(--mono
 .cs__sub dl { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 40px; }
 .cs__sub dt { color: var(--mut); }
 .cs__sub dd { grid-row: 2; color: var(--fg); }
+.studio-credit { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.studio-credit img { flex: 0 0 32px; width: 32px; height: 32px; }
+.studio-credit span { min-width: 0; }
 
 .cs__viewer { padding: 0 var(--pad); }
 .cs__viewer [data-viewer] { height: clamp(420px, 80vh, 920px); border: 1px solid var(--line); background: radial-gradient(60% 65% at 50% 46%, #1b1c21, #0c0c0f 60%, var(--bg)); }
@@ -450,6 +450,7 @@ figcaption, .caption { margin-top: 10px; font: 500 var(--t-label)/1.4 var(--mono
   .foot__row nav { display: none; }
 }
 @media (max-width: 560px) {
+  .studio-credit { flex-direction: column; align-items: flex-start; gap: 6px; }
   .bar { gap: 14px; }
   .bar__id span, .bar__links .l { display: none; }
   .bar__links .s { display: inline; }
@@ -616,40 +617,2653 @@ figcaption, .caption { margin-top: 10px; font: 500 var(--t-label)/1.4 var(--mono
 @media(max-width:800px) { .dc-slide { min-height:0; margin-top:70px; }.dc-slide-body { grid-template-columns:1fr; padding:34px 0 8px; gap:30px; }.dc-slide h2 { font-size:clamp(36px,7vw,62px); max-width:20ch; }.dc-slide h2 br { display:none; }.dc-slide-copy>p { max-width:54ch; }.dc-slide-copy ul { max-width:none; }.dc-slide-copy>p.dc-slide-secondary { max-width:54ch; }.dc-slide-visual { min-height:390px; }.dc-slide-wide-intro { grid-template-columns:1fr; gap:22px; padding:34px 0 30px; }.dc-slide-wide-intro>p { max-width:55ch; }.dc-ai-panels { gap:16px; }.dc-ai-panels h3 { font-size:24px; }.dc-ai-panels p { font-size:13px; }.dc-ai-art { height:180px; }.dc-ai-model i { width:70px; height:70px; }.dc-platform-core strong { font-size:46px; }.dc-pipe-branch strong { font-size:35px; }.dc-material-grid { max-width:500px; gap:28px; }.dc-slide-foot { margin-top:25px; }.dc-creation-core strong { font-size:40px; }.dc-creation-destinations { max-width:500px; }.dc-creation-destinations strong { font-size:24px; } }
 @media(max-width:560px) { .dc-presentation .dc-deck-index { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; font-size:9px; padding:22px 0; }.dc-presentation .dc-deck-index a { width:auto; }.dc-slide { margin-top:54px; scroll-margin-top:60px; }.dc-slide-head { align-items:flex-start; font-size:8px; gap:14px; padding-top:14px; }.dc-slide-head span:last-child { text-align:right; max-width:24ch; }.dc-slide-body { padding-top:30px; gap:26px; }.dc-slide h2 { font-size:clamp(34px,9.3vw,48px); letter-spacing:-.03em; line-height:1.03; }.dc-slide-copy>p { margin-top:20px; font-size:16px; }.dc-slide-copy>p.dc-slide-secondary { font-size:14px; }.dc-slide-copy ul { margin-top:22px; }.dc-slide-copy li { font-size:13px; }.dc-slide-role { margin-top:24px; }.dc-slide-visual { min-height:310px; }.dc-visual-note { top:14px; left:14px; right:14px; font-size:7px; }.dc-platform-diagram { padding:50px 20px 25px; }.dc-platform-core { padding:20px; width:220px; }.dc-platform-core strong { font-size:38px; }.dc-platform-source,.dc-platform-outputs { font-size:9px; }.dc-platform-line { height:22px; }.dc-platform-outputs span { padding:10px 15px; }.dc-pipeline-diagram { padding:48px 20px 24px; }.dc-pipe-branch { gap:15px; margin:24px 0; }.dc-pipe-branch strong { font-size:28px; }.dc-pipe-branch .mono { font-size:8px; }.dc-material-visual { padding:49px 18px 28px; }.dc-material-grid { gap:25px 16px; }.dc-swatch { max-width:95px; }.dc-material-grid .mono { font-size:8px; }.dc-visual-caption { font-size:8px; gap:12px; bottom:18px; }.dc-ai-panels { grid-template-columns:1fr; gap:30px; }.dc-ai-art { height:230px; }.dc-ai-panels article>.mono { margin:17px 0 10px; }.dc-ai-panels h3 { font-size:29px; }.dc-ai-panels p { font-size:14px; max-width:none; margin-top:12px; }.dc-ai-model i { width:100px; height:100px; }.dc-rendering-inputs { font-size:8px; gap:10px; bottom:18px; left:12px; right:12px; }.dc-rendering-inputs span { padding:9px 10px; }.dc-rendering-inputs b { font-size:16px; }.dc-creation-visual { padding:52px 18px 30px; }.dc-creation-core { width:100%; padding:23px 15px; }.dc-creation-core strong { font-size:32px; }.dc-creation-destinations { gap:10px; padding-top:35px; }.dc-creation-destinations strong { font-size:18px; }.dc-creation-destinations .mono { font-size:7px; }.dc-slide-foot { font-size:8px; align-items:flex-start; gap:15px; padding-top:15px; }.dc-slide-foot>span { max-width:23ch; }.dc-slide-foot>a { text-align:right; padding:0; min-height:35px; max-width:23ch; } }
 </style>
-  <style data-source="hero-video.css">.dc-video-stage .dc-stage-top,.dc-video-stage .dc-stage-bottom { position:static; width:auto; max-width:none; margin:0; padding:14px 18px; background:var(--bg-2); flex-wrap:wrap; }
-.dc-video-stage video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; }
-.dc-video-stage [hidden] { display:none !important; }
-.dc-video-stage>img { min-height:0; aspect-ratio:16/9; object-fit:contain; }
-@media(max-width:560px) { .dc-video-stage .dc-stage-top,.dc-video-stage .dc-stage-bottom { font-size:8px; padding:12px; } .dc-video-stage .dc-stage-top span:last-child { max-width:none; } }
+  <style data-source="hero-video.css?v=dc-20261213">@font-face {
+  font-family: Archivo;
+  src: url("media/dc-20261213/archivo.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 
-.dc-real-capture { display:flex; flex-direction:column; justify-content:center; overflow:hidden; background:#000; }
-.dc-real-capture .dc-visual-note { position:static; padding:16px; }
-.dc-real-capture img { display:block; position:static; width:100%; height:auto; max-width:100%; object-fit:contain; }
-.dc-capability-note { padding:24px; display:flex; flex-direction:column; justify-content:center; gap:20px; }
-.dc-capability-note p { font-size:clamp(22px,3vw,40px); line-height:1.2; }
-.dc-capability-note small { color:var(--mut); }
-.dc-scan-demo { margin:30px 0 0; border:1px solid var(--line); background:#000; }
-.dc-scan-demo video { display:block; width:100%; max-width:938px; height:auto; margin:0 auto; }
-.dc-scan-demo figcaption { padding:16px; font-size:9px; line-height:1.6; color:var(--mut); }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("media/dc-20261213/mono.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html { scroll-behavior: auto; }
+
+body[data-project="deep-capture"] {
+  --dc-gutter: clamp(18px, 4.2vw, 84px);
+  --dc-nav-height: 45px;
+  --dc-label: #aeb0b1;
+  --dc-copy: #c4c4c7;
+  --dc-section: clamp(50px, 7.2vw, 112px);
+  --dc-gap: clamp(14px, 2vw, 32px);
+}
+
+body[data-project="deep-capture"] > .bar {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
+body[data-project="deep-capture"] .code input:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.dc-skip {
+  position: fixed;
+  top: 8px;
+  left: var(--pad);
+  z-index: 60;
+  padding: 8px 14px;
+  color: var(--on-acc);
+  background: var(--acc);
+  translate: 0 -180%;
+}
+
+.dc-skip:focus { translate: 0; }
+
+.cs[id="main"] { scroll-margin-top: var(--bar); }
+
+.cs :is(.dc-chapter, .dc-scene, .dc-pipeline)[id],
+#samples,
+#explainer,
+#scan-video {
+  scroll-margin-top: calc(var(--bar) + var(--dc-nav-height) + 10px);
+}
+
+.dc-nav {
+  position: sticky;
+  z-index: 10;
+  top: var(--bar);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0 clamp(14px, 2.3vw, 36px);
+  min-height: var(--dc-nav-height);
+  padding-inline: var(--dc-gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--dc-label);
+  font-size: .74rem;
+  font-weight: 400;
+  letter-spacing: .035em;
+}
+
+.dc-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .58em;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.dc-nav a { min-height: 34px; }
+.dc-nav a:focus-visible { outline-offset: -3px; }
+.dc-nav a:is(:hover, :focus-visible) { color: var(--fg); }
+.dc-all > span { color: var(--acc); }
+.dc-jumps { display: flex; gap: clamp(16px, 3.7vw, 60px); }
+.dc-jumps > a { position: relative; }
+.dc-jumps > a > span { color: var(--dc-label); }
+
+.dc-jumps > a[aria-current],
+.dc-jumps > a[aria-current] > span { color: var(--acc); }
+
+.dc-jumps > a[aria-current]::after {
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.dc-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--acc);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.dc-wrap {
+  width: min(calc(100% - var(--dc-gutter) * 2), 105rem);
+  margin-inline: auto;
+}
+
+.dc-studio, .dc-results, .dc-tech { padding-bottom: var(--dc-section); }
+
+.dc-cover {
+  --dc-cover-offset: calc(var(--bar) + var(--dc-nav-height));
+  --dc-cover-height: max(35rem, calc(100svh - var(--dc-cover-offset)));
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--bg);
+}
+
+.dc-opening {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--dc-cover-height);
+  padding: clamp(25px, 5svh, 66px) var(--dc-gutter);
+}
+
+.dc-opening::before,
+.dc-opening::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.dc-opening::before {
+  background: url("media/dc-20261213/rig-explainer.webp") calc(50% + 24vw) center /
+    max(90vw, calc(var(--dc-cover-height) * 16 / 9)) auto no-repeat;
+}
+
+.dc-opening::after {
+  background:
+    linear-gradient(90deg, var(--bg) 16%, #08080af5 38%, #08080a40 59%, transparent 73%),
+    linear-gradient(0deg, var(--bg), transparent 24%);
+}
+
+.dc-kicker {
+  display: block;
+  margin-bottom: clamp(10px, 1.4vw, 18px);
+  color: var(--acc);
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .09em;
+  line-height: 1.4;
+}
+
+.dc-title h1,
+.dc-chapter :is(h2, h3, h4) {
+  color: var(--fg);
+  font-weight: 780;
+  letter-spacing: -.043em;
+  line-height: .97;
+  text-wrap: balance;
+}
+
+.dc-title h1 {
+  font-size: clamp(4.4rem, min(11.9vw, 22svh), 29rem);
+  font-weight: 900;
+  font-stretch: 88%;
+  letter-spacing: -.042em;
+  line-height: .78;
+  text-transform: uppercase;
+  text-wrap: wrap;
+}
+
+.dc-title h1 > span { display: block; }
+.dc-title h1 > span + span { margin-top: .045em; }
+
+.dc-title { position: relative; }
+
+.dc-title .dc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  margin-bottom: clamp(20px, 4svh, 62px);
+  color: var(--fg);
+  font-size: clamp(.69rem, .82vw, .98rem);
+  letter-spacing: .12em;
+}
+
+.dc-title .dc-kicker::before {
+  width: 7px;
+  height: 7px;
+  background: var(--acc);
+  box-shadow: 0 0 14px rgb(var(--acc-rgb) / .34);
+  content: "";
+}
+
+.dc-opening-copy {
+  position: relative;
+  width: min(100%, 42rem);
+  margin-top: clamp(22px, 4.2svh, 66px);
+}
+
+.dc-opening-copy p {
+  max-width: min(27ch, 45vw);
+  color: var(--fg);
+  font-size: clamp(1.1rem, 2.12vw, 3rem);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.13;
+  text-wrap: pretty;
+}
+
+.dc-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  min-height: 44px;
+  margin-top: clamp(12px, 2.3svh, 36px);
+  padding: 0 .2em;
+  border-block: 1px solid rgb(var(--acc-rgb) / .34);
+  color: var(--acc);
+  font-size: clamp(.69rem, .82vw, .9rem);
+  line-height: 1.25;
+}
+
+.dc-watch > span { font-size: 1.45em; }
+.dc-watch:is(:hover, :focus-visible) { border-color: currentColor; color: var(--fg); }
+
+.dc-rig {
+  position: relative;
+  width: min(calc(100% - var(--dc-gutter) * 2), calc(max(15rem, 100svh - var(--dc-cover-offset) - 58px) * 16 / 9), 1920px);
+}
+
+.dc-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.dc-optics {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: var(--dc-optics, .72);
+  pointer-events: none;
+}
+
+.dc-optics > svg { width: 100%; height: 100%; overflow: visible; }
+.dc-optics :is(path, line) { vector-effect: non-scaling-stroke; }
+
+.dc-optic-label {
+  position: absolute;
+  right: 5.1%;
+  bottom: 7.3%;
+  color: var(--acc);
+  font-size: clamp(.56rem, .73vw, .84rem);
+  letter-spacing: .12em;
+}
+
+.dc-cover.is-cinematic .dc-opening {
+  position: sticky;
+  top: var(--dc-cover-offset);
+  align-self: start;
+  pointer-events: none;
+}
+
+.dc-cover.is-cinematic { display: grid; }
+
+.dc-cover.is-cinematic > :is(.dc-opening, .dc-rig) { grid-area: 1 / 1; }
+
+.dc-cover.is-cinematic .dc-watch:not([inert]) { pointer-events: auto; }
+.dc-cover.is-cinematic .dc-opening::before,
+.dc-cover.is-cinematic .dc-opening::after { display: none; }
+
+.dc-cover.is-cinematic #explainer {
+  --dc-rig-height: min(calc((100vw - var(--dc-gutter) * 2) * 9 / 16), max(15rem, 100svh - var(--dc-cover-offset) - 58px), 1080px);
+  --dc-rig-top: calc(var(--dc-cover-offset) + max(10px, (100svh - var(--dc-cover-offset) - var(--dc-rig-height) - 44px) / 2));
+  display: grid;
+  grid-template-areas: 'screen' 'caption';
+  /* Land the figure's hash at the pin release, where the film meets its caption. */
+  scroll-margin-top: calc(var(--dc-rig-top) - var(--dc-cover-height));
+}
+
+.dc-cover.is-cinematic .dc-rig::before {
+  grid-area: screen;
+  margin-top: var(--dc-cover-height);
+  aspect-ratio: 16 / 9;
+  content: '';
+}
+
+.dc-cover.is-cinematic .dc-rig > figcaption { grid-area: caption; }
+
+.dc-cover.is-cinematic .dc-opening-copy p {
+  opacity: calc(1 - var(--dc-copy-retreat, 0));
+  transform: translateX(calc(var(--dc-copy-retreat, 0) * -3.5rem));
+}
+
+.dc-cover.is-cinematic .dc-watch {
+  opacity: calc(1 - var(--dc-link-retreat, 0));
+  transform: translateX(calc(var(--dc-link-retreat, 0) * -2rem));
+}
+
+.dc-cover.is-cinematic .dc-watch:focus-visible { opacity: 1; }
+.dc-cover.is-cinematic .dc-title .dc-kicker { opacity: calc(1 - var(--dc-kicker-retreat, 0)); }
+
+.dc-cover.is-cinematic .dc-title h1 > span {
+  --dc-retreat: var(--dc-deep-retreat, 0);
+  opacity: calc(1 - var(--dc-retreat));
+  clip-path: inset(-.15em 0 calc(var(--dc-retreat) * 52% - .15em) -.12em);
+  transform: translateX(calc(var(--dc-retreat) * -9vw));
+}
+
+.dc-cover.is-cinematic .dc-title h1 > span + span {
+  --dc-retreat: var(--dc-capture-retreat, 0);
+  transform: translateX(calc(var(--dc-retreat) * -16vw));
+}
+
+.dc-cover.is-cinematic .dc-screen {
+  position: sticky;
+  z-index: 1;
+  top: var(--dc-rig-top);
+  grid-area: screen;
+  align-self: start;
+  margin-block-end: var(--dc-rig-caption, 44px);
+  transform: var(--dc-project, none);
+}
+
+.dc-cover.is-cinematic .dc-screen[inert] { pointer-events: none; }
+.dc-cover.is-cinematic .dc-screen[inert] video::-webkit-media-controls { display: none; }
+
+.dc-cover.is-cinematic .dc-screen::before,
+.dc-cover.is-cinematic .dc-screen::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.dc-cover.is-cinematic .dc-screen::before {
+  background: url("media/dc-20261213/rig-explainer.webp") center / 100% auto;
+  opacity: var(--dc-poster, 1);
+}
+
+.dc-cover.is-cinematic .dc-screen::after {
+  background:
+    linear-gradient(90deg, var(--bg) var(--dc-veil-stop, 31%), #08080a88 calc(var(--dc-veil-stop, 31%) + 6%), transparent calc(var(--dc-veil-stop, 31%) + 15%)),
+    linear-gradient(180deg, var(--bg), transparent 5%),
+    linear-gradient(0deg, var(--bg), transparent 19%);
+  opacity: var(--dc-veil, 1);
+}
+
+.dc-title-ink { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dc-cover[data-dc-entrance] .dc-title-ink {
+    animation: dc-title-arrive .94s cubic-bezier(.22, .82, .24, 1) .08s both;
+  }
+
+  .dc-cover[data-dc-entrance] .dc-title h1 > span + span .dc-title-ink { animation-delay: .18s; }
+
+  .dc-cover[data-dc-entrance] :is(.dc-title .dc-kicker, .dc-opening-copy, .dc-optic-label) {
+    animation: dc-detail-arrive .78s var(--ease) .24s both;
+  }
+
+  .dc-cover[data-dc-entrance] .dc-title .dc-kicker { animation-delay: .06s; }
+  .dc-cover[data-dc-entrance] .dc-optic-label { animation-delay: .42s; }
+
+  .dc-cover[data-dc-entrance] .dc-optic-trace {
+    stroke-dasharray: 1;
+    animation: dc-register 1.45s var(--ease) .15s both;
+  }
+
+  .dc-cover[data-dc-entrance] .dc-optic-sweep {
+    animation: dc-scanner-pass 2.4s cubic-bezier(.38, .05, .3, 1) .45s both;
+  }
+}
+
+@keyframes dc-title-arrive {
+  from { clip-path: inset(100% 0 -.14em -.14em); transform: translateY(.78em); }
+  to { clip-path: inset(-.14em 0 -.14em -.14em); transform: translateY(0); }
+}
+
+@keyframes dc-detail-arrive {
+  from { translate: 0 13px; filter: brightness(.52); }
+  to { translate: 0; filter: brightness(1); }
+}
+
+@keyframes dc-register { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@keyframes dc-scanner-pass {
+  0% { opacity: 0; transform: translateY(-170px); }
+  22%, 66% { opacity: .75; }
+  100% { opacity: 0; transform: translateY(325px); }
+}
+
+.dc-scene-head p:not(.dc-kicker) {
+  color: var(--dc-copy);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.dc-chapter :is(img, video) {
+  width: 100%;
+  height: auto;
+  background: var(--bg-2);
+}
+
+.dc-chapter video {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  color-scheme: dark;
+  background: #000;
+}
+
+#scan-video { aspect-ratio: 938 / 618; }
+#cross-video { aspect-ratio: 4 / 3; }
+
+.dc-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  max-width: none;
+  margin: 0;
+  padding-top: 10px;
+  color: var(--dc-label);
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .055em;
+  line-height: 1.45;
+}
+
+.dc-rig .dc-caption {
+  align-items: center;
+  min-height: 44px;
+  padding-top: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dc-rig-replay {
+  min-height: 44px;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--dc-label);
+  text-underline-offset: .24em;
+}
+
+.dc-rig-replay:is(:hover, :focus-visible) { color: var(--acc); }
+
+.dc-caption a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--dc-label);
+  text-underline-offset: .24em;
+}
+
+.dc-caption a:hover { color: var(--acc); }
+
+.dc-studio-detail { padding-top: clamp(38px, 5.5vw, 82px); }
+
+.dc-scene {
+  padding-top: var(--dc-section);
+  border-top: 1px solid var(--line);
+}
+
+.dc-results .dc-scene + .dc-scene,
+.dc-tech .dc-scene + .dc-scene { margin-top: var(--dc-section); }
+
+.dc-scene-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--dc-gap);
+  margin-bottom: clamp(21px, 3.2vw, 48px);
+}
+
+.dc-scene-head > :is(div, p):last-child:not(:first-child) { max-width: 44ch; }
+
+.dc-scene-head :is(h2, h3) {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 5.8vw, 6.3rem);
+  text-wrap: wrap;
+}
+
+.dc-studio-detail h2 { font-size: clamp(2.05rem, 4.1vw, 4.5rem); }
+
+.dc-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(25px, 4vw, 70px);
+}
+
+.dc-flow > li {
+  position: relative;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.dc-flow > li:nth-child(2) { border-color: var(--acc); }
+
+.dc-flow > li + li::before {
+  position: absolute;
+  top: 13px;
+  right: calc(100% + 6px);
+  color: var(--acc);
+  font: 400 1rem/1 var(--mono);
+  content: "→";
+}
+
+.dc-flow strong,
+.dc-flow span { display: block; }
+
+.dc-flow strong {
+  font-size: clamp(1.2rem, 2.15vw, 2.48rem);
+  font-weight: 650;
+  letter-spacing: -.034em;
+  line-height: 1.08;
+}
+
+.dc-flow span { margin-top: 5px; color: var(--dc-copy); }
+
+.dc-result-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 1.7vw, 24px);
+  font-size: .74rem;
+  font-weight: 400;
+  letter-spacing: .025em;
+}
+
+.dc-result-jumps a,
+.dc-text-link,
+.dc-story-exit a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 42px;
+  text-decoration: underline;
+  text-decoration-color: var(--dc-label);
+  text-underline-offset: .32em;
+}
+
+.dc-result-jumps a:hover,
+.dc-text-link:hover,
+.dc-story-exit a:hover { color: var(--acc); }
+
+.dc-pair,
+.dc-inspection-grid,
+.dc-material-layout,
+.dc-photometric {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--dc-gap);
+}
+
+.dc-kobe {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: end;
+  margin-top: clamp(16px, 2.8vw, 46px);
+}
+
+.dc-inspection-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); }
+
+.dc-media-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  min-height: 52px;
+  padding-block: 4px 7px;
+  border-top: 1px solid var(--line);
+}
+
+.dc-media-heading p {
+  color: var(--fg);
+  font-size: .74rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.dc-scan-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid var(--acc);
+  color: var(--on-acc);
+  background: var(--acc);
+  font-size: .71rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.dc-scan-cue:hover { color: var(--acc); background: var(--bg); }
+.dc-media-heading [role="status"]:empty { position: absolute; }
+.dc-media-heading [role="status"]:not(:empty) { flex-basis: 100%; color: var(--fg); }
+
+/* Keep the comparison, player and controls together on shorter displays. */
+@media (min-width: 961px) and (max-aspect-ratio: 21/9) {
+  #inspection { padding-top: clamp(26px, 6vh, 80px); }
+  #inspection .dc-scene-head { margin-bottom: clamp(20px, 3.5vh, 44px); }
+}
+
+.dc-compare-frame {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 20px);
+}
+
+.dc-compare-frame > .dc-compare-control { display: none; }
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  html:not(.dc-static) .dc-compare.is-enhanced .dc-compare-frame {
+    grid-template: auto auto / minmax(0, 1fr);
+    gap: 0;
+  }
+
+  html:not(.dc-static) .dc-compare.is-enhanced .dc-compare-frame > figure {
+    display: contents;
+  }
+
+  html:not(.dc-static) .dc-compare.is-enhanced img { grid-area: 1 / 1; }
+
+  html:not(.dc-static) .dc-compare.is-enhanced .dc-after img {
+    clip-path: inset(0 0 0 var(--split, 50%));
+  }
+
+  html:not(.dc-static) .dc-compare.is-enhanced .dc-caption {
+    grid-area: 2 / 1;
+    justify-self: start;
+  }
+
+  html:not(.dc-static) .dc-compare.is-enhanced .dc-after .dc-caption { justify-self: end; }
+
+  html:not(.dc-static) .dc-compare.is-enhanced .dc-compare-control {
+    position: relative;
+    display: block;
+    grid-area: 1 / 1;
+  }
+
+  .dc-compare-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .dc-divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--split, 50%);
+    width: 1px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #0006;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .dc-divider > span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--fg);
+    border-radius: 50%;
+    color: var(--fg);
+    background: #101110;
+    font: 400 20px/1 var(--mono);
+    transform: translate(-50%, -50%);
+  }
+
+  .dc-compare-control:focus-within {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+  }
+
+  .dc-compare-control:is(:hover, :focus-within) .dc-divider > span {
+    border-color: var(--acc);
+    color: var(--acc);
+  }
+
+  .dc-compare-control > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    appearance: none;
+  }
+
+  .dc-compare-control > input::-webkit-slider-runnable-track { height: 100%; }
+  .dc-compare-control > input::-webkit-slider-thumb { width: 1px; height: 100%; appearance: none; }
+  .dc-compare-control > input::-moz-range-track { height: 100%; }
+  .dc-compare-control > input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+}
+
+.dc-footwear-studies { align-items: end; }
+
+.dc-wide-scene {
+  padding-bottom: var(--dc-section);
+  border-bottom: 1px solid var(--line);
+  background: #101013;
+}
+
+.dc-results .dc-wide-scene + .dc-scene {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.dc-workflows {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 5.5vw, 82px);
+}
+
+.dc-workflows h3,
+.dc-subscene h4 {
+  font-size: clamp(2rem, 4.1vw, 4.4rem);
+  text-wrap: wrap;
+}
+
+.dc-workflow-list { margin-top: clamp(17px, 2.7vw, 40px); }
+
+.dc-workflow-list > div {
+  display: grid;
+  grid-template-columns: minmax(6.1rem, .68fr) minmax(0, 1.4fr);
+  gap: 5px 16px;
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.dc-workflow-list dt,
+.dc-ai-uses dt { font-size: 1.13rem; font-weight: 650; }
+
+.dc-workflow-list dd,
+.dc-ai-uses dd,
+.dc-pipeline ol,
+.dc-maps figcaption > span {
+  color: var(--dc-copy);
+  line-height: 1.4;
+}
+
+.dc-outcome h3 {
+  font-size: clamp(3.2rem, 10.4vw, 11rem);
+  text-wrap: wrap;
+}
+
+.dc-outcome-copy,
+.dc-ai-uses,
+.dc-pipeline ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 48px);
+  margin-top: clamp(21px, 3.2vw, 50px);
+}
+
+.dc-outcome-copy > p,
+.dc-ai-uses > div,
+.dc-pipeline ol > li {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--dc-copy);
+}
+
+.dc-story-exit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  margin-top: 20px;
+}
+
+.dc-story-exit > :first-child,
+.dc-story-exit > :last-child > span,
+.dc-text-link > span { color: var(--acc); }
+
+.dc-tech {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.dc-tech > header { border-top: 0; }
+
+.dc-tech > header h2 { font-size: clamp(3rem, 8.4vw, 9rem); }
+
+.dc-tech-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--dc-gap);
+  margin-top: clamp(22px, 3.6vw, 54px);
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.dc-tech-index a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding-block: 9px;
+  border-block: 1px solid var(--line);
+}
+
+.dc-tech-index a + a { min-width: 0; }
+.dc-tech-index a > span { color: var(--acc); }
+
+.dc-tech-index a:is(:hover, :focus-visible) {
+  color: var(--acc);
+  border-color: var(--acc);
+}
+
+.dc-material-layout {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 58px);
+}
+
+.dc-maps figcaption > :is(strong, span) { display: block; }
+.dc-maps figcaption > strong { margin-top: 7px; font-size: 1.12rem; }
+.dc-maps figcaption > span { margin-top: 1px; }
+
+.dc-subscene {
+  padding-top: clamp(32px, 5vw, 78px);
+  margin-top: clamp(36px, 6.8vw, 98px);
+  border-top: 1px solid var(--line);
+}
+
+.dc-photometric {
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+  align-items: end;
+}
+
+.dc-relief-scales { margin-top: var(--dc-gap); }
+
+.dc-resolution-pair > figure > img,
+.dc-source-crop {
+  aspect-ratio: 3 / 2;
+  background: #000;
+}
+
+.dc-resolution-pair > figure > img { object-fit: contain; }
+
+.dc-source-crop {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Display the actual source pixels around the toe without stretching the crop. */
+.dc-source-crop > img {
+  position: absolute;
+  top: -204.35%;
+  left: -269.57%;
+  width: 434.78%;
+  max-width: none;
+}
+
+.dc-ai-uses { margin-top: 0; }
+.dc-ai-uses dt { margin-bottom: 4px; color: var(--fg); }
+
+.dc-jordan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.dc-jordan-shot {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.dc-jordan-shot img {
+  display: block;
+  aspect-ratio: 1280 / 812;
+  object-fit: contain;
+  background: #000;
+  outline: 1px solid #ffffff1f;
+  outline-offset: -1px;
+}
+
+.dc-jordan-shot figcaption {
+  display: grid;
+  gap: 5px;
+  padding-top: clamp(10px, 1.2vw, 16px);
+  color: var(--dc-copy);
+  font-size: clamp(.88rem, 1.14vw, 1.05rem);
+  line-height: 1.35;
+}
+
+.dc-jordan-shot figcaption strong {
+  color: var(--fg);
+  font-size: .72rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 761px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* The sweep crosses the picture area while the full images and captions remain visible. */
+  .dc-sequence .dc-beat-track .dc-jordan-shot::after {
+    --dc-jordan-sweep: calc(var(--dc-move, 1) * 318% - var(--dc-jordan-offset, 0%) - 8%);
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1280 / 812;
+    background: linear-gradient(90deg,
+      transparent calc(var(--dc-jordan-sweep) - 24px),
+      #b9fdd129 calc(var(--dc-jordan-sweep) - 1px),
+      #c5ffdb var(--dc-jordan-sweep),
+      transparent calc(var(--dc-jordan-sweep) + 1px));
+    opacity: calc(.48 * clamp(0, (1 - var(--dc-second, 1)) * 40, 1));
+    pointer-events: none;
+    content: "";
+  }
+
+  .dc-jordan-shot:nth-child(2) { --dc-jordan-offset: 104%; }
+  .dc-jordan-shot:nth-child(3) { --dc-jordan-offset: 208%; }
+}
+
+@media (max-width: 760px) {
+  .dc-jordan { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+  .dc-jordan-shot img { aspect-ratio: auto; }
+}
+
+.dc-pipeline {
+  margin-top: clamp(28px, 5vw, 74px);
+  border-block: 1px solid var(--line);
+}
+
+.dc-pipeline summary {
+  min-height: 54px;
+  padding-block: 14px;
+  font-size: 1.18rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dc-pipeline summary::marker { color: var(--acc); }
+.dc-pipeline ol { margin-top: 2px; padding-bottom: 20px; }
+.dc-pipeline ol strong { color: var(--fg); }
+.dc-pipeline ol p { margin-top: 4px; }
+.dc-back-top { margin-top: 12px; }
+.dc-tech + .cs__next { margin-top: 0; }
+
+@media (max-width: 960px) {
+  .dc-inspection-grid { grid-template-columns: minmax(0, 1fr); }
+  .dc-scan-film { max-width: 54rem; }
+}
+
+@media (max-width: 760px) {
+  .dc-scene-head,
+  .dc-workflows,
+  .dc-material-layout { grid-template-columns: minmax(0, 1fr); }
+
+  .dc-cover { --dc-cover-height: max(34rem, calc(100svh - var(--dc-cover-offset))); }
+
+  .dc-opening {
+    justify-content: start;
+    padding-block: clamp(26px, 5svh, 50px) clamp(225px, 33svh, 385px);
+  }
+
+  .dc-opening::before {
+    inset: auto 0 0;
+    height: clamp(275px, max(48svh, 47vw), 450px);
+    background-position: 55% 51%;
+    background-size: auto 108%;
+  }
+
+  .dc-opening::after {
+    background: linear-gradient(180deg, var(--bg) 32%, #08080ac4 49%, transparent 67%, transparent 85%, var(--bg));
+  }
+
+  .dc-title h1 { font-size: clamp(3.8rem, 17.7vw, 8.1rem); }
+  .dc-title .dc-kicker { margin-bottom: clamp(18px, 4svh, 34px); }
+  .dc-opening-copy { margin-top: clamp(18px, 4svh, 40px); }
+  .dc-opening-copy p { max-width: 27ch; font-size: clamp(1.1rem, 3.65vw, 1.55rem); }
+  .dc-watch { background: linear-gradient(90deg, var(--bg) 75%, #08080a80); }
+  .dc-optics {
+    inset: auto 0 8px;
+    height: clamp(258px, max(40svh, 43vw), 422px);
+    opacity: .64;
+  }
+
+  .dc-optics > svg { display: none; }
+
+  .dc-optics::before {
+    position: absolute;
+    inset: 12px 8% 22px;
+    background:
+      linear-gradient(var(--acc), var(--acc)) top left / 13px 1px,
+      linear-gradient(var(--acc), var(--acc)) top left / 1px 13px,
+      linear-gradient(var(--acc), var(--acc)) bottom right / 13px 1px,
+      linear-gradient(var(--acc), var(--acc)) bottom right / 1px 13px;
+    background-repeat: no-repeat;
+    content: "";
+  }
+
+  .dc-optic-label { right: calc(8% + 22px); bottom: 18px; }
+  .dc-scene-head { gap: 10px; }
+  .dc-scene-head > :is(div, p):last-child:not(:first-child) { max-width: 48ch; }
+  .dc-scene-head :is(h2, h3) { font-size: clamp(2.4rem, 7.8vw, 4.2rem); }
+  .dc-studio-detail h2 { font-size: clamp(2.05rem, 6.7vw, 3.6rem); }
+  .dc-flow { gap: 18px; }
+  .dc-flow > li + li::before { right: calc(100% + 3px); }
+  .dc-flow span { font-size: .89rem; line-height: 1.3; }
+  .dc-kobe { grid-template-columns: minmax(0, 1fr); }
+  .dc-workflow-still { max-width: 38rem; }
+  .dc-workflows > div { margin-top: 8px; }
+  .dc-tech-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dc-tech-index a:nth-child(-n + 2) { border-bottom: 0; }
+}
+
+@media (max-width: 580px) {
+  body[data-project="deep-capture"] { --dc-nav-height: 69px; }
+
+  .dc-nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: .7rem;
+    line-height: 1.2;
+  }
+
+
+  .dc-jumps {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .dc-jumps > a[aria-current]::after { bottom: 4px; }
+
+  .dc-flow,
+  .dc-outcome-copy,
+  .dc-ai-uses,
+  .dc-pipeline ol,
+  .dc-pair:not(.dc-maps),
+  .dc-photometric { grid-template-columns: minmax(0, 1fr); }
+
+  .dc-pair:not(.dc-maps) { row-gap: 22px; }
+  .dc-flow { gap: 16px; }
+  .dc-flow > li { padding-top: 11px; }
+  .dc-flow > li + li::before { top: 10px; right: 0; content: "↓"; }
+  .dc-photometric > :first-child { width: min(56%, 18rem); }
+  .dc-media-heading { min-height: 39px; }
+  .dc-rig .dc-caption { padding-top: 8px; }
+  .dc-tech + .cs__next { gap: 12px; }
+  .dc-tech + .cs__next strong { font-size: clamp(1.65rem, 7.2vw, 3.5rem); }
+  .dc-tech + .cs__next .media { width: clamp(70px, 24vw, 130px); }
+}
+
+@media (max-width: 390px) {
+  body[data-project="deep-capture"] > .bar { gap: 8px; font-size: .63rem; }
+  body[data-project="deep-capture"] .bar__links { gap: 8px; }
+  body[data-project="deep-capture"] .code__toggle { padding-inline: 7px; }
+}
+
+/* Frame the complete artwork and keep the finished stage inside the reading area. */
+#segmentation .dc-illustration {
+  position: relative;
+  width: min(100%, 65rem);
+  margin: 0 auto;
+}
+
+#segmentation .dc-illustration > img {
+  display: block;
+  aspect-ratio: 1180 / 785;
+  object-fit: contain;
+  background: #0a1011;
+  outline: 1px solid #ffffff1f;
+  outline-offset: -1px;
+}
+
+#segmentation .dc-illustration > figcaption { justify-content: center; text-align: center; }
+
+@media (min-width: 761px) and (min-height: 650px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #segmentation {
+    scroll-margin-top: calc(var(--bar) + var(--dc-nav-height) + 12px - var(--dc-section));
+  }
+
+  #segmentation .dc-beat-track .dc-illustration {
+    width: min(100%, 65rem, calc((100svh - var(--dc-pin-top) - 2 * var(--dc-pin-gap) - max(158px, 68px + 12svh)) * 1180 / 785));
+  }
+
+  .dc-sequence #segmentation .dc-beat-track .dc-illustration::after {
+    --dc-illustration-sweep: calc(var(--dc-move, 1) * 108% - 4%);
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1180 / 785;
+    background: linear-gradient(90deg,
+      transparent calc(var(--dc-illustration-sweep) - 24px),
+      #b9fdd129 calc(var(--dc-illustration-sweep) - 1px),
+      #c5ffdb var(--dc-illustration-sweep),
+      transparent calc(var(--dc-illustration-sweep) + 1px));
+    opacity: .58;
+    pointer-events: none;
+    content: "";
+  }
+}
 </style>
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <link rel="modulepreload" href="../../assets/js/case.js?v=portfolio-20261117">
-  <link rel="modulepreload" href="../../assets/js/ui.js?v=portfolio-20261117">
-  <link rel="modulepreload" href="../../assets/js/projects.js">
-  <link rel="modulepreload" href="../../assets/js/pixels.js">
-  <link rel="modulepreload" href="../../assets/js/loading.js">
+  <style data-source="sequence.css?v=dc-20261213">/* The outlined handoff crosses behind the last illustrated studio beat. */
+.dc-handoff-ribbon {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(84px, 17vw, 235px);
+  margin-top: clamp(35px, 6vw, 86px);
+  margin-inline: calc(-1 * max(var(--dc-gutter), calc((100vw - 105rem) / 2)));
+  isolation: isolate;
+  overflow: clip;
+}
+
+.dc-handoff-ribbon::before,
+.dc-handoff-ribbon::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.dc-handoff-ribbon::before {
+  z-index: -1;
+  border-top: 1px solid #527564;
+  background: repeating-linear-gradient(90deg, #aef5ce99 0 1px, transparent 1px 6.25%) left top / 100% 14px no-repeat;
+}
+
+.dc-handoff-ribbon::after {
+  right: -32%;
+  background:
+    repeating-linear-gradient(90deg, var(--acc) 0 8px, transparent 8px 16px) 70% 31% / 48px 3px no-repeat,
+    #08080a;
+  clip-path: polygon(0 100%, 24% 100%, 48% 83%, 68% 0, 100% 0, 100% 100%);
+}
+
+.dc-handoff-ribbon > span {
+  position: relative;
+  left: 6%;
+  display: block;
+  width: max-content;
+  color: transparent;
+  -webkit-text-stroke: 1px #9ce2bdad;
+  font-size: clamp(67px, 17.6vw, 260px);
+  font-stretch: 88%;
+  font-weight: 890;
+  letter-spacing: -.071em;
+  line-height: .92;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dc-sequence .dc-handoff-ribbon > span {
+  transform: translate3d(calc((.23 - var(--dc-move, 1)) * 46%), 0, 0);
+}
+
+.dc-sequence .dc-handoff-ribbon::after {
+  transform: translate3d(calc((var(--dc-move, 1) - 1) * -34%), 0, 0);
+}
+/* The artwork is a vertical stack unless there is room for a pinned horizontal reel. */
+#footwear.dc-scene {
+  padding-top: clamp(42px, 7vw, 104px);
+  border-top: 0;
+}
+
+#footwear .dc-scene-head { align-items: end; }
+
+#footwear .dc-reel {
+  --dc-reel-ink: #17191a;
+  --dc-reel-rail-size: 49px;
+  --dc-reel-caption-size: 43px;
+  position: relative;
+}
+
+#footwear .dc-reel-rail { display: none; }
+
+#footwear .dc-reel-stage > .dc-lineup { background: #0a0a0b; }
+#footwear .dc-lineup .dc-caption { background: var(--bg); }
+
+#footwear :is(.dc-lineup, .dc-kobe > figure) .dc-caption {
+  border-top: 1px solid #575b59;
+  padding-top: 10px;
+}
+
+@media (min-width: 761px) and (min-height: 650px) and (pointer: fine) {
+  #footwear .dc-reel.is-pinned {
+    --dc-reel-travel: clamp(670px, 127svh, 1240px);
+  }
+
+  #footwear .dc-reel.is-pinned::after {
+    display: block;
+    height: var(--dc-reel-travel);
+    content: "";
+  }
+
+  #footwear .dc-reel.is-pinned .dc-reel-window {
+    position: sticky;
+    top: calc(var(--dc-pin-top) + var(--dc-pin-gap));
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: min(1000px, calc(100dvh - var(--dc-pin-top) - var(--dc-pin-gap) * 2));
+  }
+
+  #footwear .dc-reel-window > .dc-scene-head {
+    margin-bottom: 0;
+    padding-bottom: clamp(16px, 2.6svh, 32px);
+  }
+
+  #footwear .dc-reel.is-pinned .dc-reel-rail {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 38px);
+    min-height: var(--dc-reel-rail-size);
+    padding-inline: clamp(16px, 2.3vw, 34px);
+    border-block: 1px solid #434a46;
+    color: var(--fg);
+    background: var(--dc-reel-ink);
+    font-size: .72rem;
+    font-weight: 400;
+    letter-spacing: .08em;
+  }
+
+  #footwear .dc-reel-count { color: var(--acc); }
+
+  #footwear .dc-reel-ticks {
+    display: flex;
+    align-items: stretch;
+    height: 14px;
+    gap: 4px;
+  }
+
+  #footwear .dc-reel-ticks > i {
+    display: block;
+    width: clamp(25px, 4vw, 60px);
+    border-inline-start: 1px solid #737c75;
+    background: linear-gradient(#737c75, #737c75) left bottom / 100% 1px no-repeat;
+  }
+
+  #footwear .dc-reel-ticks > i.is-current {
+    border-color: var(--acc);
+    background: linear-gradient(var(--acc), var(--acc)) left bottom / 100% 3px no-repeat;
+  }
+
+  #footwear .dc-reel.is-pinned .dc-reel-stage {
+    display: grid;
+    grid-template-columns: repeat(3, 100%);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: clip;
+  }
+
+  #footwear .dc-reel.is-pinned :is(.dc-lineup, .dc-kobe > figure) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    padding-inline: clamp(14px, 2.35vw, 39px);
+    background: #09090a;
+    transform: translate3d(calc(var(--dc-reel-position, 0) * -100%), 0, 0);
+  }
+
+  #footwear .dc-reel.is-pinned .dc-kobe { display: contents; }
+
+  #footwear .dc-reel.is-pinned img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    background: transparent;
+  }
+
+  #footwear .dc-reel.is-pinned .dc-caption {
+    min-height: var(--dc-reel-caption-size);
+    background: transparent;
+  }
+}
+
+/* Each scene has a separate palette, silhouette and type rhythm. */
+#inspection.dc-scene {
+  margin-top: clamp(34px, 5.6vw, 90px);
+  border-top-color: #46514a;
+}
+
+#inspection #inspection-title {
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 7vw, 7.5rem);
+  letter-spacing: -.053em;
+}
+
+#studies.dc-scene {
+  margin-top: clamp(38px, 5.5vw, 82px);
+  padding-bottom: clamp(42px, 6.6vw, 96px);
+}
+
+#studies .dc-footwear-studies { align-items: start; }
+
+#studies .dc-footwear-studies > figure:first-child {
+  position: relative;
+  margin-top: clamp(0px, 3vw, 46px);
+}
+
+#apparel.dc-scene {
+  --fg: #10191b;
+  --dc-copy: #253337;
+  --dc-label: #3d5155;
+  --line: #8aa0a2;
+  --acc: #145b44;
+  position: relative;
+  isolation: isolate;
+  margin-top: 0;
+  border-block: 0;
+  padding-block: clamp(46px, 8vw, 118px);
+  color: var(--fg);
+  background: #d9e5e5;
+}
+
+#apparel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(114deg, transparent 0 21px, #a9bec0 21px 22px, transparent 22px 40px);
+  mask-image: linear-gradient(142deg, #000 0%, transparent 26% 74%, #000 100%);
+  content: "";
+  pointer-events: none;
+}
+
+#apparel .dc-scene-head { border-bottom: 1px solid var(--line); padding-bottom: clamp(14px, 2.5vw, 29px); }
+
+#apparel #apparel-title {
+  max-width: 12ch;
+  font-size: clamp(2.75rem, 7.2vw, 8rem);
+  letter-spacing: -.059em;
+}
+
+#apparel .dc-pair {
+  gap: clamp(12px, 1.7vw, 25px);
+  align-items: start;
+}
+
+#apparel .dc-pair > figure { border-bottom: 1px solid var(--line); }
+#apparel .dc-pair > figure { border-top: 1px solid #82979a; padding-top: 5px; }
+#apparel .dc-caption { padding-bottom: 9px; }
+
+#creative.dc-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(45px, 7vw, 104px) max(var(--dc-gutter), calc((100% - 105rem) / 2));
+  background: #10121e;
+}
+
+#creative::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 11px, #777daf24 11px 12px);
+  mask-image: linear-gradient(96deg, #000 0, transparent 33% 78%, #000);
+  content: "";
+  pointer-events: none;
+}
+
+#creative .dc-pair { align-items: start; }
+
+#creative .dc-pair > figure {
+  padding-top: clamp(4px, 1vw, 12px);
+  border-top: 1px solid #8286a0;
+}
+
+#creative .dc-pair > figure:nth-child(2) { margin-top: clamp(0px, 6vw, 102px); }
+
+/* The color changes unfold in an empty gutter between the moving picture planes. */
+#apparel .dc-scene-seam {
+  --dc-seam-fill: #d9e5e5;
+  --dc-seam-tone: #a7bebf;
+  --dc-seam-accent: #eef5f3;
+}
+
+#creative .dc-scene-seam {
+  --dc-seam-fill: #10121e;
+  --dc-seam-tone: #383d53;
+  --dc-seam-accent: #929bbb;
+}
+
+.dc-scene-seam {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 calc(100% - 14px);
+  height: clamp(34px, 5.8vw, 91px);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.dc-scene-seam::before,
+.dc-scene-seam::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.dc-scene-seam::before {
+  background: var(--dc-seam-tone);
+  clip-path: polygon(0 100%, 0 49%, calc(17% + var(--dc-seam-travel, 0) * 22%) 49%,
+    calc(39% + var(--dc-seam-travel, 0) * 20%) 14%, 100% 14%, 100% 100%);
+}
+
+.dc-scene-seam::after {
+  background: linear-gradient(var(--dc-seam-accent), var(--dc-seam-accent)) calc(13% + var(--dc-seam-travel, 0) * 60%) 41% / 19% 1px no-repeat,
+    var(--dc-seam-fill);
+  clip-path: polygon(0 72%, calc(23% + var(--dc-seam-travel, 0) * 19%) 72%,
+    calc(47% + var(--dc-seam-travel, 0) * 18%) 35%, 100% 35%, 100% 100%, 0 100%);
+}
+
+.dc-scene-seam-exit {
+  inset: calc(100% - 14px) 0 auto;
+  transform: scale(-1);
+}
+
+.dc-sequence .dc-scene-seam { --dc-seam-travel: calc(1 - var(--dc-move, 1)); }
+
+.dc-results .dc-workflows.dc-scene {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: clamp(54px, 8vw, 122px);
+  align-items: center;
+}
+
+.dc-tech { background: #121818; }
+.dc-tech > section.dc-scene { border-top-color: #536664; }
+
+.dc-tech #materials .dc-maps > figure {
+  border-top: 1px solid #8d889f;
+  padding-top: 5px;
+}
+
+.dc-tech #ai .dc-ai-uses > div {
+  border-top-color: #698582;
+  padding-bottom: 14px;
+}
+
+.dc-tech #ai .dc-ai-uses dt {
+  min-height: 1.15em;
+  font-size: clamp(1.25rem, 3.1vw, 3.8rem);
+  font-weight: 780;
+  letter-spacing: -.053em;
+  line-height: 1;
+}
+
+#segmentation .dc-jordan { width: 100%; max-width: none; }
+
+/* The runway is ordinary document flow. A fitting stage holds briefly as it crosses the reading plane. */
+body[data-project="deep-capture"] .cs { --dc-pin-gap: 12px; }
+
+.dc-beat-track {
+  --dc-beat-length: clamp(260px, 34svh, 365px);
+  min-width: 0;
+}
+
+.dc-beat-stage {
+  position: relative;
+  display: flow-root;
+  min-width: 0;
+}
+
+.dc-beat-rail,
+.dc-beat-scan,
+.dc-workflow-traces { display: none; }
+
+.dc-beat-still { overflow: clip; }
+
+.dc-sequence .dc-beat-still > img {
+  --dc-drift-in: calc(1 - var(--dc-enter, 1));
+  --dc-drift-out: var(--dc-leave, 0);
+  transform:
+    translateY(calc((var(--dc-drift-in) - var(--dc-drift-out)) * 3%))
+    scale(calc(1 + max(var(--dc-drift-in), var(--dc-drift-out)) * .08));
+}
+
+@media (min-width: 761px) and (min-height: 650px) and (pointer: fine) {
+  .dc-sequence .dc-beat-track.is-pinned::after {
+    display: block;
+    height: var(--dc-beat-length);
+    content: "";
+  }
+
+  .dc-sequence .dc-beat-track.is-pinned > .dc-beat-stage {
+    position: sticky;
+    top: max(
+      var(--dc-final-release-top, 0px),
+      calc(var(--dc-pin-top) + clamp(var(--dc-pin-gap), (100dvh - var(--dc-pin-top) - var(--dc-beat-height)) * .33, min(8svh, 84px)))
+    );
+  }
+
+  .dc-sequence :is(.dc-beat-stage, .dc-reel-window) .dc-scene-head {
+    margin-bottom: clamp(16px, 2.6svh, 32px);
+  }
+
+  .dc-sequence .dc-reel-window > .dc-scene-head { margin-bottom: 0; }
+
+  .dc-sequence :is(.dc-beat-stage, .dc-reel-window) .dc-scene-head :is(h2, h3) {
+    font-size: clamp(2.5rem, min(5.8vw, 8.8svh), 6.3rem);
+  }
+
+  .dc-sequence #inspection #inspection-title,
+  .dc-sequence #apparel #apparel-title {
+    font-size: clamp(2.75rem, min(6.5vw, 8.8svh), 7.5rem);
+  }
+
+  .dc-sequence #apparel .dc-scene-head { padding-bottom: clamp(12px, 1.8svh, 25px); }
+
+  .dc-sequence #studies .dc-pair > figure:first-child,
+  .dc-sequence #creative .dc-pair > figure:last-child {
+    margin-top: clamp(0px, 3svh, 32px);
+  }
+
+  .dc-sequence .dc-beat-stage :is(.dc-pair, .dc-cross-film) :is(img, video):not(.dc-source-crop > img) {
+    max-height: 43svh;
+    object-fit: contain;
+  }
+
+  .dc-sequence .dc-beat-resolution .dc-resolution-pair {
+    width: calc(100% - var(--dc-register-space) * 2);
+    max-width: calc(129svh + var(--dc-gap));
+    margin-inline: auto;
+  }
+
+  .dc-sequence .dc-photometric img { max-height: 31svh; object-fit: contain; }
+  .dc-sequence .dc-relief-scales { margin-top: clamp(13px, 2.5svh, 30px); }
+  .dc-sequence .dc-relief-scales img { max-height: 16svh; object-fit: contain; }
+}
+
+@media (min-width: 961px) and (min-height: 650px) and (pointer: fine),
+       (min-width: 761px) and (max-width: 960px) and (min-height: 950px) and (pointer: fine) {
+  .dc-sequence .dc-inspection-grid { --dc-inspection-art: 45svh; }
+
+  .dc-sequence .dc-inspection-grid > div {
+    width: min(100%, calc(var(--dc-inspection-art) * 902 / 582));
+    justify-self: end;
+  }
+
+  .dc-sequence .dc-scan-film { width: min(100%, calc(var(--dc-inspection-art) * 938 / 618)); }
+}
+
+@media (min-width: 761px) and (max-width: 960px) and (min-height: 950px) and (pointer: fine) {
+  .dc-sequence .dc-inspection-grid { --dc-inspection-art: 31svh; }
+  .dc-sequence .dc-inspection-grid > :is(div, figure) { justify-self: center; }
+}
+
+/* The shared rails register real picture planes while keeping every label and player exposed. */
+.dc-sequence :is(.dc-beat-studies, .dc-beat-apparel, .dc-beat-creative, .dc-beat-materials, .dc-beat-resolution) {
+  --dc-register-space: clamp(14px, 3.4vw, 54px);
+}
+
+.dc-sequence .dc-beat-studies { --dc-light: #f1bd97; }
+.dc-sequence .dc-beat-apparel { --dc-light: #175443; }
+.dc-sequence .dc-beat-creative { --dc-light: #a7bdff; }
+.dc-sequence .dc-beat-materials { --dc-light: #d7c5ff; }
+
+.dc-sequence :is(.dc-beat-studies, .dc-beat-apparel, .dc-beat-creative, .dc-beat-materials, .dc-beat-resolution)
+  > .dc-beat-stage > :not(.dc-scene-head, .dc-resolution-pair) {
+  margin-inline: var(--dc-register-space);
+}
+
+.dc-sequence .dc-beat-resolution .dc-resolution-pair {
+  margin-inline: auto;
+  width: calc(100% - var(--dc-register-space) * 2);
+}
+
+.dc-sequence .dc-beat-rail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: clamp(22px, 3vw, 39px);
+  margin-bottom: 7px;
+  color: var(--dc-light, var(--acc));
+  border-block: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12.5%) center bottom / 101% 4px no-repeat;
+  pointer-events: none;
+}
+
+.dc-sequence .dc-beat-rail::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22%;
+  background:
+    linear-gradient(90deg, transparent 0%, color-mix(in srgb, currentColor 30%, transparent) 83%, currentColor 85%, transparent 86%),
+    repeating-linear-gradient(-48deg, transparent 0 7px, color-mix(in srgb, currentColor 28%, transparent) 7px 8px);
+  clip-path: polygon(0 100%, 32% 15%, 87% 15%, 100% 100%);
+  transform: translateX(calc(var(--dc-move, 1) * 354%));
+  content: "";
+}
+
+.dc-sequence .dc-beat-rail > i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  transform: rotate(45deg);
+}
+
+.dc-sequence :is(.dc-beat-apparel, .dc-beat-creative, .dc-beat-resolution) .dc-pair > figure:first-child,
+.dc-sequence .dc-beat-materials .dc-maps {
+  translate: calc((var(--dc-move, 1) - 1) * var(--dc-register-space)) 0;
+}
+
+.dc-sequence :is(.dc-beat-apparel, .dc-beat-creative, .dc-beat-resolution) .dc-pair > figure:last-child,
+.dc-sequence .dc-beat-materials .dc-cross-film {
+  translate: calc((1 - var(--dc-second, 1)) * var(--dc-register-space)) 0;
+}
+
+.dc-sequence .dc-beat-studies .dc-pair > figure:first-child {
+  translate: calc((var(--dc-move, 1) - 1) * var(--dc-register-space)) 0;
+}
+
+.dc-sequence .dc-beat-studies .dc-pair > figure:last-child {
+  translate: calc((var(--dc-second, 1) - 1) * var(--dc-register-space)) 0;
+}
+
+.dc-sequence .dc-beat-creative .dc-beat-rail::before {
+  width: 29%;
+  clip-path: polygon(0 8%, 74% 8%, 100% 86%, 26% 86%);
+  transform: translateX(calc((1 - var(--dc-move, 1)) * 243%));
+}
+
+.dc-sequence .dc-beat-apparel .dc-beat-rail::before {
+  clip-path: polygon(0 2%, 100% 2%, 82% 50%, 100% 98%, 0 98%, 18% 50%);
+}
+
+/* A secondary scan trace crosses the paired image without touching its native comparison state. */
+.dc-sequence .dc-beat-inspection .dc-compare-frame { position: relative; }
+
+.dc-sequence .dc-beat-scan {
+  position: absolute;
+  inset: 0 0 35px;
+  display: block;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.dc-beat-scan > i {
+  position: absolute;
+  inset-block: 3% 7%;
+  left: 0;
+  width: 20%;
+  background:
+    linear-gradient(90deg, transparent, #a4ffcd2d 80%, #bcffda 80% 81%, transparent 82%),
+    repeating-linear-gradient(0deg, transparent 0 calc(12.5% - 1px), #9dffc84f calc(12.5% - 1px) 12.5%);
+  clip-path: polygon(0 34%, 81% 5%, 81% 0, 100% 0, 100% 100%, 81% 100%, 81% 95%, 0 66%);
+  transform: translateX(calc(var(--dc-move, 1) * 397%));
+}
+
+.dc-beat-scan > i::after {
+  position: absolute;
+  inset: 27% 19% 24% auto;
+  width: 14px;
+  border: 1px solid #bbfdd9;
+  border-left: 0;
+  content: "";
+}
+
+.dc-sequence .dc-beat-scan { opacity: calc(.26 + .6 * clamp(0, (1 - var(--dc-beat, 1)) * 3, 1)); }
+
+/* The still feeds three independently drawn traces into the workflow descriptions. */
+.dc-workflows:has(> .dc-beat-track) { display: block; }
+
+.dc-beat-workflows > .dc-beat-stage {
+  --dc-workflow-gap: clamp(18px, 5.5vw, 82px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dc-workflow-gap);
+}
+
+.dc-sequence .dc-workflow-traces {
+  position: absolute;
+  z-index: 1;
+  inset: 27% auto 13% calc((100% - var(--dc-workflow-gap)) * 1.1 / 2.1);
+  display: block;
+  width: var(--dc-workflow-gap);
+  pointer-events: none;
+}
+
+.dc-workflow-traces svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--acc);
+}
+
+.dc-workflow-traces path { vector-effect: non-scaling-stroke; }
+.dc-workflow-guide { stroke-dasharray: 2 5; opacity: .5; }
+.dc-workflow-nodes { fill: var(--acc); }
+.dc-workflow-route {
+  stroke-width: 1.7;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 * (1 - clamp(0, (var(--dc-beat, 1) - var(--dc-route-start, .12)) * 2.5, 1)));
+}
+
+.dc-workflow-route:nth-child(2) { --dc-route-start: .25; }
+.dc-workflow-route:nth-child(3) { --dc-route-start: .37; }
+
+.dc-sequence .dc-beat-workflows .dc-workflow-list > div {
+  border-top-color: color-mix(in srgb, var(--acc) calc(clamp(0, (var(--dc-beat, 1) - var(--dc-route-start, .32)) * 3, 1) * 83%), var(--line));
+}
+
+.dc-beat-workflows .dc-workflow-list > div:nth-child(2) { --dc-route-start: .45; }
+.dc-beat-workflows .dc-workflow-list > div:nth-child(3) { --dc-route-start: .57; }
+
+/* Light travels past both material swatches and then through the six separate exposures. */
+.dc-beat-materials .dc-maps > figure { position: relative; }
+
+.dc-sequence .dc-beat-materials .dc-maps > figure::after {
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 9px;
+  background:
+    linear-gradient(90deg, currentColor 0 15%, transparent 15% 85%, currentColor 85%) top / 100% 1px no-repeat,
+    linear-gradient(90deg, currentColor 0 1px, transparent 1px calc(100% - 1px), currentColor calc(100% - 1px));
+  color: var(--dc-light);
+  opacity: calc(.32 + clamp(0, (var(--dc-beat, 1) - var(--dc-channel-start, .13)) * 3, 1) * .68);
+  content: "";
+  pointer-events: none;
+}
+
+.dc-beat-materials .dc-maps > figure:last-child { --dc-channel-start: .32; }
+
+.dc-sequence .dc-beat-lights .dc-beat-rail {
+  align-items: stretch;
+  height: clamp(31px, 5vw, 57px);
+  gap: 2px;
+  padding: 3px;
+  background:
+    repeating-linear-gradient(0deg, #80c3a921 0 1px, transparent 1px 7px) center / 100% 100%;
+}
+
+.dc-sequence .dc-beat-lights .dc-beat-rail::before { display: none; }
+
+.dc-sequence .dc-beat-lights .dc-beat-rail > i {
+  position: relative;
+  flex: 1;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-inline: 1px solid #638e80;
+  background:
+    radial-gradient(ellipse at 50% 97%, #a6fbd8 0 2%, #78cea844 5%, transparent 60%),
+    linear-gradient(180deg, #9bffc5c9, #8cf9b700);
+  clip-path: polygon(0 0, 100% 0, 74% 100%, 26% 100%);
+  opacity: calc(.16 + .84 * clamp(0, (var(--dc-beat, 1) - var(--dc-light-start, .10)) * 5, 1));
+  transform: none;
+}
+
+.dc-beat-lights .dc-beat-rail > :nth-child(2) { --dc-light-start: .21; }
+.dc-beat-lights .dc-beat-rail > :nth-child(3) { --dc-light-start: .32; }
+.dc-beat-lights .dc-beat-rail > :nth-child(4) { --dc-light-start: .43; }
+.dc-beat-lights .dc-beat-rail > :nth-child(5) { --dc-light-start: .54; }
+.dc-beat-lights .dc-beat-rail > :nth-child(6) { --dc-light-start: .65; }
+
+/* From the complete photograph, magnify around the toe until it matches the source crop. */
+.dc-sequence .dc-beat-resolution .dc-source-crop > img {
+  transform-origin: top left;
+  transform:
+    translate(calc((1 - var(--dc-move, 1)) * 62%), calc((1 - var(--dc-move, 1)) * 47%))
+    scale(calc(.23 + var(--dc-move, 1) * .77));
+}
+
+.dc-sequence .dc-beat-resolution .dc-source-crop::after {
+  position: absolute;
+  inset: 9% auto 11% 3%;
+  width: 33%;
+  background:
+    linear-gradient(var(--acc), var(--acc)) top left / 18px 1px,
+    linear-gradient(var(--acc), var(--acc)) top left / 1px 18px,
+    linear-gradient(var(--acc), var(--acc)) bottom right / 18px 1px,
+    linear-gradient(var(--acc), var(--acc)) bottom right / 1px 18px,
+    linear-gradient(0deg, transparent calc(50% - .5px), #afffd398 50%, transparent calc(50% + .5px));
+  background-repeat: no-repeat;
+  opacity: calc(.46 + .54 * clamp(0, (1 - var(--dc-beat, 1)) * 3, 1));
+  transform: translateX(calc(var(--dc-move, 1) * 169%));
+  content: "";
+  pointer-events: none;
+}
+
+.dc-sequence .dc-beat-ai .dc-beat-rail {
+  height: clamp(70px, 12vw, 150px);
+  margin-bottom: clamp(7px, 1.8vw, 26px);
+  background: linear-gradient(90deg, #141c1c, #0e1915 52%, #141c1c);
+}
+
+.dc-beat-ai .dc-beat-rail::before { display: none; }
+
+.dc-beat-ai .dc-beat-rail svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.dc-ai-grid { stroke-dasharray: 2 5; opacity: .44; }
+
+.dc-ai-view {
+  opacity: calc(.43 + .57 * clamp(0, (var(--dc-beat, 1) - var(--dc-camera-start, .1)) * 4, 1));
+}
+
+.dc-ai-view:nth-of-type(2) { --dc-camera-start: .30; }
+.dc-ai-view:nth-of-type(3) { --dc-camera-start: .49; }
+.dc-ai-frame { stroke-dasharray: 5 2; }
+
+.dc-ai-signal {
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 * (1 - var(--dc-move, 1)));
+}
+
+.dc-sequence .dc-pipeline summary {
+  background:
+    linear-gradient(90deg, transparent, var(--acc) 75%, transparent) left top /
+    calc(var(--dc-move, 1) * 55%) 2px no-repeat;
+}
+
+@media (min-width: 761px) and (max-width: 960px) and (min-height: 890px) and (pointer: fine) {
+  #apparel.dc-scene,
+  #creative.dc-scene { padding-bottom: clamp(34px, 5vw, 58px); }
+
+  #apparel .dc-pair > figure:last-child { margin-top: 21px; }
+}
+
+@media (max-width: 760px) {
+  .dc-beat-workflows > .dc-beat-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .dc-sequence .dc-workflow-traces {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    width: 100%;
+    height: 34px;
+    margin-block: -13px;
+    border-inline: 1px solid #638e80;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), #80c3a92b calc(12.5% - 1px) 12.5%);
+  }
+
+  #apparel .dc-pair { row-gap: 22px; }
+  #creative .dc-pair > figure:nth-child(2) { margin-top: clamp(0px, 2vw, 28px); }
+
+  .dc-sequence :is(.dc-beat-studies, .dc-beat-apparel, .dc-beat-creative, .dc-beat-materials, .dc-beat-resolution) {
+    --dc-register-space: clamp(9px, 3vw, 20px);
+  }
+}
+
+@media (max-width: 580px) {
+  #studies .dc-footwear-studies > figure:first-child,
+  #creative .dc-pair > figure:nth-child(2) { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dc-nav .dc-jumps > a > span { transition: color .18s linear; }
+  .dc-nav .dc-jumps > a:is(:hover, :focus-visible) > span { color: var(--acc); }
+}
+</style>
+  <style data-source="uses.css?v=dc-20261213">#outcome {
+  --use-ground: #0b100e;
+  --use-signal: #5af7ab;
+  --use-ink: #f1f1ee;
+  --use-muted: #afc3b8;
+  --use-rule: #2a3e34;
+  --use-sticky-top: calc(var(--bar, 0px) + var(--dc-nav-height, 45px) + 12px);
+  width: 100%;
+  padding-block: clamp(24px, 4.4vh, 56px) clamp(38px, 6.4vw, 90px);
+  border-block: 1px solid var(--use-rule);
+  background: var(--use-ground);
+  color: var(--use-ink);
+}
+
+#outcome > * {
+  width: min(calc(100% - var(--dc-gutter, 20px) * 2), 105rem);
+  margin-inline: auto;
+}
+
+#outcome .dc-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 11px;
+  color: var(--use-signal);
+}
+
+#outcome .dc-kicker::before {
+  width: 19px;
+  height: 5px;
+  border: solid var(--use-signal);
+  border-width: 0 1px 1px;
+  content: "";
+}
+
+#outcome #outcome-title {
+  font-size: clamp(2.8rem, 7.8vw, 8.5rem);
+  font-weight: 720;
+  font-stretch: 105%;
+  letter-spacing: -.06em;
+  line-height: .92;
+  text-wrap: balance;
+}
+
+#outcome .dc-uses > p {
+  max-width: 58ch;
+  margin-top: clamp(12px, 2vh, 21px);
+  color: var(--use-muted);
+  font-size: clamp(.95rem, 1.35vw, 1.23rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+#outcome .dc-use-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#outcome .dc-uses > .dc-use-list {
+  margin-top: 16px;
+  list-style: disc;
+}
+
+#outcome .dc-uses > .dc-use-list::before {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(78%, 26rem);
+  aspect-ratio: 1.42;
+  background: url("media/capture-derived-wire.jpg") 51.5% 65% / 172% auto no-repeat;
+  mix-blend-mode: screen;
+  content: "";
+}
+
+#outcome .dc-uses > .dc-use-list > li {
+  padding-top: 10px;
+  border-top: 1px solid var(--use-rule);
+}
+
+#outcome .dc-uses > .dc-use-list > li::marker { color: transparent; font-size: 0; }
+
+#outcome .dc-use-list strong {
+  display: block;
+  font-size: clamp(.86rem, 1.35vw, 1.25rem);
+  font-weight: 680;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+#outcome .dc-use-list span {
+  display: block;
+  margin-top: 4px;
+  color: var(--use-muted);
+  font-size: clamp(.75rem, 1vw, .96rem);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+#outcome .dc-use-chart {
+  --use-columns: minmax(0, 1fr) minmax(0, 1.95fr) minmax(0, 1fr);
+  --use-icon-size: clamp(33px, 4.1vw, 62px);
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: var(--use-columns);
+  align-items: center;
+  min-height: clamp(280px, 47vh, 535px);
+  margin-top: clamp(16px, 2.5vh, 28px);
+  border-block: 1px solid var(--use-rule);
+  background: var(--use-ground);
+}
+
+#outcome .dc-use-chart::before,
+#outcome .dc-use-chart::after {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  height: 5px;
+  border-inline: 1px solid #80b296;
+  background: repeating-linear-gradient(to right, #5f7f6e 0 1px, transparent 1px 16px) left top / 100% 2px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+#outcome .dc-use-chart::before { top: 0; }
+#outcome .dc-use-chart::after { bottom: 0; transform: scaleY(-1); }
+
+#outcome .dc-use-chart > .dc-use-list {
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: var(--use-columns);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  align-self: stretch;
+  gap: 0;
+  pointer-events: none;
+}
+
+#outcome .dc-use-chart > .dc-use-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--use-icon-size);
+  align-items: center;
+  align-self: center;
+  column-gap: clamp(7px, 1.55vw, 23px);
+  min-width: 0;
+  padding: 8px 0;
+  pointer-events: auto;
+}
+
+#outcome .dc-use-chart > .dc-use-list > li:nth-child(-n + 3) {
+  grid-column: 1;
+  text-align: right;
+}
+
+#outcome .dc-use-chart > .dc-use-list > li:nth-child(n + 4) {
+  grid-column: 3;
+  grid-template-columns: var(--use-icon-size) minmax(0, 1fr);
+}
+
+#outcome .dc-use-chart li > div { min-width: 0; }
+
+#outcome .dc-use-icon {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  color: #d5eee0;
+  overflow: visible;
+}
+
+#outcome .dc-use-icon-mark { color: #78c49e; }
+#outcome .dc-use-icon-tick { color: #4d866a; }
+
+#outcome .dc-use-chart li:is(:hover, :focus-visible) :is(strong, .dc-use-icon-mark) {
+  color: var(--use-signal);
+}
+
+#outcome .dc-use-chart li:focus-visible {
+  outline: 1px solid var(--use-signal);
+  outline-offset: 2px;
+}
+
+#outcome .dc-use-source {
+  position: relative;
+  grid-area: 1 / 2;
+  justify-self: center;
+  width: min(95%, 62vh, 40rem);
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+#outcome .dc-use-product {
+  position: relative;
+  aspect-ratio: 1.48;
+}
+
+#outcome .dc-use-reticle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #48725c;
+}
+
+#outcome .dc-use-mesh {
+  position: absolute;
+  inset: 1% 3% 4%;
+  overflow: clip;
+  mix-blend-mode: screen;
+}
+
+#outcome .dc-use-mesh > img {
+  position: absolute;
+  top: -27.3%;
+  left: -34.5%;
+  display: block;
+  width: 169%;
+  max-width: none;
+  height: auto;
+  filter: url("#dc-use-wire-color");
+}
+
+#outcome .dc-use-mesh::after {
+  position: absolute;
+  inset: calc(var(--use-scan, 50%) - 7px) 1% auto;
+  height: 8px;
+  border-bottom: 1px solid #b4ffca70;
+  background: linear-gradient(transparent, #98ffc019);
+  opacity: var(--use-scan-opacity, 0);
+  content: "";
+}
+
+#outcome .dc-use-mesh::before {
+  position: absolute;
+  inset: 12% auto 14% var(--use-scan, 7%);
+  z-index: 1;
+  width: 16%;
+  border-right: 1px solid #c4ffdd;
+  background: linear-gradient(90deg, transparent, #80ffc12d);
+  opacity: calc(var(--use-scan-opacity, 0) * .7);
+  transform: translateX(-100%);
+  pointer-events: none;
+  content: "";
+}
+
+#outcome .dc-use-source > figcaption {
+  position: relative;
+  margin-top: 1px;
+  color: var(--use-signal);
+  font-size: clamp(.63rem, .84vw, .79rem);
+  line-height: 1.3;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+#outcome .dc-use-routes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#outcome .dc-use-route {
+  fill: none;
+  stroke: #507b66;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+#outcome .dc-use-trace {
+  stroke: var(--use-signal);
+  stroke-dasharray: var(--use-length, 100) 102;
+  opacity: .57;
+}
+
+#outcome .dc-use-route-end {
+  fill: var(--use-ground);
+  stroke: #87c4a5;
+}
+
+#outcome .dc-use-packet {
+  fill: #ddffe7;
+  opacity: var(--use-packet-opacity, 0);
+}
+
+#outcome .dc-use-signal {
+  fill: #b4ffd4;
+  opacity: 0;
+}
+
+#outcome .dc-use-chart :is(.dc-use-route, .dc-use-list > li):nth-child(4) { --use-signal-delay: 1.08s; }
+#outcome .dc-use-chart :is(.dc-use-route, .dc-use-list > li):nth-child(2) { --use-signal-delay: 2.16s; }
+#outcome .dc-use-chart :is(.dc-use-route, .dc-use-list > li):nth-child(5) { --use-signal-delay: 3.24s; }
+#outcome .dc-use-chart :is(.dc-use-route, .dc-use-list > li):nth-child(3) { --use-signal-delay: 4.32s; }
+#outcome .dc-use-chart :is(.dc-use-route, .dc-use-list > li):nth-child(6) { --use-signal-delay: 5.4s; }
+
+#outcome.is-use-motion :is(.dc-use-signal, .dc-use-icon-mark) {
+  animation-duration: 7.5s;
+  animation-timing-function: linear;
+  animation-delay: var(--use-signal-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+#outcome.is-use-motion .dc-use-signal { animation-name: dc-use-transmit; }
+#outcome.is-use-motion .dc-use-icon-mark { animation-name: dc-use-receive; }
+
+#outcome.is-use-motion .dc-use-chart[data-signals] :is(.dc-use-signal, .dc-use-icon-mark) {
+  animation-play-state: running;
+}
+
+@keyframes dc-use-transmit {
+  0% { offset-distance: 0%; opacity: 0; }
+  2% { opacity: 1; }
+  18% { offset-distance: 100%; opacity: 1; }
+  21%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes dc-use-receive {
+  0%, 16%, 27%, 100% { filter: none; }
+  19%, 21% { filter: brightness(1.75) drop-shadow(0 0 2px #5af7ab85); }
+}
+
+#outcome .dc-use-route.is-spotlit .dc-use-trace {
+  stroke-dasharray: none;
+  stroke-width: 1.45;
+  opacity: 1;
+}
+
+#outcome .dc-use-route.is-spotlit .dc-use-route-end {
+  fill: var(--use-signal);
+  stroke: var(--use-signal);
+}
+
+#outcome .dc-outcome-copy {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 48px);
+  margin-top: clamp(28px, 5vw, 63px);
+}
+
+#outcome .dc-outcome-copy > p {
+  border-color: var(--use-rule);
+  color: var(--use-muted);
+}
+
+#outcome .dc-story-exit {
+  margin-top: 24px;
+}
+
+@media (min-width: 880px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference),
+       (min-width: 751px) and (min-height: 1030px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #outcome.is-use-motion:not(.dc-optical-unpinned) .dc-use-scroll::after { display: block; height: clamp(260px, 34svh, 365px); content: ""; }
+  #outcome.is-use-motion .dc-use-stage { --optic-pin: 1; position: sticky; top: var(--use-sticky-top); }
+  #outcome.is-use-motion.dc-optical-unpinned .dc-use-stage { position: static; }
+}
+
+@media (max-width: 850px) {
+  #outcome #outcome-title { font-size: clamp(2.75rem, 10vw, 5.3rem); }
+
+  #outcome .dc-use-chart {
+    --use-icon-size: clamp(25px, 6.9vw, 45px);
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 14px 0 10px;
+  }
+
+  #outcome .dc-use-source {
+    grid-area: 1 / 1;
+    width: min(76%, 22rem);
+  }
+
+  #outcome .dc-use-source > figcaption {
+    margin-bottom: 21px;
+  }
+
+  #outcome .dc-use-chart > .dc-use-list {
+    grid-area: 2 / 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px clamp(20px, 5.7vw, 47px);
+  }
+
+  #outcome .dc-use-chart > .dc-use-list > li:nth-child(n + 4) { grid-column: 2; }
+}
+
+@media (min-width: 761px) and (max-width: 850px) and (min-height: 1030px) {
+  #outcome .dc-use-source { width: min(72%, 46vh); }
+  #outcome .dc-use-list strong { font-size: 1.05rem; }
+  #outcome .dc-use-list span { font-size: .9rem; }
+}
+
+@media (max-width: 580px) {
+  #outcome .dc-use-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #outcome .dc-use-list span { line-height: 1.25; }
+  #outcome .dc-use-source { width: min(70%, 22rem); }
+  #outcome .dc-use-source > figcaption { margin-bottom: 17px; }
+  #outcome .dc-use-chart { margin-top: 13px; }
+  #outcome .dc-use-chart > .dc-use-list { row-gap: 3px; }
+  #outcome .dc-use-chart > .dc-use-list > li { padding-block: 5px; }
+  #outcome .dc-outcome-copy { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The sample and technical illustrations share a continuous optical trace. */
+.dc-studio-detail {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: clamp(35px, 6vw, 110px);
+  margin-bottom: calc(-1 * var(--dc-section));
+  padding: clamp(34px, 5.4vw, 94px) max(var(--dc-gutter), calc((100% - 105rem) / 2)) clamp(40px, 5vw, 72px);
+  border-block: 1px solid #385348;
+  background: #101914;
+  overflow: clip;
+}
+
+.dc-studio-detail:has(.dc-handoff-ribbon) { padding-bottom: 0; }
+
+.dc-studio-detail .dc-role,
+.dc-studio-detail .dc-studio-credit {
+  position: relative;
+  max-width: 68ch;
+  font-size: clamp(.93rem, 1.35vw, 1.23rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.dc-studio-detail .dc-role {
+  margin: clamp(16px, 4vw, 48px) 0 0;
+  color: #f2f0e9;
+  font-weight: 650;
+  letter-spacing: normal;
+}
+
+.dc-studio-credit {
+  margin: 5px 0 0;
+  color: #b7c7be;
+}
+
+.dc-graphic {
+  --optic-ground: #0c1511;
+  --optic-signal: #75ffb7;
+  --optic-ink: #f2f0e9;
+  --optic-copy: #bbcabf;
+  --optic-rule: #426053;
+  --optic-top: calc(var(--bar, 0px) + var(--dc-nav-height, 45px) + 16px);
+  --optic-padding: clamp(11px, 2.2vw, 33px);
+  --optic-art-height: min(31vh, 310px);
+  color: var(--optic-ink);
+}
+
+.dc-tech > .dc-tech-overview { padding-top: clamp(33px, 5vw, 77px); }
+
+.dc-graphic-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.dc-graphic-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .46fr);
+  align-items: end;
+  gap: 8px clamp(21px, 4vw, 75px);
+  margin-bottom: clamp(17px, 3.4vh, 39px);
+}
+
+.dc-graphic-head :is(#sample-title, #tech-title) {
+  max-width: 14ch;
+  color: var(--optic-ink);
+  font-size: clamp(2.75rem, min(6.45vw, 13vh), 7.75rem);
+  font-weight: 740;
+  line-height: .94;
+  letter-spacing: -.062em;
+  text-wrap: balance;
+  clip-path: none;
+  translate: none;
+}
+
+.dc-graphic-head p {
+  max-width: 43ch;
+  margin: 0;
+  color: var(--optic-copy);
+  font-size: clamp(.97rem, 1.36vw, 1.3rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.dc-graphic .dc-graphic-line {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--optic-rule);
+  background: radial-gradient(ellipse at 52% 44%, #182c23 0, var(--optic-ground) 68%);
+  list-style: none;
+}
+
+.dc-sample-line { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dc-graphic .dc-tech-index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.dc-graphic-line::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-inline: 1px solid var(--optic-rule);
+  background:
+    repeating-linear-gradient(90deg, #6b9c83 0 1px, transparent 1px 14px) top left / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #6b9c83 0 1px, transparent 1px 14px) bottom left / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 44px, #83abb20b 44px 45px);
+  pointer-events: none;
+  content: "";
+}
+
+.dc-optical-live .dc-graphic-line::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, #67ffb220 98%, #9effc84d) var(--optic-cursor, 0%) 50% / 13% 100% no-repeat;
+  opacity: var(--optic-glow, 0);
+  pointer-events: none;
+  content: "";
+}
+
+.dc-graphic .dc-graphic-part {
+  --optic-local: 1;
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1px 1fr;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 clamp(13px, 2vw, 24px);
+  border: 0;
+}
+
+.dc-graphic-part + .dc-graphic-part { border-inline-start: 1px solid #6086752e; }
+
+.dc-optical-art {
+  display: block;
+  width: 100%;
+  height: min(19.5vw, var(--optic-art-height));
+  padding: 8px 5px 5px;
+  overflow: visible;
+}
+
+.dc-optical-frame,
+.dc-optical-muted,
+.dc-optical-wire,
+.dc-optical-beam {
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dc-optical-frame { stroke: #618c77; }
+.dc-optical-muted { stroke: #87ad99; }
+.dc-optical-wire { stroke: #79e0a9; }
+.dc-optical-beam { stroke: #8bffbd; }
+.dc-optical-beam circle { fill: #b7ffd4; }
+
+.dc-graphic-rail {
+  display: block;
+  position: relative;
+  height: 1px;
+  background: #557866;
+}
+
+.dc-graphic-rail i {
+  position: absolute;
+  inset: 0;
+  background: var(--optic-signal);
+  opacity: .65;
+  transform: scaleX(var(--optic-local));
+  transform-origin: left;
+}
+
+.dc-graphic-rail i::after {
+  position: absolute;
+  inset: -2px 0 auto auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d6ffe5;
+  box-shadow: 0 0 7px #81ffb7;
+  opacity: var(--optic-glow, 0);
+  content: "";
+  transform: scaleX(calc(1 / max(.05, var(--optic-local))));
+}
+
+.dc-graphic-rail::after {
+  position: absolute;
+  inset: -3px auto auto var(--optic-padding);
+  width: 7px;
+  height: 7px;
+  border: 1px solid #a8d4b9;
+  border-radius: 50%;
+  background: var(--optic-ground);
+  content: "";
+}
+
+.dc-graphic .dc-graphic-label {
+  display: block;
+  align-self: start;
+  min-width: 0;
+  padding: 13px var(--optic-padding) 0;
+  color: var(--optic-ink);
+}
+
+.dc-graphic-label strong {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px;
+  font-size: clamp(1rem, 1.65vw, 1.62rem);
+  font-weight: 680;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.dc-graphic-label strong > span {
+  color: var(--optic-signal);
+  font-family: var(--mono, monospace);
+  font-size: .85em;
+}
+
+.dc-graphic-label :is(p, .dc-graphic-desc) {
+  display: block;
+  max-width: 32ch;
+  margin: 6px 0 0;
+  color: var(--optic-copy);
+  font-size: clamp(.83rem, 1.17vw, 1.11rem);
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+
+.dc-graphic .dc-tech-index a:is(:hover, :focus-visible) .dc-graphic-label strong { color: var(--optic-signal); }
+.dc-graphic .dc-tech-index a:is(:hover, :focus-visible) .dc-graphic-rail::after { background: var(--optic-signal); }
+.dc-graphic .dc-tech-index a:focus-visible { z-index: 2; outline: 1px solid var(--optic-signal); outline-offset: -3px; }
+
+.dc-sample-real { opacity: calc(.74 + .26 * var(--optic-local)); }
+.dc-rig-sweep { translate: calc((var(--optic-local) - .72) * 76px); }
+.dc-sample-fan path { stroke-dasharray: calc(20 + var(--optic-local) * 80) 102; }
+.dc-sample-fan { opacity: calc(.44 + .56 * var(--optic-local)); }
+.dc-light-head { translate: calc((var(--optic-local) - .8) * 54px); }
+.dc-light-glint { translate: calc((var(--optic-local) - .8) * 61px); }
+.dc-stitch-detail { translate: calc((var(--optic-local) - 1) * 24px) calc((1 - var(--optic-local)) * 6px); }
+.dc-ai-inputs { translate: calc((var(--optic-local) - 1) * 27px); }
+.dc-ai-align { opacity: calc(.34 + .66 * var(--optic-local)); }
+.dc-segment-upper { translate: calc((1 - var(--optic-local)) * 6px) calc((1 - var(--optic-local)) * 12px); }
+.dc-segment-laces { translate: calc((1 - var(--optic-local)) * 23px) calc((1 - var(--optic-local)) * 24px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dc-optical-live .dc-rig-sweep { animation: dc-optic-rig 6.6s ease-in-out infinite; }
+  .dc-optical-live .dc-sample-fan { animation: dc-optic-fan 5.7s 1.1s ease-in-out infinite; }
+  .dc-optical-live .dc-light-glint { animation: dc-optic-glint 6.4s ease-in-out infinite; }
+  .dc-optical-live .dc-ai-align { animation: dc-optic-fan 6.4s 1.6s ease-in-out infinite; }
+
+  .dc-optical-live a:is(:hover, :focus-visible) .dc-light-head { animation: dc-optic-rig 2.9s ease-in-out infinite; }
+  .dc-optical-live a:is(:hover, :focus-visible) .dc-light-glint { animation: dc-optic-rig 2.9s ease-in-out infinite; }
+  .dc-optical-live a:is(:hover, :focus-visible) .dc-stitch-detail { animation: dc-optic-stitch 2.7s ease-in-out infinite; }
+  .dc-optical-live a:is(:hover, :focus-visible) .dc-ai-align { animation: dc-optic-fan 1.9s ease-in-out infinite; }
+  .dc-optical-live a:is(:hover, :focus-visible) .dc-segment-upper { animation: dc-optic-upper 2.8s ease-in-out infinite; }
+  .dc-optical-live a:is(:hover, :focus-visible) .dc-segment-laces { animation: dc-optic-laces 2.8s ease-in-out infinite; }
+}
+
+@keyframes dc-optic-rig {
+  0%, 11%, 78%, 100% { transform: translateX(-12px); }
+  48%, 56% { transform: translateX(20px); }
+}
+
+@keyframes dc-optic-fan {
+  0%, 48%, 100% { filter: brightness(.88); }
+  58%, 68% { filter: brightness(1.65); }
+}
+
+@keyframes dc-optic-glint {
+  0%, 20%, 80%, 100% { transform: translateX(-11px); opacity: .64; }
+  50% { transform: translateX(16px); opacity: .98; }
+}
+
+@keyframes dc-optic-stitch {
+  0%, 100% { transform: translateX(-8px); }
+  44%, 58% { transform: translateX(11px); }
+}
+
+@keyframes dc-optic-upper {
+  0%, 100% { transform: translate(4px, 6px); }
+  42%, 62% { transform: translate(0, -4px); }
+}
+
+@keyframes dc-optic-laces {
+  0%, 100% { transform: translate(10px, 10px); }
+  42%, 62% { transform: translate(-4px, -8px); }
+}
+
+@media (min-width: 880px) and (min-height: 650px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference),
+       (min-width: 751px) and (min-height: 1030px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.no-js) .dc-graphic:not(.dc-optical-unpinned)::after { display: block; height: clamp(260px, 34svh, 365px); content: ""; }
+  html:not(.no-js) .dc-graphic-stage { --optic-pin: 1; position: sticky; top: var(--optic-top); }
+  html:not(.no-js) .dc-optical-unpinned .dc-graphic-stage { position: static; }
+}
+
+@media (max-width: 879px) {
+  .dc-graphic .dc-tech-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dc-graphic .dc-tech-index .dc-graphic-part { padding-bottom: 13px; }
+  .dc-tech-index .dc-graphic-part:nth-child(3) { border-inline-start: 0; }
+  .dc-tech-index .dc-graphic-part:nth-child(n + 3) { border-top: 1px solid #6086752e; }
+  .dc-graphic .dc-tech-index .dc-optical-art { height: min(32vh, max(128px, 28vw), 212px); }
+}
+
+@media (max-width: 750px) {
+  .dc-graphic-head { grid-template-columns: minmax(0, 1fr); }
+  .dc-graphic-head :is(#sample-title, #tech-title) { max-width: none; }
+}
+
+@media (max-width: 600px) {
+  .dc-graphic-head :is(#sample-title, #tech-title) { font-size: clamp(2.5rem, 10.1vw, 4.7rem); }
+  .dc-sample-line { grid-template-columns: minmax(0, 1fr); }
+  .dc-graphic .dc-sample-line > .dc-graphic-part { grid-template-columns: 52% minmax(0, 1fr); grid-template-rows: auto 1px; padding: 3px 0 0; }
+  .dc-sample-line > .dc-graphic-part + .dc-graphic-part { border-inline-start: 0; }
+  .dc-sample-line .dc-optical-art { grid-area: 1 / 1; align-self: center; height: auto; padding: 3px 0; }
+  .dc-sample-line .dc-graphic-rail { grid-area: 2 / 1 / 3 / -1; }
+  .dc-sample-line > .dc-graphic-part:last-child .dc-graphic-rail { background: transparent; }
+  .dc-sample-line > .dc-graphic-part:last-child .dc-graphic-rail::after { display: none; }
+  .dc-graphic .dc-sample-line .dc-graphic-label { grid-area: 1 / 2; align-self: center; padding: 10px var(--optic-padding) 10px 1px; }
+  .dc-graphic .dc-tech-index .dc-graphic-label { padding-top: 10px; }
+}
+</style>
   <script defer src="../../assets/js/navigation.js?v=portfolio-20261117"></script>
-<style>body.leaving{opacity:1}</style></head>
-<!-- data-project must match this project's id in assets/js/data.js -->
+</head>
 <body id="top" data-project="deep-capture">
+  <a class="dc-skip" href="#main">Skip to the case study</a>
   <header class="bar">
     <a class="bar__id" href="../../"><b>Ken Bechtold</b><span>AI · 3D · Motion</span></a>
     <nav class="bar__links" aria-label="Contact">
       <a href="mailto:ken@afterthehomework.com"><span class="l">ken@afterthehomework.com</span><span class="s">Email</span></a>
       <a href="../../cv/">CV <span aria-hidden="true">→</span></a>
       <a href="https://www.linkedin.com/in/ken-bechtold-9ba5773">LinkedIn</a>
-      <a href="#">Instagram</a>
-      <a href="#">Vimeo</a>
     </nav>
     <div class="code" data-code>
       <button type="button" class="code__toggle" data-code-toggle>Have a code?</button>
@@ -658,109 +3272,574 @@ figcaption, .caption { margin-top: 10px; font: 500 var(--t-label)/1.4 var(--mono
     </div>
   </header>
 
-  <main class="cs dc dc-presentation">
-    <header class="cs__head">
-      <div class="cs__top mono"><a href="../../">&#8592; All work</a><span>Case study <span data-count></span></span></div>
-      <div class="dc-kicker mono"><span>Systems architecture / Product capture</span><span class="dc-draft">Work in progress</span></div>
-      <h1>Deep Capture</h1>
-      <div class="cs__sub">
-        <p>Designing the scanning platform.<br> Building Deep Capture Studio.</p>
-        <dl class="mono"><dt>Client</dt><dd>Nike</dd><dt>My role</dt><dd>Systems architect</dd><dt>Focus</dt><dd>Footwear + apparel</dd><dt>Scope</dt><dd>Capture to creation</dd></dl>
+  <main class="cs" id="main" tabindex="-1">
+    <nav class="dc-nav mono" aria-label="Case study chapters">
+      <a class="dc-all" href="../../"><span aria-hidden="true">←</span> All work</a>
+      <div class="dc-jumps">
+        <a href="#studio" data-jump="studio"><span aria-hidden="true">01</span> Studio</a>
+        <a href="#results" data-jump="results"><span aria-hidden="true">02</span> Results</a>
+        <a href="#tech" data-jump="tech"><span aria-hidden="true">03</span> How it works</a>
       </div>
-    </header>
+      <div class="dc-progress" data-reading-progress aria-hidden="true"></div>
+    </nav>
 
-    <section class="dc-hero" aria-labelledby="dc-hero-heading">
-      <div class="dc-stage dc-video-stage">
-        <div class="dc-stage-top mono"><span id="dc-hero-heading">From physical product to digital possibility</span><span id="dc-image-qualifier">Animated explainer / WIP</span></div>
-        <video id="dc-hero-video" width="1920" height="1080" controls muted playsinline preload="metadata" poster="media/deep-capture-info-v08.jpg" aria-label="Deep Capture: 60-second silent animated explainer" aria-describedby="dc-video-note">
-          <source src="media/deep-capture-info-v08.mp4" type="video/mp4">
-          <a href="media/deep-capture-info-v08.mp4">Watch the Deep Capture explainer</a>
-        </video>
-        <img id="dc-hero-image" hidden src="media/capture-lateral.jpg" width="1920" height="1280" alt="Actual captured Air Jordan footwear, clean lateral view with calibration targets" fetchpriority="high">
-        <div class="dc-stage-bottom mono"><span>Deep Capture / platform study</span><span id="dc-view-label" aria-live="polite">60-second silent film</span></div>
-      </div>
-      <aside class="dc-hero-aside">
-        <span class="mono dc-index">The accomplishment</span>
-        <h2>Designed the platform.<br> Built the studio.</h2>
-        <p>A connected system for product capture, 3D representation and AI, shaped through research, testing and workflow development.</p>
-        <div class="dc-view-controls" role="group" aria-label="Film and reviewed capture examples">
-          <button type="button" data-view="film" aria-pressed="true"><span>01</span> Watch the film <b>&#8599;</b></button>
-          <button type="button" data-view="capture" aria-pressed="false"><span>02</span> Captured product <b>&#8599;</b></button>
-          <button type="button" data-view="detail" aria-pressed="false"><span>03</span> Surface detail <b>&#8599;</b></button>
-          <button type="button" data-view="wire" aria-pressed="false"><span>04</span> Derived geometry <b>&#8599;</b></button>
+    <section class="dc-chapter dc-studio" id="studio" data-chapter="studio" aria-labelledby="project-title">
+      <div class="dc-cover">
+        <div class="dc-opening dc-wrap">
+          <header class="dc-title">
+            <p class="dc-kicker mono">Nike / Deep Capture Studio</p>
+            <h1 id="project-title"><span>Deep</span> <span>Capture</span></h1>
+          </header>
+          <div class="dc-opening-copy">
+            <p>High-resolution 3D and AI data capture system for footwear and apparel.</p>
+            <a class="dc-watch mono" href="#explainer">Watch the film · 0:50 <span aria-hidden="true">↘</span></a>
+          </div>
         </div>
-        <small id="dc-video-note">Film: an animated explanation using capture data, explanatory graphics and generated imagery, not a recording of the system in operation. Image tabs: real capture photographs and a derived mesh view. The wireframe is a simplified visualization of scan geometry, not the original surface topology. Selected static views only.</small>
-      </aside>
-    </section>
-    <nav class="dc-chapters dc-deck-index mono" aria-label="Deep Capture presentation sections"><a href="#system">01 / System</a><a href="#pipeline">02 / Pipeline</a><a href="#capture">03 / Capture</a><a href="#materials">04 / Materials</a><a href="#ai-ready">05 / AI</a><a href="#vision">06 / Vision</a><a href="#neural-rendering">07 / Rendering</a><a href="#creation">08 / Creation</a></nav>
 
-    <section class="dc-slide" id="system" aria-labelledby="system-title">
-      <div class="dc-slide-head mono"><span>01 / The system</span><span>Deep Capture</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="system-title">The starting point<br> for digital<br> product creation.</h2><p>Deep Capture is an advanced 3D + AI capture system for digitizing footwear and apparel at high resolution.</p><div class="dc-slide-role"><span class="mono">My contribution</span><p>Designed the scanning platform.<br> Built Deep Capture Studio.</p></div></div>
-      <div class="dc-slide-visual dc-platform-diagram" role="img" aria-label="High-level diagram showing a physical product moving through the Deep Capture platform and studio into digital creation"><span class="dc-visual-note mono">System overview / illustrative</span><div class="dc-platform-source mono">Physical product</div><div class="dc-platform-line"></div><div class="dc-platform-core"><small class="mono">Platform + Studio</small><strong>Deep<br> Capture</strong></div><div class="dc-platform-line"></div><div class="dc-platform-outputs mono"><span>3D</span><span>AI</span><span>Content</span></div></div></div>
-      <div class="dc-slide-foot mono"><span>Footwear + apparel / Capture to creation</span><a href="#pipeline">Next / Pipeline &#8595;</a></div>
+        <figure class="dc-rig dc-wrap" id="explainer">
+          <div class="dc-screen">
+            <video id="rig-video" src="media/dc-20261213/rig-explainer.mp4" poster="media/dc-20261213/rig-explainer.webp" controls muted playsinline preload="none" width="1920" height="1080" aria-label="Deep Capture studio explainer">
+              <a href="media/dc-20261213/rig-explainer.mp4">Watch the studio explainer</a>
+            </video>
+          </div>
+          <figcaption class="dc-caption mono">
+            <span>Studio explainer · 0:50</span>
+            <span>Capture data and generated imagery</span>
+            <button class="dc-rig-replay" type="button" data-rig-replay aria-controls="rig-video" hidden>Play explainer</button>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div id="samples" class="dc-studio-detail dc-wrap">
+        <section class="dc-graphic dc-sample" aria-labelledby="sample-title" data-optical-scene>
+          <div class="dc-graphic-stage">
+            <div class="dc-graphic-head">
+              <h2 id="sample-title">When samples are scarce.</h2>
+              <p>Sales teams needed to show buyers the full line, even when samples were missing, inaccurate or already with another team.</p>
+            </div>
+            <ol class="dc-graphic-line dc-sample-line" aria-label="From one physical sample to reusable capture data">
+              <li class="dc-graphic-part">
+                <svg class="dc-optical-art" viewBox="0 0 360 232" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="dc-sample-leather"><stop offset="0" stop-color="#bdcfc4"/><stop offset="1" stop-color="#536b60"/></linearGradient>
+                    <path id="dc-optical-profile" d="M10 53C15 51 21 47 23 41L30 17c2-6 8-8 13-4l9 9c8 5 16 4 24-5l10-11c3-3 7-2 9 2l15 23c6 8 14 13 25 16l15 5c8 2 12 6 12 12v5c0 5-4 7-10 8H19C8 77 5 73 5 68v-7c0-3 2-6 5-8Z"/>
+                    <path id="dc-optical-seams" d="M8 61c19 2 33 2 46-2l13-6 32 2c13 5 34 7 63 9M21 51l3-18 20 3 14 19m-28-34 15 9 13 17c6 8 15 11 27 9l14-3 29 11M59 33l20 12m-11-17 20 12m-12-20 20 12m-13-20 20 12M18 71h128m-112 0v4m19-4v4m67-4v4m17-4v4"/>
+                    <g id="dc-optical-shoe">
+                      <use href="#dc-optical-profile" fill="url(#dc-sample-leather)" stroke="#cbdfd3"/>
+                      <path d="M7 61c19 2 34 2 47-2l13-6 32 2c13 5 34 7 62 9v5c0 5-4 7-10 8H19C8 77 5 73 5 68Z" fill="#c1cfc7"/>
+                      <path d="M21 51l3-18 20 3 14 19-9 5H20Zm45-2 27-17 10 15-4 8-32-2Z" fill="#7b9a8b"/>
+                      <use href="#dc-optical-seams" stroke="#293d35"/>
+                    </g>
+                  </defs>
+                  <g class="dc-optical-frame" stroke-dasharray="3 5">
+                    <path d="M43 102V40h109v62ZM209 102V40h108v62Z"/>
+                    <path d="M97 104v16l50 11m116-27v16l-50 11"/>
+                  </g>
+                  <g class="dc-optical-frame" opacity=".75" stroke-dasharray="3 4">
+                    <use href="#dc-optical-profile" transform="translate(54 49) scale(.53)"/>
+                    <use href="#dc-optical-profile" transform="translate(219 49) scale(.53)"/>
+                  </g>
+                  <g class="dc-optical-beam" opacity=".55"><circle cx="97" cy="40" r="3"/><circle cx="263" cy="40" r="3"/></g>
+                  <g class="dc-optical-frame">
+                    <path d="m84 197 37-21h121l37 21-36 19H120Zm0 0v7l36 19h123l36-19v-7M120 216v7m123-7v7"/>
+                    <path d="M70 205v-19h16m187 19v-19h16"/>
+                  </g>
+                  <ellipse cx="180" cy="195" rx="70" ry="11" fill="#000" opacity=".6"/>
+                  <g class="dc-sample-real"><use href="#dc-optical-shoe" transform="translate(101 119) scale(.95)"/></g>
+                  <path class="dc-optical-beam" d="M160 216h42"/>
+                </svg>
+                <div class="dc-graphic-rail" aria-hidden="true"><i></i></div>
+                <div class="dc-graphic-label"><strong>Limited availability</strong><p>One physical sample can only be in one place.</p></div>
+              </li>
+              <li class="dc-graphic-part">
+                <svg class="dc-optical-art" viewBox="0 0 360 232" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="dc-rig-plane" x2="0" y2="1"><stop stop-color="#74f6b6" stop-opacity=".07"/><stop offset="1" stop-color="#74f6b6" stop-opacity=".48"/></linearGradient>
+                  </defs>
+                  <g class="dc-optical-frame">
+                    <path d="M83 200V62l38-31h156l-45 31H83Zm149 0V62m45-31v143l-45 26H83l38-26h156M121 31v143m-36 18 36-26h155m-44 26 44-26M93 184V70h130v114m6-121 41-28M129 40h126M124 172l105 21"/>
+                    <path d="M83 62h149v138m-149 0h149l45-26V31M225 85h15v38h-15z" stroke="#8eb6a1"/>
+                    <path d="M76 67v-9l8-7m196-24h7v20M74 187v17h15m138 4h14l10-6m28-20 9-5v-15"/>
+                    <path d="M172 33v21l-13 6h24l-11-6m-52 32h-17l-9 5v25l9 4h17m-17-34v34m17-27 16 4v12l-16 4m107-13h-14l-17 7v14l17 4h14m-14-25v25" fill="#15261e"/>
+                    <ellipse cx="175" cy="163" rx="62" ry="18" fill="#11251b"/>
+                    <path d="M113 163v8c0 10 28 18 62 18s62-8 62-18v-8"/>
+                  </g>
+                  <g class="dc-optical-muted" stroke-dasharray="3 5">
+                    <path d="M136 103l62 40m6-34-55 37m23-85v77m-48 18h103"/>
+                    <ellipse cx="175" cy="163" rx="48" ry="12"/>
+                  </g>
+                  <use href="#dc-optical-shoe" transform="translate(123 113) scale(.66)"/>
+                  <g class="dc-rig-sweep">
+                    <path d="m172 69 20 6v89l-20-6Z" fill="url(#dc-rig-plane)"/>
+                    <path class="dc-optical-beam" d="M192 75v89l-20-6"/>
+                  </g>
+                  <g class="dc-optical-beam"><circle cx="131" cy="103" r="2"/><circle cx="202" cy="114" r="2"/><path d="M165 61h14M163 189h24"/></g>
+                </svg>
+                <div class="dc-graphic-rail" aria-hidden="true"><i></i></div>
+                <div class="dc-graphic-label"><strong>Scan the product</strong><p>Once the right sample arrives, Deep Capture records its shape and surface from many angles.</p></div>
+              </li>
+              <li class="dc-graphic-part">
+                <svg class="dc-optical-art" viewBox="0 0 360 232" fill="none" aria-hidden="true" focusable="false">
+                  <g class="dc-optical-frame">
+                    <path d="M30 97V74h22m102 0h22v23M30 166v23h22m102 0h22v-23M103 64v135M19 131h168"/>
+                    <path d="M204 131h14l24-71h27m-51 71h51m-51 0 24 71h27"/>
+                    <path d="M270 37h67v46h-67Zm0 71h67v46h-67Zm0 71h67v46h-67Z"/>
+                    <path d="M274 49v-8h8m43 0h8v8m-59 71v-8h8m43 0h8v8m-59 71v-8h8m43 0h8v8"/>
+                  </g>
+                  <g class="dc-optical-wire" transform="translate(35 96) scale(.83)">
+                    <use href="#dc-optical-profile" fill="#15392a"/><use href="#dc-optical-seams"/>
+                    <path d="m10 55 27 7-16-22 32 14-22-33 25 18L43 13m9 9 5 33L76 17l9 41L95 8l7 47 8-24 11 29 14-13 8 16 12-8M27 61l-6 15m34-16-12 16m35-21-8 21m29-21-3 21m22-14-3 14m31-12-8 12" opacity=".65"/>
+                  </g>
+                  <g class="dc-optical-wire" transform="translate(279 48) scale(.29)">
+                    <use href="#dc-optical-profile"/><use href="#dc-optical-seams"/>
+                  </g>
+                  <g class="dc-optical-muted"><path d="m279 121 23-4 25 12-23 15-25-7Zm0 4 25 10 23-6m-39-9 27 13m-37 1 28 8 18-11m-21-14v27"/></g>
+                  <use href="#dc-optical-shoe" transform="translate(279 189) scale(.29)"/>
+                  <g class="dc-optical-beam dc-sample-fan">
+                    <path d="M177 131h41l24-71h27m-51 71h51m-51 0 24 71h27" pathLength="100"/>
+                    <circle cx="269" cy="60" r="2.2"/><circle cx="269" cy="131" r="2.2"/><circle cx="269" cy="202" r="2.2"/>
+                  </g>
+                </svg>
+                <div class="dc-graphic-rail" aria-hidden="true"><i></i></div>
+                <div class="dc-graphic-label"><strong>Share the digital sample</strong><p>Teams can inspect the same shoe, render images and prepare views for AI training.</p></div>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <p class="dc-role">I designed the scanning platform and built Deep Capture Studio at Nike.</p>
+        <p class="dc-studio-credit">Nike built a dedicated facility. I led the internal artists and creatives and guided the external agencies working with the studio.</p>
+      </div>
     </section>
 
-    <section class="dc-slide" id="pipeline" aria-labelledby="pipeline-title">
-      <div class="dc-slide-head mono"><span>02 / The pipeline</span><span>Data-driven + agentic</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="pipeline-title">Deterministic<br> precision.<br> Agentic workflows.</h2><p>The Deep Capture pipeline is data-driven, mixing traditional deterministic automation with agentic workflows.</p><ul><li>Repeatable operations for defined tasks.</li><li>Tool-connected workflows for adaptive tasks.</li><li>A shared path from capture to creation.</li></ul></div>
-      <div class="dc-slide-visual dc-pipeline-diagram" role="img" aria-label="Illustrative pipeline showing capture feeding deterministic automation and agentic workflows, which both connect to digital outputs"><span class="dc-visual-note mono">Workflow illustration</span><div class="dc-pipe-terminal mono">Capture input</div><div class="dc-pipe-branch"><div><span class="mono">Deterministic</span><strong>Prepare<br> Process<br> Validate</strong></div><div><span class="mono">Agentic</span><strong>Plan<br> Connect<br> Iterate</strong></div></div><div class="dc-pipe-terminal mono">Digital outputs</div></div></div>
-      <div class="dc-slide-foot mono"><span>Automation + orchestration</span><a href="#capture">Next / Capture &#8595;</a></div>
+    <section class="dc-chapter dc-results" id="results" data-chapter="results" aria-labelledby="results-title">
+      <section class="dc-scene dc-wrap" id="footwear" aria-labelledby="results-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">02 / Results</p>
+            <h2 id="results-title">Digital footwear, down to the stitch.</h2>
+          </div>
+          <div>
+            <nav class="dc-result-jumps mono" aria-label="Jump to a result">
+              <a href="#inspection">Inspection</a>
+              <a href="#creative">Films</a>
+              <a href="#apparel">Apparel</a>
+              <a href="#outcome">Uses</a>
+            </nav>
+          </div>
+        </header>
+        <div class="dc-reel">
+          <div class="dc-reel-stage">
+            <figure class="dc-lineup">
+              <img src="media/dc-20261213/lineup.webp" alt="A row of footwear views spanning blue, green, yellow, orange and pink colorways" width="1772" height="666" loading="eager" fetchpriority="low" decoding="async">
+              <figcaption class="dc-caption mono">Footwear lineup</figcaption>
+            </figure>
+            <div class="dc-pair dc-kobe">
+              <figure>
+                <img src="media/dc-20261213/blue.webp" alt="Blue Kobe Proto shown from several angles with close views of the upper and sole" width="1768" height="852" loading="eager" fetchpriority="low" decoding="async">
+                <figcaption class="dc-caption mono">Kobe Proto / Blue</figcaption>
+              </figure>
+              <figure>
+                <img src="media/dc-20261213/black.webp" alt="Black Kobe Proto next to a detail of the molded heel and midsole" width="1860" height="694" loading="eager" fetchpriority="low" decoding="async">
+                <figcaption class="dc-caption mono">Kobe Proto / Black</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-inspection dc-wrap" id="inspection" aria-labelledby="inspection-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">Scan inspection</p>
+            <h3 id="inspection-title">Follow the stitching.</h3>
+          </div>
+          <p>Trace the edge of the Swoosh. When the color drops away, you can still see each stitch. Compare two frames from the film or watch the switch in motion.</p>
+        </header>
+
+        <div class="dc-inspection-grid">
+          <div>
+            <div class="dc-media-heading"><p class="mono">Matched frames</p></div>
+            <!-- Paired stills are the baseline. The enhanced range sets --split as a percentage. -->
+            <figure class="dc-compare" data-compare aria-label="Matched color and surface relief views">
+              <div class="dc-compare-frame">
+                <figure class="dc-before">
+                  <img src="media/dc-20261213/colour.webp" alt="Color view of the footwear scan showing stitches around the green Swoosh" width="902" height="582" loading="lazy" decoding="async">
+                  <figcaption class="dc-caption mono">Color</figcaption>
+                </figure>
+                <figure class="dc-after">
+                  <img src="media/dc-20261213/relief.webp" alt="Surface relief of the same scan and camera angle, showing the seam and stitches without color" width="902" height="582" loading="lazy" decoding="async">
+                  <figcaption class="dc-caption mono">Surface relief</figcaption>
+                </figure>
+                <div class="dc-compare-control" data-compare-control hidden>
+                  <label class="dc-compare-label mono" for="compare-split">Compare color and surface relief</label>
+                  <span class="dc-divider" aria-hidden="true"><span>↔</span></span>
+                  <input id="compare-split" data-split type="range" min="0" max="100" value="50" aria-valuetext="50% color, 50% surface relief">
+                </div>
+              </div>
+            </figure>
+          </div>
+
+          <figure class="dc-scan-film">
+            <div class="dc-media-heading">
+              <p class="mono">Original scan inspection</p>
+              <button class="dc-scan-cue mono" type="button" data-scan-cue aria-controls="scan-video" hidden>Watch the switch · 1:12 <span aria-hidden="true">↗</span></button>
+            </div>
+            <video id="scan-video" controls playsinline muted preload="none" poster="media/scan-spray.jpg" src="media/scan-spray.mp4" width="938" height="618" aria-label="Original footwear scan inspection film showing textured and untextured views">
+              <a href="media/scan-spray.mp4">Watch the original scan inspection</a>
+            </video>
+            <figcaption class="dc-caption mono"><span>Color → Relief at 1:15</span><a href="media/scan-spray.mp4">Open full film <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-wrap" id="studies" aria-labelledby="footwear-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">Footwear studies</p>
+            <h3 id="footwear-title">From materials to motion.</h3>
+          </div>
+          <p>Ukiah shows the finish of a brown boot up close. Cosmic Unity shows how digital footwear can move.</p>
+        </header>
+        <div class="dc-pair dc-footwear-studies">
+          <figure>
+            <img src="media/dc-20261213/ukiah.webp" alt="Brown Ukiah boot on a rocky surface beside close views of its stitching and laces" width="1024" height="576" loading="lazy" decoding="async">
+            <figcaption class="dc-caption mono">Ukiah / Material details</figcaption>
+          </figure>
+          <figure>
+            <video id="cosmic-video" controls playsinline muted preload="none" poster="media/dc-20261213/cosmic.webp" src="media/dc-20261213/cosmic.mp4" width="1024" height="576" aria-label="Cosmic Unity footwear motion study">
+              <a href="media/dc-20261213/cosmic.mp4">Watch Cosmic Unity</a>
+            </video>
+            <figcaption class="dc-caption mono">Cosmic Unity / Motion study</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-wide-scene" id="apparel" aria-labelledby="apparel-title">
+        <div class="dc-wrap">
+          <header class="dc-scene-head">
+            <div>
+              <p class="dc-kicker mono">Apparel</p>
+              <h3 id="apparel-title">How fabric holds its shape.</h3>
+            </div>
+            <p>As the puffers turn, follow the quilting across the shoulders and around the body. The stitched channels give the jackets their volume.</p>
+          </header>
+          <div class="dc-pair">
+            <figure>
+              <video id="puffer-video" controls playsinline muted preload="none" poster="media/dc-20261213/puffer.webp" src="media/dc-20261213/puffer.mp4" width="1600" height="900" aria-label="Black quilted puffer jacket rotating to show its shape">
+                <a href="media/dc-20261213/puffer.mp4">Watch the black puffer turntable</a>
+              </video>
+              <figcaption class="dc-caption mono">Black puffer / Turntable</figcaption>
+            </figure>
+            <figure>
+              <video id="rust-video" controls playsinline muted preload="none" poster="media/dc-20261213/rust.webp" src="media/dc-20261213/rust.mp4" width="1600" height="900" aria-label="Rust quilted puffer coat rotating to show its shape">
+                <a href="media/dc-20261213/rust.mp4">Watch the rust puffer turntable</a>
+              </video>
+              <figcaption class="dc-caption mono">Rust puffer / Turntable</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-wrap" id="creative" aria-labelledby="creative-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">Creative examples</p>
+            <h3 id="creative-title">Product as part of a scene.</h3>
+          </div>
+          <p>In Ava Rover, the shoe floats inside a display case. In Sphere Reveal, it fills the skyline.</p>
+        </header>
+        <div class="dc-pair">
+          <figure>
+            <video id="ava-video" controls playsinline muted preload="none" poster="media/dc-20261213/ava.webp" src="media/dc-20261213/ava.mp4" width="1024" height="576" aria-label="Ava Rover creative motion example">
+              <a href="media/dc-20261213/ava.mp4">Watch Ava Rover</a>
+            </video>
+            <figcaption class="dc-caption mono">Ava Rover</figcaption>
+          </figure>
+          <figure>
+            <video id="sphere-video" controls playsinline muted preload="none" poster="media/dc-20261213/sphere.webp" src="media/dc-20261213/sphere.mp4" width="1024" height="576" aria-label="Sphere Reveal creative motion example">
+              <a href="media/dc-20261213/sphere.mp4">Watch Sphere Reveal</a>
+            </video>
+            <figcaption class="dc-caption mono">Sphere Reveal</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-workflows dc-wrap" aria-labelledby="workflow-title">
+        <figure class="dc-workflow-still">
+          <img src="media/dc-20261213/rust-still.webp" alt="Front view of a rust puffer coat on a light studio backdrop" width="1920" height="1080" loading="lazy" decoding="async">
+          <figcaption class="dc-caption mono"><span>Rust puffer / Still</span></figcaption>
+        </figure>
+        <div>
+          <p class="dc-kicker mono">Production workflows</p>
+          <h3 id="workflow-title">Three ways to build the asset.</h3>
+          <dl class="dc-workflow-list">
+            <div><dt>Scan</dt><dd>Capture the physical sample, reconstruct its shape, and process the surface textures.</dd></div>
+            <div><dt>Hybrid</dt><dd>Start with a scan and model or replace parts by hand where needed.</dd></div>
+            <div><dt>Fully built</dt><dd>Model the product and create its materials from reference.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-outcome dc-wrap" id="outcome" aria-labelledby="outcome-title">
+        <div class="dc-use-scroll">
+          <div class="dc-use-stage">
+            <p class="dc-kicker mono">Digital creation</p>
+            <h3 id="outcome-title">Where it gets used.</h3>
+            <div class="dc-uses">
+              <p>Sales, marketing and creative teams can reuse a single captured asset.</p>
+              <ul class="dc-use-list">
+                <li><strong>Digital showrooms</strong><span>Buyers can inspect a sample from any angle.</span></li>
+                <li><strong>Product imagery</strong><span>Marketing can render stills and close-ups.</span></li>
+                <li><strong>Motion</strong><span>Creative teams can build product films.</span></li>
+                <li><strong>3D design</strong><span>Artists can reuse geometry and materials.</span></li>
+                <li><strong>Interactive experiences</strong><span>Viewers can explore individual parts.</span></li>
+                <li><strong>AI development</strong><span>Teams can prepare multi-view training inputs.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="dc-outcome-copy">
+          <p>I set the scanning standards. We used one style and color code across the mesh, material, and texture files so another studio could match them to the right shoe.</p>
+          <p>For an interactive experience, Partner Studio led design and UX and supplied most of the assets. DPC contributed fully built models, and an external agency helped build the experience.</p>
+        </div>
+        <div class="dc-story-exit mono">
+          <a href="#tech">See how it works <span aria-hidden="true">↓</span></a>
+          <a href="../../"><span aria-hidden="true">←</span> All work</a>
+        </div>
+      </section>
     </section>
 
-    <section class="dc-slide" id="capture" aria-labelledby="capture-title">
-      <div class="dc-slide-head mono"><span>03 / Capture depth</span><span>High resolution / Multiple conditions</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="capture-title">Thousands<br> of images.<br> A deeper capture.</h2><p>The system captures thousands of high-resolution images across multiple viewpoints and lighting conditions.</p><ul><li>Product form from different angles.</li><li>Surface response under changing light.</li><li>A rich foundation for 3D and AI.</li></ul></div>
-      <div class="dc-slide-visual dc-real-capture"><span class="dc-visual-note mono">Actual scan / simplified mesh visualization</span><img src="media/capture-derived-wire.jpg" width="1920" height="1080" alt="Static wireframe derived from captured footwear geometry; simplified to 4,998 triangles" loading="lazy" decoding="async"></div></div>
-      <figure class="dc-scan-demo">
-        <video width="938" height="618" controls muted playsinline preload="none" poster="media/scan-spray.jpg" aria-label="Footwear scan inspection: textured and untextured surface views">
-          <source src="media/scan-spray.mp4" type="video/mp4">
-          <a href="media/scan-spray.mp4">Watch the scan inspection</a>
-        </video>
-        <figcaption class="mono">Scan inspection / Textured and untextured surface detail / Silent screen recording</figcaption>
-      </figure>
-      <div class="dc-slide-foot mono"><span>High-resolution product imaging</span><a href="#materials">Next / Materials &#8595;</a></div>
+    <section class="dc-chapter dc-tech" id="tech" data-chapter="tech" aria-labelledby="tech-title">
+      <header class="dc-scene dc-wrap dc-graphic dc-tech-overview" data-optical-scene>
+        <div class="dc-graphic-stage">
+          <div class="dc-graphic-head">
+            <h2 id="tech-title">How it works.</h2>
+            <p>Explore how we recorded materials and fine detail, prepared views for AI and separated the product into parts.</p>
+          </div>
+          <nav class="dc-tech-index dc-graphic-line" aria-label="Technical topics">
+            <a class="dc-graphic-part" href="#materials">
+              <svg class="dc-optical-art" viewBox="0 0 250 205" fill="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="dc-surface-fill" x1="0%" x2="100%" y1="100%" y2="0%"><stop stop-color="#18322c"/><stop offset=".65" stop-color="#527665"/><stop offset="1" stop-color="#32483d"/></linearGradient>
+                  <pattern id="dc-surface-weave" width="11" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><path d="M0 2h11M0 6h11m-8-4v4m5 0v4" stroke="#b5dac4" opacity=".4"/></pattern>
+                  <clipPath id="dc-surface-clip"><path d="m34 134 63-32 49 3 19-10 54 28-63 49-46-9-26 5Z"/></clipPath>
+                  <radialGradient id="dc-surface-glint"><stop stop-color="#e5ffe9" stop-opacity=".95"/><stop offset="1" stop-color="#86ffbc" stop-opacity="0"/></radialGradient>
+                </defs>
+                <path class="dc-optical-frame" d="M23 157v17h17m171 0h17v-17M23 107V90h17m171 0h17v17M33 147l52 33 69 7 65-50v-14m-65 64v-15m-69 8v-12"/>
+                <path d="m34 134 63-32 49 3 19-10 54 28-63 49-46-9-26 5Z" fill="url(#dc-surface-fill)" stroke="#a4bbac"/>
+                <path d="m34 134 63-32 49 3 19-10 54 28-63 49-46-9-26 5Z" fill="url(#dc-surface-weave)"/>
+                <g clip-path="url(#dc-surface-clip)">
+                  <ellipse class="dc-light-glint" cx="113" cy="129" rx="46" ry="22" fill="url(#dc-surface-glint)"/>
+                  <path class="dc-optical-muted" d="m37 134 57-17 38 8 35-16 48 14m-173 17 61-13 37 10 31-16 41 5m-162 19 59-9 35 11 31-17 29 4m-147 17 55-5 38 12 30-18 19 1" opacity=".68"/>
+                </g>
+                <g class="dc-light-head">
+                  <path d="m116 35 21 2 9 14-14 13-19-10Z" fill="#1b3128" stroke="#8ab39f"/>
+                  <path class="dc-optical-beam" d="m113 54 19 10m-15-7-21 60m32-54 15 47"/>
+                  <path d="m117 57 11 6 15 47-47 7Z" fill="#7cffba" opacity=".12"/>
+                </g>
+              </svg>
+              <span class="dc-graphic-rail" aria-hidden="true"><i></i></span>
+              <span class="dc-graphic-label"><strong>PBR materials <span aria-hidden="true">↘</span></strong><span class="dc-graphic-desc">Surface detail and roughness shape the light.</span></span>
+            </a>
+            <a class="dc-graphic-part" href="#resolution">
+              <svg class="dc-optical-art" viewBox="0 0 250 205" fill="none" aria-hidden="true" focusable="false">
+                <defs><clipPath id="dc-stitch-lens"><circle cx="151" cy="91" r="43"/></clipPath></defs>
+                <path class="dc-optical-frame" d="M21 150v20h19m168 0h20v-20M21 79v-20h19m168 0h20v20M125 50v129"/>
+                <use href="#dc-optical-shoe" transform="translate(33 81) scale(1.09)"/>
+                <path class="dc-optical-beam" stroke-dasharray="2 3" d="M78 125h41v25H78Zm41 0 17-18m-17 43 30-20"/>
+                <g class="dc-stitch-detail">
+                  <path d="m179 123 26 25" stroke="#aec7ba" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="151" cy="91" r="49" fill="#0c1713" stroke="#bed4c8" stroke-width="1.6"/>
+                  <g clip-path="url(#dc-stitch-lens)">
+                    <path d="M104 41h99v107h-99Z" fill="#203e34"/>
+                    <path d="M100 70c32 19 70 8 106-7v63H100Z" fill="#849e90"/>
+                    <path d="M97 90c38 23 72 11 112-10m-112 17c38 23 72 11 112-10m-112 18c38 23 72 11 112-10m-112 18c38 23 72 11 112-10" stroke="#435d52"/>
+                    <path d="M100 76c32 19 70 8 106-7" stroke="#f3ffe9" stroke-width="4.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+                    <path d="M100 69c32 19 70 8 106-7" stroke="#7b9c8d"/>
+                  </g>
+                  <circle class="dc-optical-beam" cx="151" cy="91" r="43"/>
+                  <path class="dc-optical-muted" d="M151 39v11m0 82v11m-52-52h11m82 0h11"/>
+                </g>
+              </svg>
+              <span class="dc-graphic-rail" aria-hidden="true"><i></i></span>
+              <span class="dc-graphic-label"><strong>High resolution <span aria-hidden="true">↘</span></strong><span class="dc-graphic-desc">Inspect individual stitches and fine relief.</span></span>
+            </a>
+            <a class="dc-graphic-part" href="#ai">
+              <svg class="dc-optical-art" viewBox="0 0 250 205" fill="none" aria-hidden="true" focusable="false">
+                <g class="dc-optical-frame"><ellipse cx="125" cy="124" rx="99" ry="55" stroke-dasharray="3 5"/><path d="M125 26v157m-108-59h216"/></g>
+                <g class="dc-ai-inputs">
+                  <g transform="translate(34 60) skewY(-12)">
+                    <path d="M0 0h57v80H0Z" fill="#13251e" stroke="#82a695"/>
+                    <use href="#dc-optical-shoe" transform="translate(5 20) scale(.29 .49)"/>
+                    <path class="dc-optical-muted" d="M5 17V5h12m22 0h12v12m0 45v12H39M5 62v12h12"/>
+                  </g>
+                  <g transform="translate(164 51) skewY(12)">
+                    <path d="M0 0h57v80H0Z" fill="#13251e" stroke="#82a695"/>
+                    <use href="#dc-optical-shoe" transform="translate(53 19) scale(-.29 .48)"/>
+                    <path class="dc-optical-muted" d="M5 17V5h12m22 0h12v12m0 45v12H39M5 62v12h12"/>
+                  </g>
+                  <g transform="translate(95 32)">
+                    <path d="M0 0h60v77H0Z" fill="#152a21" stroke="#aacabb"/>
+                    <path d="M28 14c-10 2-10 14-9 25l-3 9c-2 8 2 13 13 13s15-5 14-13l-3-8c1-15-1-28-12-26Z" fill="#89a799" stroke="#cee5d9"/>
+                    <path d="M20 37h20m-21 4h22m-23 4h24m-22 11 9-7 10 7" stroke="#304e41"/>
+                    <path class="dc-optical-muted" d="M5 17V5h12m26 0h12v12m0 43v12H43M5 60v12h12"/>
+                  </g>
+                </g>
+                <g class="dc-ai-align dc-optical-beam">
+                  <path d="M63 139v10l21 16h81l28-16v-13m-68-27v46" stroke-dasharray="3 4"/>
+                  <circle cx="63" cy="139" r="2.5"/><circle cx="125" cy="109" r="2.5"/><circle cx="193" cy="136" r="2.5"/>
+                  <path d="M116 165h18m-9-9v18"/>
+                </g>
+              </svg>
+              <span class="dc-graphic-rail" aria-hidden="true"><i></i></span>
+              <span class="dc-graphic-label"><strong>AI <span aria-hidden="true">↘</span></strong><span class="dc-graphic-desc">Registered views supply training inputs.</span></span>
+            </a>
+            <a class="dc-graphic-part" href="#segmentation">
+              <svg class="dc-optical-art" viewBox="0 0 250 205" fill="none" aria-hidden="true" focusable="false">
+                <path class="dc-optical-frame" d="M23 69V49h20m165 0h20v20M23 165v20h20m165 0h20v-20M125 36v158"/>
+                <path class="dc-optical-muted" stroke-dasharray="3 5" d="M43 123v33m46-43v46m52-86v85m48-29v26M89 92V55m17 30V43m17 35V31"/>
+                <g class="dc-segment-sole">
+                  <path d="M38 144c23 6 53 4 74-6 17 4 61 14 90 13l8 3v9l-18 7H47l-12-6Z" fill="#456d59" stroke="#87dfaa"/>
+                  <path d="M37 153c22 9 48 7 75-3 34 7 71 13 97 5m-160 9h148m-131-5v9m12-9v9m68-10v10m16-8v8m15-8v8" stroke="#a9edc4"/>
+                </g>
+                <g class="dc-segment-upper">
+                  <path d="M38 113c14-4 20-10 26-26l8-20c3-5 8-7 12-3l7 10c8 10 19 8 32-4l8-11c5-4 9-2 12 3l20 27c8 9 22 13 39 17 9 2 13 7 12 12-25 4-67 1-101-10-28 10-53 12-79 7Z" fill="#5b8276" stroke="#a9d8cb"/>
+                  <path d="m56 111 10-28 21 8 14 21m-18-42 15 21c9 13 22 19 34 19m14-28 14 16 37 13" stroke="#c5dcd1"/>
+                </g>
+                <g class="dc-segment-laces" stroke="#e7efb1" stroke-width="2" stroke-linecap="round">
+                  <path d="m89 50 25 11m-17-18 24 10m-16-19 24 11m-15-20 23 11"/>
+                </g>
+              </svg>
+              <span class="dc-graphic-rail" aria-hidden="true"><i></i></span>
+              <span class="dc-graphic-label"><strong>Segmentation <span aria-hidden="true">↘</span></strong><span class="dc-graphic-desc">Separate the upper, sole and laces.</span></span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="dc-scene dc-wrap" id="materials" aria-labelledby="materials-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">PBR materials</p>
+            <h3 id="materials-title">How a surface catches light.</h3>
+          </div>
+          <p>Normal and roughness maps describe how a material responds to light. Cross-polarization reduces glare during capture so the camera can record the color and weave more clearly.</p>
+        </header>
+        <div class="dc-material-layout">
+          <div class="dc-pair dc-maps">
+            <figure>
+              <img src="media/dc-20261213/normal.webp" alt="Blue and purple normal map showing changes in surface direction across the material" width="480" height="400" loading="lazy" decoding="async">
+              <figcaption><strong>Normal</strong><span>Which way the surface faces at each point.</span></figcaption>
+            </figure>
+            <figure>
+              <img src="media/dc-20261213/roughness.webp" alt="Grayscale roughness map showing variation across the material" width="480" height="400" loading="lazy" decoding="async">
+              <figcaption><strong>Roughness</strong><span>How sharply the surface reflects light.</span></figcaption>
+            </figure>
+          </div>
+          <figure class="dc-cross-film">
+            <video id="cross-video" controls playsinline muted preload="none" poster="media/dc-20261213/cross.webp" src="media/dc-20261213/cross.mp4" width="800" height="600" aria-label="Cross-polarization illustration showing the light path through filters">
+              <a href="media/dc-20261213/cross.mp4">Watch the cross-polarization illustration</a>
+            </video>
+            <figcaption class="dc-caption mono">Cross-polarization / Illustrative light path</figcaption>
+          </figure>
+        </div>
+
+        <section class="dc-subscene" aria-labelledby="photometric-title">
+          <header class="dc-scene-head">
+            <div>
+              <p class="dc-kicker mono">Photometric stereo</p>
+              <h4 id="photometric-title">One pose. Six light directions.</h4>
+            </div>
+            <p>Keep the product and camera fixed, then change the light direction. The differences in shading help recover surface shape at several scales.</p>
+          </header>
+          <div class="dc-photometric">
+            <figure>
+              <img src="media/dc-20261213/shape.webp" alt="Diagram of six light positions around a stationary product" width="784" height="777" loading="lazy" decoding="async">
+              <figcaption class="dc-caption mono">Six light positions</figcaption>
+            </figure>
+            <figure>
+              <img src="media/dc-20261213/lights.webp" alt="Six frames of the same surface with light coming from a different direction in each frame" width="2288" height="907" loading="lazy" decoding="async">
+              <figcaption class="dc-caption mono">Fixed product / Six directions</figcaption>
+            </figure>
+          </div>
+          <figure class="dc-relief-scales">
+            <img src="media/dc-20261213/relief-scales.webp" alt="Three grayscale panels showing broad surface form, local relief, and fine surface detail" width="2288" height="449" loading="lazy" decoding="async">
+            <figcaption class="dc-caption mono"><span>Macro form / Local relief / Fine detail</span><span>Relative relief</span></figcaption>
+          </figure>
+        </section>
+      </section>
+
+      <section class="dc-scene dc-wrap" id="resolution" aria-labelledby="resolution-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">High resolution</p>
+            <h3 id="resolution-title">Keep the small details.</h3>
+          </div>
+          <div>
+            <p>High-resolution source photography gives teams detailed inputs for 3D, stills, and motion. The Air Jordan crop shows toe perforations and fine seams.</p>
+            <a class="dc-text-link mono" href="#inspection">Back to scan inspection <span aria-hidden="true">↑</span></a>
+          </div>
+        </header>
+        <div class="dc-pair dc-resolution-pair">
+          <figure>
+            <div class="dc-source-crop">
+              <img src="media/capture-lateral.jpg" alt="Close crop of the original Air Jordan capture photograph showing stitching and toe perforations" width="1920" height="1280" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="dc-caption mono">Capture photograph / Toe detail</figcaption>
+          </figure>
+          <figure>
+            <img src="media/capture-derived-wire.jpg" alt="Simplified orange Air Jordan wireframe derived from captured footwear geometry" width="1920" height="1080" loading="lazy" decoding="async">
+            <figcaption class="dc-caption mono">Captured geometry / Simplified wireframe</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="dc-scene dc-ai dc-wrap" id="ai" aria-labelledby="ai-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">AI-ready inputs</p>
+            <h3 id="ai-title">Many views of one product.</h3>
+          </div>
+          <p>A set of organized photographs from different angles can support several AI workflows.</p>
+        </header>
+        <dl class="dc-ai-uses">
+          <div><dt>LoRA</dt><dd>Adapt an image model to a particular product or visual concept.</dd></div>
+          <div><dt>Gaussian splats</dt><dd>Reconstruct a viewable 3D scene from overlapping photographs.</dd></div>
+          <div><dt>Vision models</dt><dd>Provide imagery for product recognition or analysis.</dd></div>
+        </dl>
+      </section>
+
+      <section class="dc-scene dc-segmentation dc-wrap" id="segmentation" aria-labelledby="segmentation-title">
+        <header class="dc-scene-head">
+          <div>
+            <p class="dc-kicker mono">Part recognition</p>
+            <h3 id="segmentation-title">Segmentation</h3>
+          </div>
+          <p>Segmentation lets you select the heel, laces or outsole and inspect each part separately.</p>
+        </header>
+        <figure class="dc-illustration">
+          <img src="media/dc-20261213/segmentation.svg" alt="Side-view illustration of a shoe with leader lines identifying its laces, heel, and outsole" width="1180" height="785" loading="lazy" decoding="async">
+          <figcaption class="dc-caption mono"><span>Shoe segmentation / Illustration</span></figcaption>
+        </figure>
+      </section>
+
+      <details class="dc-pipeline dc-wrap" id="pipeline">
+        <summary>Workflow at a glance</summary>
+        <ol>
+          <li><strong>Capture</strong><p>Photograph the physical sample from multiple angles under controlled light.</p></li>
+          <li><strong>Process</strong><p>Align the source views, reconstruct the form, and prepare digital materials.</p></li>
+          <li><strong>Finish</strong><p>Model parts by hand where needed and package the mesh and textures under one product code.</p></li>
+        </ol>
+      </details>
+      <div class="dc-back-top dc-wrap"><a class="dc-text-link mono" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
     </section>
 
-    <section class="dc-slide" id="materials" aria-labelledby="materials-title">
-      <div class="dc-slide-head mono"><span>04 / Material capture</span><span>PBR + Surface information</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="materials-title">Capture how<br> the surface<br> behaves.</h2><p>Deep Capture supports standard PBR material information, including roughness and metalness, alongside surface normals, height data and ultraviolet capture.</p><p class="dc-slide-secondary">The capability extends beyond visible color into the properties that shape a digital product.</p></div>
-      <div class="dc-slide-visual dc-real-capture"><span class="dc-visual-note mono">Actual photograph / upper surface detail</span><img src="media/material-knit-lacing.jpg" width="1400" height="933" alt="Actual capture close-up of engineered mesh, woven lace loops and orange stitching; source photograph, not a material channel map" loading="lazy" decoding="async"></div></div>
-      <div class="dc-slide-foot mono"><span>Material response + Fine surface detail</span><a href="#ai-ready">Next / AI-ready capture &#8595;</a></div>
-    </section>
-
-    <section class="dc-slide dc-slide-wide" id="ai-ready" aria-labelledby="ai-title">
-      <div class="dc-slide-head mono"><span>05 / AI-ready capture</span><span>One foundation / Multiple uses</span></div>
-      <div class="dc-slide-wide-intro"><h2 id="ai-title">Built for the next<br> generation of tools.</h2><p>High-resolution, multi-view capture provides a foundation for LoRA training, Gaussian-splat reconstruction and AI vision models.</p></div>
-      <div class="dc-ai-panels"><article><div class="dc-ai-art dc-ai-model" aria-hidden="true"><i></i><i></i><i></i><b>LoRA</b></div><span class="mono">Model adaptation</span><h3>LoRA training</h3><p>Product imagery for targeted model training and creative exploration.</p></article><article><div class="dc-ai-art dc-capability-note"><span class="mono">Multi-view capture<br>Spatial reconstruction</span></div><span class="mono">Spatial representation</span><h3>Gaussian splats</h3><p>Multi-view imagery for reconstructing the product spatially.</p></article><article><div class="dc-ai-art dc-ai-vision" aria-hidden="true"><i></i><i></i><i></i><b>Vision</b></div><span class="mono">Image understanding</span><h3>AI vision models</h3><p>Capture data for models that identify and interpret product imagery.</p></article></div>
-      <div class="dc-slide-foot mono"><span>Application overview / capabilities</span><a href="#vision">Next / Computer vision &#8595;</a></div>
-    </section>
-
-    <section class="dc-slide" id="vision" aria-labelledby="vision-title">
-      <div class="dc-slide-head mono"><span>06 / Computer vision</span><span>Segmentation + Processing</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="vision-title">Understand<br> the product.<br> Separate the detail.</h2><p>Advanced computer vision and AI segmentation help isolate the product and its regions for downstream processing and content creation.</p><ul><li>Separate the product from its surroundings.</li><li>Identify regions within the image.</li><li>Connect the result to the next workflow.</li></ul></div>
-      <div class="dc-slide-visual dc-real-capture dc-capability-note"><span class="mono">Computer vision</span><p>Product isolation.<br>Region understanding.<br>Connected workflows.</p><small>Capability overview. No segmentation result shown.</small></div></div>
-      <div class="dc-slide-foot mono"><span>AI-assisted image understanding</span><a href="#neural-rendering">Next / Neural rendering &#8595;</a></div>
-    </section>
-
-    <section class="dc-slide" id="neural-rendering" aria-labelledby="rendering-title">
-      <div class="dc-slide-head mono"><span>07 / Neural rendering</span><span>Capture-backed image creation</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="rendering-title">A learned model.<br> Real source<br> detail.</h2><p>A trained AI model works with a 3D representation, camera positions and nearby source photographs to render the chosen product view.</p><p class="dc-slide-secondary">The aim is high-fidelity, high-resolution product imagery grounded in the original capture.</p></div>
-      <div class="dc-slide-visual dc-real-capture"><span class="dc-visual-note mono">Source detail / not a neural-rendered result</span><img src="media/material-outsole.jpg" width="1400" height="933" alt="Actual capture close-up of rubber outsole grain and tread as source information, not a neural-rendered result" loading="lazy" decoding="async"></div></div>
-      <div class="dc-slide-foot mono"><span>Selected view / Source-supported rendering</span><a href="#creation">Next / Digital creation &#8595;</a></div>
-    </section>
-
-    <section class="dc-slide dc-slide-creation" id="creation" aria-labelledby="creation-title">
-      <div class="dc-slide-head mono"><span>08 / Digital creation</span><span>Creative / Marketing / Sales</span></div>
-      <div class="dc-slide-body"><div class="dc-slide-copy"><h2 id="creation-title">The center<br> of digital<br> creation.</h2><p>Deep Capture brings product capture, 3D, materials and AI together as a foundation for creative, marketing and sales content.</p><p class="dc-slide-secondary">The accomplishment is the connected system, and the range of capabilities it makes available.</p></div>
-      <div class="dc-slide-visual dc-creation-visual" role="img" aria-label="High-level overview connecting Deep Capture with creative, marketing and sales content"><span class="dc-visual-note mono">Output directions / illustrative</span><div class="dc-creation-core"><span class="mono">Capture + 3D + AI</span><strong>Deep Capture</strong></div><div class="dc-creation-destinations"><div><i aria-hidden="true">01</i><strong>Creative</strong><span class="mono">Explore + create</span></div><div><i aria-hidden="true">02</i><strong>Marketing</strong><span class="mono">Present + communicate</span></div><div><i aria-hidden="true">03</i><strong>Sales</strong><span class="mono">Show + explain</span></div></div></div></div>
-      <div class="dc-slide-foot mono"><span>Physical product &#8594; Digital possibility</span><a href="#top">Back to the project &#8593;</a></div>
-    </section>
-
-    <a class="cs__next" data-next href="../sixfold-war/"><div><small class="mono">Next project</small><strong data-next-title>The Sixfold War</strong></div><div data-next-media></div></a>
+    <a class="cs__next" data-next href="../mind-002/"><div><small class="mono">Next project</small><strong data-next-title>Present Tense</strong></div><div data-next-media></div></a>
     <footer class="foot"><div class="foot__row"><span>&copy; 2026 Ken Bechtold</span><nav aria-label="Links"><a href="mailto:ken@afterthehomework.com">Email</a></nav><a href="#top">Top &#8593;</a></div></footer>
   </main>
   <script type="module" src="../../assets/js/case.js?v=portfolio-20261117"></script>
-  <script type="module" src="deep-capture.js"></script>
+  <script type="module" src="deep-capture.js?v=dc-20261213"></script>
+  <script type="module" src="sequence.js?v=dc-20261213"></script>
+  <script type="module" src="uses.js?v=dc-20261213"></script>
 </body>
 </html>
