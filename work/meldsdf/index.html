@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../../assets/css/site.css">
   <link rel="stylesheet" href="meldsdf.css">
+  <link rel="stylesheet" href="atlas.css">
 </head>
 <body class="meld-page" id="top" data-project="meldsdf">
   <header class="bar">
@@ -67,6 +68,7 @@
         </figure>
         <nav class="meld-jumps meld-label" aria-label="Jump to a section">
           <a href="#outsole">Outsole <span aria-hidden="true">↘</span></a>
+          <a href="#atlas" aria-label="Field Atlas">Atlas <span aria-hidden="true">↘</span></a>
           <a href="#editing">Agent edits <span aria-hidden="true">↘</span></a>
           <a href="#sdf">SDF math <span aria-hidden="true">↘</span></a>
           <a href="#films">Sculpture <span aria-hidden="true">↘</span></a>
@@ -109,6 +111,155 @@
             <figcaption class="meld-label"><span>Megagrip trail outsole · Oblique view</span><a href="media/outsole.webp" data-meld-zoom="Megagrip trail outsole">Enlarge <span aria-hidden="true">↗</span></a></figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="meld-section meld-atlas" id="atlas" aria-labelledby="atlas-title">
+        <header class="atlas-head">
+          <h2 id="atlas-title">Field Atlas</h2>
+          <p>I built six repeating sheets and a fractal cube. Choose <strong>Play in 3D</strong> and move the Cutaway slider to see where the tunnels lead.</p>
+          <figure class="atlas-plate">
+            <a href="media/atlas/comparison.webp" data-atlas-compare data-meld-zoom="Field Atlas · All seven studies" aria-label="Compare all seven field studies">
+              <img src="media/atlas/preview.webp" width="310" height="191" loading="lazy" decoding="async" alt="Seven ivory field studies shown at the same scale, with notes on the field controls and Menger subdivision diagrams">
+              <span class="meld-label">Compare all seven <span aria-hidden="true">↗</span></span>
+            </a>
+          </figure>
+        </header>
+        <div class="atlas-instrument">
+          <figure class="atlas-view">
+            <div class="atlas-stage">
+              <a href="media/atlas/diamond.webp" data-atlas-zoom data-meld-zoom="Schwarz Diamond · Studio" aria-label="Enlarge the Schwarz Diamond studio render">
+                <img src="media/atlas/diamond.webp" width="1600" height="1440" loading="lazy" decoding="async" data-atlas-image alt="An ivory Schwarz Diamond sheet with rows of round openings and parallel ribs across the top">
+                <span class="atlas-zoom-label meld-label" aria-hidden="true">Enlarge ↗</span>
+              </a>
+              <canvas data-atlas-canvas hidden tabindex="0" aria-label="Rotate the 3D preview" aria-describedby="atlas-drag-hint"></canvas>
+            </div>
+            <figcaption class="atlas-viewbar">
+              <div class="atlas-modes" data-atlas-modes role="group" aria-label="Field view" hidden>
+                <button type="button" data-atlas-mode="studio" aria-pressed="true">Studio</button>
+                <button type="button" data-atlas-mode="live" aria-pressed="false">Play in 3D</button>
+              </div>
+              <span class="atlas-view-message meld-label" data-atlas-view-message role="status"></span>
+              <span class="atlas-view-message meld-label" id="atlas-drag-hint" data-atlas-hint hidden>Drag or use arrow keys</span>
+            </figcaption>
+          </figure>
+          <div class="atlas-panel">
+            <div class="atlas-study">
+              <p class="atlas-index meld-label" data-atlas-index>02 / 07</p>
+              <h3 data-atlas-name>Schwarz Diamond</h3>
+            </div>
+            <p class="atlas-observation" data-atlas-observation>Follow a row of round openings where the sheet meets the flat sides.</p>
+            <nav class="atlas-picker" aria-label="Field studies">
+              <a href="media/atlas/gyroid.webp" data-atlas-key="gyroid" data-atlas-alt="An ivory Gyroid sheet with twisting passages and scalloped edges" data-atlas-observation="Trace a curved opening as the sheet twists into the next row.">
+                <img src="media/atlas/gyroid.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>Gyroid</span>
+              </a>
+              <a href="media/atlas/diamond.webp" data-atlas-key="diamond" aria-current="true" data-atlas-alt="An ivory Schwarz Diamond sheet with rows of round openings and parallel ribs across the top" data-atlas-observation="Follow a row of round openings where the sheet meets the flat sides.">
+                <img src="media/atlas/diamond.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>Schwarz Diamond</span>
+              </a>
+              <a href="media/atlas/primitive.webp" data-atlas-key="primitive" data-atlas-alt="An ivory Schwarz Primitive sheet with four round top openings and wide diamond-shaped gaps in the sides" data-atlas-observation="Look for round openings on top and broad diamond-shaped gaps on the sides.">
+                <img src="media/atlas/primitive.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>Schwarz Primitive</span>
+              </a>
+              <a href="media/atlas/neovius.webp" data-atlas-key="neovius" data-atlas-alt="An ivory Neovius sheet with large recessed chambers and smaller slits between them" data-atlas-observation="Look between the deep chambers for small slits where the sheet narrows.">
+                <img src="media/atlas/neovius.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>Neovius</span>
+              </a>
+              <a href="media/atlas/iwp.webp" data-atlas-key="iwp" data-atlas-alt="An ivory I-WP sheet with small round holes in broad curved panels" data-atlas-observation="Look for small round openings in the broad, saddle-shaped walls.">
+                <img src="media/atlas/iwp.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>I-WP</span>
+              </a>
+              <a href="media/atlas/double.webp" data-atlas-key="double" data-atlas-alt="An ivory Double Gyroid with intertwined sheets and long slots across the top" data-atlas-observation="At level 0.95, two closed networks wind through the same volume.">
+                <img src="media/atlas/double.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>Double Gyroid</span>
+              </a>
+              <a href="media/atlas/menger.webp" data-atlas-key="menger" data-atlas-alt="An ivory Menger sponge cube with large square tunnels surrounded by smaller square holes" data-atlas-observation="The smaller square holes repeat the pattern of the large tunnels.">
+                <img src="media/atlas/menger.webp" width="1600" height="1440" loading="lazy" decoding="async" alt="">
+                <span>Menger sponge</span>
+              </a>
+            </nav>
+            <div class="atlas-controls" data-atlas-controls role="group" aria-label="3D preview settings" hidden>
+              <p class="meld-label atlas-preview-label">Live field preview</p>
+              <div class="atlas-ranges">
+                <div class="atlas-range">
+                  <label for="atlas-pitch">Pitch</label><output for="atlas-pitch">9.0 mm</output>
+                  <input id="atlas-pitch" data-atlas-param="pitch" type="range" min="6" max="14" step="0.5" value="9">
+                </div>
+                <div class="atlas-range">
+                  <label for="atlas-wall">Wall</label><output for="atlas-wall">1.2 mm</output>
+                  <input id="atlas-wall" data-atlas-param="wall" type="range" min="0.6" max="2" step="0.1" value="1.2">
+                </div>
+                <div class="atlas-range">
+                  <label for="atlas-level">Level</label><output for="atlas-level">0.00</output>
+                  <input id="atlas-level" data-atlas-param="level" type="range" min="-0.6" max="0.6" step="0.05" value="0">
+                </div>
+                <div class="atlas-range" hidden>
+                  <label for="atlas-depth">Depth</label><output for="atlas-depth">2 · 400 cells</output>
+                  <input id="atlas-depth" data-atlas-param="depth" type="range" min="1" max="3" step="1" value="2">
+                </div>
+                <div class="atlas-range">
+                  <label for="atlas-cut">Cutaway</label><output for="atlas-cut">0%</output>
+                  <input id="atlas-cut" data-atlas-param="cut" type="range" min="0" max="90" step="1" value="0" aria-describedby="atlas-cut-hint">
+                </div>
+              </div>
+              <p class="atlas-cut-hint" id="atlas-cut-hint">Cut from the front. 50% reveals the center.</p>
+              <div class="atlas-actions">
+                <button type="button" data-atlas-reset>Reset</button>
+                <button type="button" data-atlas-shuffle>Shuffle</button>
+              </div>
+            </div>
+            <dl class="atlas-spec">
+              <div><dt>Studio volume</dt><dd data-atlas-volume>22 × 22 × 16 mm</dd></div>
+              <div><dt>Studio settings</dt><dd data-atlas-settings>9 mm pitch · 1.2 mm nominal wall · level 0</dd></div>
+              <div data-atlas-measurement><dt>Mesh wall median</dt><dd data-atlas-median>1.105 mm</dd></div>
+            </dl>
+            <p class="meld-visually-hidden" data-atlas-announcement role="status"></p>
+            <noscript><p class="atlas-noscript">Open any of the seven studio images below. Enable JavaScript to explore them in 3D.</p></noscript>
+          </div>
+        </div>
+        <details class="atlas-method">
+          <summary>Field equations and wall measurements</summary>
+          <div class="atlas-method-body">
+            <p>Pitch sets the repeat distance. For the six periodic sheets, <var>x</var>, <var>y</var> and <var>z</var> are centered coordinates scaled by 2π / pitch. Level selects the surface. I estimate distance from that surface using the local gradient and put half the nominal wall thickness on each side.</p>
+            <p>I set Wall to 1.2 mm for each Blender sheet and measured across the mesh along the surface normal, away from the trimmed edges. The medians below describe those meshes. The browser draws the analytic field at the settings shown in the preview.</p>
+            <dl class="atlas-equations">
+              <div>
+                <dt>Gyroid</dt>
+                <dd><code>sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x)</code></dd>
+                <dd data-atlas-wall-median="gyroid">1.133 mm</dd>
+              </div>
+              <div>
+                <dt>Schwarz Diamond</dt>
+                <dd><code>cos(x)cos(y)cos(z) − sin(x)sin(y)sin(z)</code></dd>
+                <dd data-atlas-wall-median="diamond">1.105 mm</dd>
+              </div>
+              <div>
+                <dt>Schwarz Primitive</dt>
+                <dd><code>cos(x) + cos(y) + cos(z)</code></dd>
+                <dd data-atlas-wall-median="primitive">1.180 mm</dd>
+              </div>
+              <div>
+                <dt>Neovius</dt>
+                <dd><code>3[cos(x) + cos(y) + cos(z)] + 4cos(x)cos(y)cos(z)</code></dd>
+                <dd data-atlas-wall-median="neovius">1.242 mm</dd>
+              </div>
+              <div>
+                <dt>I-WP</dt>
+                <dd><code>2[cos(x)cos(y) + cos(y)cos(z) + cos(z)cos(x)] − [cos(2x) + cos(2y) + cos(2z)]</code></dd>
+                <dd data-atlas-wall-median="iwp">1.102 mm</dd>
+              </div>
+              <div>
+                <dt>Double Gyroid</dt>
+                <dd><code>2.75[sin(2x)sin(z)cos(y) + sin(2y)sin(x)cos(z) + sin(2z)sin(y)cos(x)] − [cos(2x)cos(2y) + cos(2y)cos(2z) + cos(2z)cos(2x)]</code></dd>
+                <dd data-atlas-wall-median="double">0.992 mm</dd>
+              </div>
+              <div>
+                <dt>Menger sponge</dt>
+                <dd>Divide each cube 3 × 3 × 3. Remove the center and six face-center cells, then repeat with the ones that remain. Depth <var>n</var> retains 20<sup><var>n</var></sup> cells. The 22 mm studio cube has 400 at depth 2.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
       </section>
 
       <section class="meld-section" id="editing" aria-labelledby="editing-title">
@@ -370,5 +521,6 @@ meld.set_param(pin, <span class="meld-code-string">"Blend"</span>, <span class="
   <script type="module" src="../../assets/js/case.js?v=portfolio-20261117"></script>
   <script type="module" src="meldsdf.js"></script>
   <script type="module" src="field.js"></script>
+  <script type="module" src="atlas.js"></script>
 </body>
 </html>
