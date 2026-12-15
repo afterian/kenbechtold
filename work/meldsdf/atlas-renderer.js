@@ -312,6 +312,63 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
   let failed = false;
   let firstDraw = true;
   let drag;
+  let cue;
+  let cueFrame = 0;
+  let lastCueDraw = 0;
+  let inView = false;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+  function canAnimate() {
+    return !failed && !firstDraw && !document.hidden && !canvas.hidden && inView && !reducedMotion?.matches;
+  }
+
+  function pauseCue() {
+    if (cueFrame) cancelAnimationFrame(cueFrame);
+    cueFrame = 0;
+    lastCueDraw = 0;
+  }
+
+  function animateCue(time) {
+    cueFrame = 0;
+    if (reducedMotion?.matches) return cancelCue();
+    if (!cue || !canAnimate()) return;
+    if (lastCueDraw && time - lastCueDraw < 32) {
+      cueFrame = requestAnimationFrame(animateCue);
+      return;
+    }
+    if (lastCueDraw) cue.progress = Math.min(1, cue.progress + (time - lastCueDraw) / 4400);
+    lastCueDraw = time;
+    const eased = cue.progress * cue.progress * (3 - 2 * cue.progress);
+    yaw = studioYaw + 18 * Math.PI / 180 * eased;
+    paint();
+    if (cue && cue.progress < 1 && canAnimate()) cueFrame = requestAnimationFrame(animateCue);
+    else if (cue?.progress >= 1) {
+      cue = null;
+      refining = true;
+      update();
+    }
+  }
+
+  function refreshCue() {
+    if (!canAnimate()) {
+      pauseCue();
+      return;
+    }
+    if (cue) {
+      clearTimeout(settle);
+      refining = false;
+    }
+    if (cue && !cueFrame) cueFrame = requestAnimationFrame(animateCue);
+  }
+
+  function cancelCue() {
+    if (!cue) return;
+    cue = null;
+    pauseCue();
+    // Even a tap without a drag needs a sharp final frame.
+    refining = true;
+    update();
+  }
 
   function initialize() {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -336,6 +393,8 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
     if (failed) return;
     failed = true;
     cancelAnimationFrame(frame);
+    pauseCue();
+    cue = null;
     clearTimeout(settle);
     clearTimeout(compilePoll);
     onFailure(error);
@@ -398,6 +457,7 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
     if (firstDraw) {
       firstDraw = false;
       onReady?.();
+      refreshCue();
     }
   }
 
@@ -423,6 +483,7 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
 
   canvas.style.touchAction = 'pan-y pinch-zoom';
   canvas.addEventListener('pointerdown', event => {
+    cancelCue();
     if (drag || !event.isPrimary || event.button !== 0) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
@@ -443,6 +504,7 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
   canvas.addEventListener('keydown', event => {
     if (!arrows[event.key]) return;
     event.preventDefault();
+    cancelCue();
     rotate(...arrows[event.key]);
   });
   canvas.addEventListener('webglcontextlost', event => {
@@ -452,6 +514,29 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(canvas);
   else window.addEventListener('resize', update);
 
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.4;
+      refreshCue();
+    }, { threshold: [0, 0.4] }).observe(canvas);
+  } else {
+    const checkVisibility = () => {
+      const rect = canvas.getBoundingClientRect();
+      const visibleHeight = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+      inView = rect.height > 0 && visibleHeight / rect.height >= 0.4;
+      refreshCue();
+    };
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    window.addEventListener('resize', checkVisibility);
+    if ('MutationObserver' in window) new MutationObserver(checkVisibility).observe(canvas, { attributes: true, attributeFilter: ['hidden', 'style'] });
+    checkVisibility();
+  }
+  document.addEventListener('visibilitychange', refreshCue);
+  reducedMotion?.addEventListener?.('change', event => {
+    if (event.matches) cancelCue();
+  });
+
   if (parallel) compilePoll = setTimeout(checkCompilation, 0);
   else initialize();
 
@@ -459,12 +544,15 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
     set({ key, pitch, wall, level, depth, cut }, resetView = false) {
       const study = studies.indexOf(key);
       if (study < 0) throw new Error(`Unknown Atlas study: ${key}`);
+      pauseCue();
+      cue = study !== settings?.study && !reducedMotion?.matches ? { progress: 0 } : null;
       settings = { study, pitch, wall, level, depth, cut };
       if (resetView) {
         yaw = studioYaw;
         elevation = studioElevation;
       }
       move();
+      refreshCue();
     },
   };
 }

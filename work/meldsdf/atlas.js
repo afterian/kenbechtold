@@ -36,6 +36,7 @@ let key = choice.dataset.atlasKey;
 let settings;
 let resetCamera = true;
 let wantsLive = false;
+let manualEntry = false;
 let unavailable = false;
 let hasDrawn = false;
 let request = 0;
@@ -74,7 +75,7 @@ function showView(live) {
   zoom.hidden = visible;
   studioButton.setAttribute('aria-pressed', String(!visible));
   liveButton.setAttribute('aria-pressed', String(visible));
-  if (visible && document.activeElement === liveButton) {
+  if (manualEntry && visible && document.activeElement === liveButton) {
     // Bring the newly opened controls into view without hiding the model under the contact bar.
     const overflow = controls.getBoundingClientRect().bottom - window.innerHeight + 12;
     const room = canvas.getBoundingClientRect().top - (document.querySelector('.bar')?.getBoundingClientRect().bottom ?? 0) - 8;
@@ -108,17 +109,18 @@ function revealLive() {
   if (!wantsLive) return;
   showView(true);
   viewMessage.textContent = '';
-  if (document.activeElement === liveButton) canvas.focus({ preventScroll: true });
+  if (manualEntry && document.activeElement === liveButton) canvas.focus({ preventScroll: true });
 }
 
-async function openLive() {
+async function openLive(manual = false) {
+  manualEntry = manual;
   if (wantsLive || unavailable) return;
   wantsLive = true;
   const currentRequest = ++request;
   if (!hasDrawn) viewMessage.textContent = 'Opening 3D preview…';
   if (!renderer) {
     try {
-      const { createAtlasRenderer } = await (rendererModule ??= import('./atlas-renderer.js'));
+      const { createAtlasRenderer } = await (rendererModule ??= import('./atlas-renderer.js?v=turn-1'));
       if (request !== currentRequest) return;
       showView(true);
       renderer = createAtlasRenderer(canvas, fallBack, revealLive);
@@ -130,7 +132,7 @@ async function openLive() {
     showView(true);
   }
   draw();
-  if (hasDrawn && wantsLive && document.activeElement === liveButton) canvas.focus({ preventScroll: true });
+  if (manualEntry && hasDrawn && wantsLive && document.activeElement === liveButton) canvas.focus({ preventScroll: true });
 }
 
 function selectStudy(link) {
@@ -205,7 +207,7 @@ studioButton.addEventListener('click', () => {
   showView(false);
   viewMessage.textContent = '';
 });
-liveButton.addEventListener('click', openLive);
+liveButton.addEventListener('click', () => openLive(true));
 atlas.querySelector('[data-atlas-reset]').addEventListener('click', () => {
   settings = baseline();
   resetCamera = true;
@@ -233,3 +235,15 @@ atlas.querySelector('[data-atlas-shuffle]').addEventListener('click', () => {
 settings = baseline();
 updateControls();
 modes.hidden = false;
+
+if ('IntersectionObserver' in window) {
+  const atlasObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    atlasObserver.disconnect();
+    // Either mode button takes precedence over automatic entry.
+    if (request === 0) openLive();
+  }, { rootMargin: '500px 0px' });
+  atlasObserver.observe(atlas.querySelector('.atlas-stage'));
+} else {
+  openLive();
+}

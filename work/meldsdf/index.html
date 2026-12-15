@@ -90,7 +90,7 @@
           <figcaption>
             <div class="meld-lead-caption">
               <h3>Megagrip tread study <span class="meld-label">0:30</span></h3>
-              <p>At 0:17 the heel lug rises. Eight teeth extend along its edge, each with a quiet snap. I isolated the teeth by comparing the same tread with the tooth rows switched on and off in Meld.</p>
+              <p>At 0:17 the heel lug rises. Eight teeth extend along its edge, each with a quiet snap. The animation isolates the teeth by comparing the tread with the tooth rows switched on and off in Meld.</p>
             </div>
             <div class="meld-film-actions meld-label">
               <button type="button" data-film-seek="0" aria-controls="film-tread" aria-label="Restart the Megagrip tread study" hidden>Restart</button>
@@ -103,8 +103,8 @@
         </figure>
         <div class="meld-outsole-detail">
           <div class="meld-prose">
-            <p>I modeled the tread from one photograph and inferred the depth. Nine editable Areas hold 74 additions and 66 cuts. Each Area has its own stack, so I can edit one tread bank at a time.</p>
-            <p>I grouped 693 teeth into 17 mesh inputs. Each center lug has its own pin cutter so I can move its recess by hand.</p>
+            <p>An AI agent modeled this outsole in MeldSDF from a single reference photo I provided. The agent inferred the tread depth. Nine editable Areas hold 74 additions and 66 cuts. Each Area has its own stack, so I can edit one tread bank at a time.</p>
+            <p>The agent grouped 693 teeth into 17 mesh inputs. Each center lug has its own pin cutter so I can move its recess by hand.</p>
           </div>
           <figure class="meld-plate">
             <a href="media/outsole.webp" data-meld-zoom="Megagrip trail outsole" aria-label="Enlarge the outsole render"><img src="media/outsole.webp" width="2800" height="1400" loading="lazy" decoding="async" alt="Raking view of a Megagrip trail outsole, showing banks of tread lugs, small teeth and pin recesses"></a>
@@ -116,7 +116,7 @@
       <section class="meld-section meld-atlas" id="atlas" aria-labelledby="atlas-title">
         <header class="atlas-head">
           <h2 id="atlas-title">Field Atlas</h2>
-          <p>I built six repeating sheets and a fractal cube. Choose <strong>Play in 3D</strong> and move the Cutaway slider to see where the tunnels lead.</p>
+          <p>The atlas brings together six repeating sheets and a fractal cube. Drag to turn the model, then move the <strong>Cutaway</strong> slider to see where the tunnels lead.</p>
           <figure class="atlas-plate">
             <a href="media/atlas/comparison.webp" data-atlas-compare data-meld-zoom="Field Atlas · All seven studies" aria-label="Compare all seven field studies">
               <img src="media/atlas/preview.webp" width="310" height="191" loading="lazy" decoding="async" alt="Seven ivory field studies shown at the same scale, with notes on the field controls and Menger subdivision diagrams">
@@ -305,7 +305,7 @@ meld.set_param(pin, <span class="meld-code-string">"Blend"</span>, <span class="
           <p>Three waves form a repeating gyroid. Pitch sets the distance between repeats. Wall sets the thickness of the sheet around the zero surface.</p>
           <div class="meld-formula"><code>ω = 2π / pitch</code><code>(x, y, z) = ωp</code><code>g = sin x cos y + sin y cos z + sin z cos x</code><code>d ≈ g / (ω max(‖∇g‖, 0.25))</code><code>sheet = |d| − wall / 2</code></div>
           <p>Scale a point <var>p</var> in millimeters to get the angles <var>x</var>, <var>y</var> and <var>z</var>. Dividing by the local slope gives an approximate distance near the surface. The 0.25 floor keeps the divisor from vanishing.</p>
-          <p>I built the Blender gyroid through Meld’s Python API. At 9 mm pitch and 1.2 mm wall thickness, the rounded box yielded one closed mesh with 132,480 vertices on a 0.25 mm grid.</p>
+          <p>Meld’s Python API generated the gyroid in Blender. At 9 mm pitch and 1.2 mm wall thickness, the rounded box yielded one closed mesh with 132,480 vertices on a 0.25 mm grid.</p>
           <a class="meld-gyroid-return meld-label" href="#gyroid">Back to the live gyroid <span aria-hidden="true">↑</span></a>
         </div>
         <figure class="meld-plate">
@@ -416,7 +416,7 @@ meld.set_param(pin, <span class="meld-code-string">"Blend"</span>, <span class="
             <h2 id="films-title">Female Pose</h2>
           </div>
           <div class="meld-prose">
-            <p>I modeled the figure from a photograph of a small stone sculpture. Both films follow the same six additions and six cuts.</p>
+            <p>A single photograph of a small stone sculpture served as the reference for this figure. Both films follow the same six additions and six cuts.</p>
           </div>
         </div>
         <div class="meld-films">
@@ -521,6 +521,6 @@ meld.set_param(pin, <span class="meld-code-string">"Blend"</span>, <span class="
   <script type="module" src="../../assets/js/case.js?v=portfolio-20261117"></script>
   <script type="module" src="meldsdf.js"></script>
   <script type="module" src="field.js"></script>
-  <script type="module" src="atlas.js"></script>
+  <script type="module" src="atlas.js?v=turn-1"></script>
 </body>
 </html>
