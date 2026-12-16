@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ken Bechtold — Bio</title>
+<meta name="description" content="A five-minute history: creative and technical work in 3D, motion and AI since 1997.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Cpath d='M9 24 L21 6' stroke='%23cdff00' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bio.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body class="is-loading">
+
+<!-- icon set: small line glyphs that travel along the traced curves -->
+<svg class="defs" aria-hidden="true">
+  <defs id="clipDefs"></defs>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M3 19 8.5 5h1L15 19M5.2 14h7.6M17 19v-6.5a2.5 2.5 0 0 1 5 0V19m0-3.2c-3.4-.6-5 .3-5 1.7 0 2 3.6 2.200 5 0"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1.200-5L16.500 3.700a2 2 0 0 1 2.800 0l1 1a2 2 0 0 1 0 2.800L9 18.800zM14 6l4 4M4 20l5-1.200"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 5v14M17 5v14M3 9.500h4M3 14.500h4M17 9.500h4M17 14.500h4"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.500 8.500 4.700v9.600L12 21.500l-8.500-4.700V7.200zM3.500 7.200 12 12l8.500-4.800M12 12v9.500"/></symbol>
+  <symbol id="i-wire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.200 2.600 3.200 15.400 0 18M12 3c-3.200 2.600-3.200 15.400 0 18M4.500 7.500h15M4.500 16.500h15"/></symbol>
+  <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M2 17.500v-7l2.500-.5c1 2 3 2.300 4.500 1.500l2.500 2.200c1.800 1.500 4.500 1.300 7 1.800 2 .4 3.500 1 3.500 2zM2 17.500v1.500h20v-1.500M10.500 12.700l1.300-1.300M12.700 14.400l1.300-1.300"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7.500h4l1.500-2.500h7L17 7.500h4V19H3z"/><circle cx="12" cy="13" r="3.600"/></symbol>
+  <symbol id="i-node" viewBox="0 0 24 24"><rect x="2.500" y="4" width="7" height="5" rx="1"/><rect x="14.500" y="4" width="7" height="5" rx="1"/><rect x="8.500" y="15" width="7" height="5" rx="1"/><path d="M9.500 6.500h5M6 9v2.500c0 2 6 1.500 6 3.500M18 9v2.500c0 2-6 1.500-6 3.500"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 4.500l-3 15"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.500c.6 5 2.500 7 9.500 9.500-7 2.500-8.900 4.500-9.500 9.500-.6-5-2.500-7-9.500-9.500 7-2.500 8.900-4.500 9.500-9.500z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9.500 5-9.500 5-9.500-5zM2.500 12.500 12 17.500l9.500-5M2.500 16.500 12 21.500l9.500-5"/></symbol>
+  <symbol id="i-swatch" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="9" r="5"/><circle cx="12" cy="15.500" r="5"/></symbol>
+  <symbol id="i-explode" viewBox="0 0 24 24"><path d="M6 6.500h12v3H6zM4 12h16M7 15h10v3H7zM12 2v2.500M12 19.500V22"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V5.500a1.500 1.500 0 0 1 3 0V11m0-1.500a1.500 1.500 0 0 1 3 0V11m0-.500a1.500 1.500 0 0 1 3 0V15c0 3.500-2 6-5.500 6S7.300 19 6 16.500l-2-3.800a1.400 1.400 0 0 1 2.300-1.500L9 14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3.500M9 12.500v1.500M15 12.500v1.500M1.500 12v3M22.500 12v3"/><circle cx="12" cy="3" r="1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c3-5.500 6.500-7.500 10-7.500S19 6.500 22 12c-3 5.500-6.500 7.500-10 7.500S5 17.500 2 12z"/><circle cx="12" cy="12" r="3.200"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.700.600 1 1.300 1 2.100h5c0-.800.300-1.500 1-2.100A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="m7.500 12.500 3 3 6-7"/></symbol>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true"><div class="loader__lines" id="loaderLines"></div><span class="mono">Tracing the lines</span></div>
+
+<header class="hud" id="hud">
+  <a class="hud__home" href="../../" aria-label="Ken Bechtold portfolio, all work"><b>KB</b><span class="hud__slash">/</span><span>Ken Bechtold</span></a>
+  <span class="hud__chapter mono" id="hudChapter">00 / Open</span>
+  <span class="hud__right mono"><span class="hud__theme">Explore / Enable</span><button class="hud__timer" id="hudTimer" type="button" title="Talk timer. Click to reset.">00:00</button></span>
+</header>
+<nav class="rail" id="rail" aria-label="Beats"></nav>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="keys mono" id="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><span>or scroll</span></div>
+
+<main id="top">
+
+<!-- ============ 00 OPEN ============ -->
+<section class="scene scene--open" id="open" data-hold="0.9" data-tone="ink" data-chapter="00 / Open" data-beats="0">
+  <div class="stage">
+    <div class="lines open__lines" data-lines="waves" aria-hidden="true"></div>
+    <div class="open__sheets" aria-hidden="true">
+      <div class="sheet open__s1" data-flip data-edge="wave7" data-tone="g2"></div>
+      <div class="sheet open__s2" data-flip data-edge="crest2" data-tone="white"></div>
+      <div class="sheet open__s3" data-flip data-edge="wave3" data-tone="volt"></div>
+      <div class="sheet open__s4" data-flip data-edge="band1" data-tone="ink"></div>
+    </div>
+    <div class="open__fin" aria-hidden="true"><div class="win" data-win="fin" data-rim="white"><div class="paper-sky" id="finSky"></div></div></div>
+    <div class="open__title">
+      <p class="eyebrow mono"><span>Since 1997</span><span>3D · Motion · AI</span></p>
+      <h1 class="display" aria-label="3D Designer, Innovation"><span class="ln"><span>3D Designer</span></span><span class="ln"><span><em>Innovation</em></span></span></h1>
+      <p class="open__name"><b>Ken Bechtold</b><i>/</i><span>Bio</span></p>
+      <p class="open__sub">A five-minute history. Every edge on this page is traced from Nike footwear linework.</p>
+    </div>
+    <p class="open__cue mono"><i></i>Scroll, or press →</p>
+  </div>
+</section>
+
+<!-- ============ 01 CREATIVE / TECHNICAL (two sides) ============ -->
+<section class="scene scene--split" id="split" data-hold="2.5" data-tone="ink" data-lip="wave5" data-lip-bands="wave3:volt,wave1:white" data-chapter="01 / Two sides" data-beats="0.05,0.95,1.7">
+  <div class="stage" id="splitStage">
+    <div class="side side--creative" id="sideCreative">
+      <div class="slides" data-slides="creative"></div>
+      <div class="side__shade"></div>
+      <div class="side__label side__label--tl">
+        <p class="mono">Side A</p>
+        <h2 class="display display--side">Creative&nbsp;<em>/</em></h2>
+        <ul class="taglist mono"><li>Film</li><li>Motion design</li><li>Art direction</li><li>Product story</li></ul>
+      </div>
+      <div class="side__now side__now--bl"><a class="now" id="nowCreative" target="_blank" rel="noopener"><span class="mono">Now showing</span><b></b><i>↗</i></a><div class="thumbs" id="thumbsCreative"></div></div>
+    </div>
+    <div class="side side--technical" id="sideTechnical">
+      <div class="slides" data-slides="technical"></div>
+      <div class="side__shade"></div>
+      <div class="side__label side__label--br">
+        <p class="mono">Side B</p>
+        <h2 class="display display--side"><em>/</em>&nbsp;Technical</h2>
+        <ul class="taglist mono"><li>Topology</li><li>Capture</li><li>Pipelines</li><li>Tools + agents</li></ul>
+      </div>
+      <div class="side__now side__now--tr"><div class="thumbs" id="thumbsTechnical"></div><a class="now" id="nowTechnical" target="_blank" rel="noopener"><span class="mono">Now showing</span><b></b><i>↗</i></a></div>
+    </div>
+    <svg class="split__border" id="splitBorder" aria-hidden="true"><g id="splitG"><path class="b3"/><path class="b2"/><path class="b1"/></g></svg>
+    <button class="split__knob" id="splitKnob" type="button" aria-label="Drag to move the line between creative and technical"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+    <div class="split__ctl mono" role="group" aria-label="Show side">
+      <button type="button" data-split="1">Creative</button><button type="button" data-split="0" aria-pressed="true">Both</button><button type="button" data-split="-1">Technical</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 EARLY YEARS ============ -->
+<section class="scene scene--early" id="early" data-hold="2.7" data-tone="paper" data-lip="crest1" data-lip-bands="crest2:volt,wave6:g2" data-chapter="02 / 1997–2006" data-beats="0.15,1.45">
+  <div class="stage">
+    <div class="lines early__lines" data-lines="bands" aria-hidden="true"></div>
+    <div class="years mono" aria-hidden="true"><span data-y="1997">1997</span><span data-y="2003">2003</span><span data-y="2006">2006</span><span data-y="2018">2018</span><i id="yearMark"></i></div>
+
+    <!-- 1997 -->
+    <article class="era era--97">
+      <div class="era__copy">
+        <p class="kicker mono" data-at="-0.35 0.1" data-fx="up">First job</p>
+        <h2 class="year" data-at="-0.4 0.15" data-fx="up">1997</h2>
+        <h3 class="era__title" data-at="-0.25 0.2" data-fx="up">Prismo Graphics<br><em>Animated type.</em></h3>
+        <ul class="bullets" data-seq="-0.1 0.3 0.09">
+          <li data-fx="up">Type animation for a motion-graphics tool</li>
+          <li data-fx="up">Smoke one day, handwriting the next</li>
+          <li data-fx="up">Where “make it move” started</li>
+        </ul>
+      </div>
+      <div class="era__art" data-at="-0.3 0.25" data-fx="up">
+        <div class="win win--type" data-win="pill" data-rim="ink">
+          <div class="typeplay" id="typeplay">
+            <svg class="typeplay__smoke" viewBox="0 0 600 200" aria-hidden="true">
+              <defs><filter id="smoke" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0" /></filter></defs>
+              <text x="300" y="138" text-anchor="middle" filter="url(#smoke)">SMOKE</text>
+            </svg>
+            <svg class="typeplay__hand" viewBox="0 0 600 200" aria-hidden="true"><text x="300" y="128" text-anchor="middle" pathLength="1">handwriting</text><path class="underline" d="M96 160c80-16 150 10 230-4s140-12 190 2" pathLength="1"/></svg>
+            <span class="typeplay__tag mono">Type demo · rebuilt for this page</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- school: sheet rises over 1997 -->
+    <div class="sheet era-sheet" data-edge="wave8" data-tone="ink" data-bands="wave6:volt" data-at="0.75 1.4" data-fx="sheet" style="--top:0vh">
+      <article class="era era--school">
+        <div class="era__copy">
+          <p class="kicker mono" data-at="1.05 1.4" data-fx="up">School, and working through it</p>
+          <h2 class="year year--pair" data-at="1.0 1.45" data-fx="up">2003<i>→</i>06</h2>
+          <h3 class="era__title" data-at="1.15 1.5" data-fx="up">BS, Computer Arts + Animation<br><em>3D modeling. Technical direction.</em></h3>
+          <ul class="bullets" data-seq="1.25 1.6 0.08">
+            <li data-fx="up">Art director on a couple of large websites</li>
+            <li data-fx="up">Freelance footwear modeler: Nike, Under Armour</li>
+          </ul>
+        </div>
+        <div class="era__art">
+          <div class="schools" id="schools">
+            <svg class="schools__rail" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 C200 150 300 110 500 110 S800 70 1000 70" pathLength="1" data-at="1.1 1.7" data-fx="draw"/></svg>
+            <div class="school" data-at="1.15 1.45" data-fx="pop" style="--x:4%;--y:44%"><div class="win" data-win="pod2" data-rim="volt"><div class="school__in"><b>LCC</b><span class="mono">Lane Community College</span></div></div><small class="mono">Media art + design</small></div>
+            <div class="school" data-at="1.27 1.57" data-fx="pop" style="--x:36%;--y:26%"><div class="win" data-win="pod1" data-rim="volt"><div class="school__in"><b>UO</b><span class="mono">University of Oregon</span></div></div><small class="mono">Media art + design</small></div>
+            <div class="school school--on" data-at="1.39 1.69" data-fx="pop" style="--x:68%;--y:6%"><div class="win" data-win="pod2" data-rim="volt"><div class="school__in"><b>AiPD</b><span class="mono">Art Institute of Portland</span></div></div><small class="mono">2003–2006 · BS</small></div>
+          </div>
+          <div class="firsts" data-at="1.5 1.8" data-fx="up">
+            <span class="mono">First footwear clients</span>
+            <div class="firsts__chips"><span class="chip"><img src="media/clients/nike.webp" alt="Nike"></span><span class="chip"><img src="media/clients/under-armour.webp" alt="Under Armour"></span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 DREAM CITY STUDIO ============ -->
+<section class="scene scene--studio" id="studio" data-hold="2.9" data-tone="ink" data-lip="wave8" data-lip-bands="wave7:volt,wave6:white" data-chapter="03 / Dream City Studio" data-beats="0.15,1.5">
+  <div class="stage">
+    <div class="lines studio__lines" data-lines="loop" aria-hidden="true"></div>
+    <div class="studio__win" data-at="-0.4 0.2" data-fx="slide-r">
+      <div class="win" data-win="loop" data-rim="white">
+        <div class="reel" id="dcReel">
+          <video muted loop playsinline preload="none" poster="media/dc/s07.jpg" data-src="media/dc/s07.mp4"></video>
+          <video muted loop playsinline preload="none" poster="media/dc/s02.jpg" data-src="media/dc/s02.mp4"></video>
+          <video muted loop playsinline preload="none" poster="media/dc/s05.jpg" data-src="media/dc/s05.mp4"></video>
+          <video muted loop playsinline preload="none" poster="media/dc/s03.jpg" data-src="media/dc/s03.mp4"></video>
+        </div>
+      </div>
+      <a class="studio__link mono" href="https://dream-city-studio.com/" target="_blank" rel="noopener"><img src="../../assets/brand/dream-city-mark.svg" alt="">dream-city-studio.com ↗</a>
+    </div>
+    <div class="studio__copy">
+      <p class="kicker mono" data-at="-0.3 0.1" data-fx="up">Out of school, straight into my own shop</p>
+      <h2 class="year year--pair year--volt" data-at="-0.35 0.15" data-fx="up">2006<i>→</i>18</h2>
+      <h3 class="display display--s" data-at="-0.2 0.2" data-fx="up">Dream City<br>Studio</h3>
+      <ul class="bullets bullets--light" data-seq="-0.05 0.3 0.08">
+        <li data-fx="up">Founded and ran it for twelve years</li>
+        <li data-fx="up">Mostly commercial product visualization</li>
+        <li data-fx="up">Animation + VFX for film and TV, incl. NBC’s <i>Grimm</i></li>
+      </ul>
+    </div>
+
+    <!-- clients: a white sheet rises and the logos swim along the traced lines -->
+    <div class="sheet clients" data-edge="wave6" data-tone="paper" data-bands="wave4:volt,wave2:g3" data-at="0.8 1.45" data-fx="sheet" style="--top:0vh">
+      <div class="clients__head">
+        <p class="kicker mono" data-at="1.1 1.4" data-fx="up">Clients · 1997–2021</p>
+        <h3 class="display display--s" data-at="1.15 1.5" data-fx="up">Who I built it <em>for.</em></h3>
+      </div>
+      <div class="swim swim--clients" id="clientSwim" aria-label="Client logos"></div>
+      <p class="clients__note mono" data-at="1.4 1.7" data-fx="up"><b id="clientCount">36</b> brands, studios and shows · footwear, tech, film + TV</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 NIKE ============ -->
+<section class="scene scene--nike" id="nike" data-hold="2.5" data-tone="volt" data-lip="sweep" data-lip-fin="hook:0.44" data-chapter="04 / Nike" data-beats="0.15,1.35">
+  <div class="stage">
+    <div class="lines nike__lines" data-lines="hook" aria-hidden="true"></div>
+    <div class="nike__copy">
+      <p class="kicker mono" data-at="-0.35 0.05" data-fx="up">2018 → a six-month contract</p>
+      <h2 class="display display--l" data-at="-0.3 0.15" data-fx="lines"><span class="ln"><span>Then Nike</span></span><span class="ln"><span>called.</span></span></h2>
+      <p class="nike__aside" data-at="0.0 0.3" data-fx="up">I kind of never left.</p>
+    </div>
+    <div class="nike__stats" data-seq="0.05 0.4 0.1">
+      <div class="stat" data-fx="up"><b><span data-count="8">0</span><small>yrs</small></b><span class="mono">at Nike · Sales + Go-to-Market · Brand Creative</span></div>
+    </div>
+    <div class="nike__shoe" data-at="-0.2 0.3" data-fx="slide-r">
+      <div class="win" data-win="pill" data-rim="ink"><div class="colorways" id="colorways"></div></div>
+      <p class="mono nike__shoecap"><i></i><span id="colorwayName">Colorway 01</span></p>
+    </div>
+
+    <!-- process: black sheet, steps ride the rail -->
+    <div class="sheet process" data-edge="sweep" data-tone="ink" data-bands="seam:white" data-at="0.85 1.35" data-fx="sheet" style="--top:0vh">
+      <div class="process__head">
+        <p class="kicker mono" data-at="1.05 1.35" data-fx="up">No sample? Launch moved? Design changed?</p>
+        <h3 class="display display--s" data-at="1.1 1.4" data-fx="up">Give the Sales team<br>something they can <em>show.</em></h3>
+      </div>
+      <div class="flow" id="flow">
+        <svg class="flow__rail" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 C160 92 240 70 400 62 S760 40 1000 22" pathLength="1" data-at="1.15 1.9" data-fx="draw"/></svg>
+        <ol class="flow__steps" data-seq="1.2 1.5 0.08">
+          <li data-fx="pop"><i><svg><use href="#i-pen"/></svg></i><b>Napkin sketch</b></li>
+          <li data-fx="pop"><i><svg><use href="#i-check"/></svg></i><b>Redlines</b></li>
+          <li data-fx="pop" class="is-key"><i><svg><use href="#i-shoe"/></svg></i><b>The model</b></li>
+          <li data-fx="pop"><i><svg><use href="#i-swatch"/></svg></i><b>Colorways</b></li>
+          <li data-fx="pop"><i><svg><use href="#i-explode"/></svg></i><b>Exploded views</b></li>
+          <li data-fx="pop"><i><svg><use href="#i-touch"/></svg></i><b>Interactive</b></li>
+          <li data-fx="pop"><i><svg><use href="#i-film"/></svg></i><b>Animation + VFX</b></li>
+        </ol>
+      </div>
+      <ul class="process__notes mono" data-seq="1.55 1.85 0.07">
+        <li data-fx="up">With product line managers, material + footwear designers</li>
+        <li data-fx="up">A small team of 3D artists, plus outside agencies</li>
+        <li data-fx="up">Before generative AI</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 MODELING ============ -->
+<section class="scene scene--models" id="models" data-hold="4.5" data-tone="ink" data-lip="wave7" data-lip-bands="wave5:white,wave4:g2" data-chapter="05 / Modeling" data-beats="0.2,1.35,2.5,3.75">
+  <div class="stage" id="modelStage" data-mode="surface">
+    <div class="models__paper" aria-hidden="true"><div class="sheet" data-edge="diag" data-tone="paper" style="--top:0vh"></div></div>
+    <div class="models__ghost" aria-hidden="true"><span id="modelGhost">01</span></div>
+    <div class="viewer" id="viewer">
+      <img class="viewer__poster" id="viewerPoster" alt="" src="../../fragments/air-jordan-1-low-ultra-light/media/poster.webp">
+      <div class="viewer__canvas" id="viewerCanvas"></div>
+      <p class="viewer__status mono" id="viewerStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="models__wipe" id="modelWipe" aria-hidden="true"><div class="sheet" data-edge="hook" data-tone="volt" style="--top:0vh"></div></div>
+
+    <div class="models__head">
+      <p class="kicker mono">Hands-on topology · <span id="modelIndex">01</span> / 03</p>
+      <h2 class="display display--s" id="modelTitle">Air Jordan 1 Low<br><em>Ultra Light</em></h2>
+      <dl class="specs mono"><dt>Triangles</dt><dd id="modelTris">697,542</dd><dt>Source</dt><dd>SubD polygon model</dd><dt>View</dt><dd id="modelMode">Surface</dd></dl>
+      <a class="more mono" id="modelLink" href="../../fragments/air-jordan-1-low-ultra-light/" target="_blank" rel="noopener">Open the full fragment ↗</a>
+    </div>
+
+    <div class="models__picker" role="tablist" aria-label="Model" id="modelPicker"></div>
+
+    <div class="models__ctl" id="modelCtl">
+      <div class="ctl" role="group" aria-label="Display"><span class="mono">Display</span>
+        <button type="button" data-mode="surface" aria-pressed="true">Surface</button><button type="button" data-mode="edges">Edges</button><button type="button" data-mode="wire" class="is-hot">Wireframe</button></div>
+      <div class="ctl" role="group" aria-label="Look at"><span class="mono">Look at</span>
+        <button type="button" data-focus="full" aria-pressed="true">Full</button><button type="button" data-focus="toe">Toe</button><button type="button" data-focus="heel">Heel</button><button type="button" data-focus="sole">Sole</button></div>
+      <div class="ctl" role="group" aria-label="View"><span class="mono">View</span>
+        <button type="button" data-act="spin" aria-pressed="true">Spin</button><button type="button" data-act="in" aria-label="Zoom in">+</button><button type="button" data-act="out" aria-label="Zoom out">−</button><button type="button" data-act="reset">Reset</button></div>
+      <p class="models__hint mono">Drag to rotate</p>
+    </div>
+
+    <!-- the wall -->
+    <div class="sheet wall" data-edge="wave8" data-tone="ink" data-bands="wave6:volt,wave5:white" data-at="3.15 3.75" data-fx="sheet" style="--top:0vh">
+      <div class="wall__head">
+        <p class="kicker mono" data-at="3.4 3.7" data-fx="up">The rest of the shelf</p>
+        <h3 class="display display--s" data-at="3.45 3.8" data-fx="up"><span id="wallCount">78</span> more, each with<br>its <em>wireframe.</em></h3>
+        <a class="btn" href="../../#fragments" target="_blank" rel="noopener" data-at="3.55 3.85" data-fx="up">Browse them all <b>↗</b></a>
+      </div>
+      <div class="wall__grid" id="wallGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 AI ============ -->
+<section class="scene scene--ai" id="ai" data-hold="5.5" data-tone="paper" data-lip="crest2" data-lip-bands="crest1:volt,wave2:ink" data-chapter="06 / AI" data-beats="0.15,1.3,2.45,3.55,4.65">
+  <div class="stage">
+    <div class="lines ai__lines" data-lines="crest" aria-hidden="true"></div>
+    <div class="ai__copy">
+      <p class="kicker mono" data-at="-0.35 0.05" data-fx="up">The current obsession</p>
+      <h2 class="display display--l" data-at="-0.3 0.15" data-fx="lines"><span class="ln"><span>I’m a huge</span></span><span class="ln"><span><em>AI junkie.</em></span></span></h2>
+      <ul class="bullets" data-seq="-0.05 0.3 0.09">
+        <li data-fx="up">Midjourney got good. I learned everything I could.</li>
+        <li data-fx="up">Today my workflow is largely fully agentic.</li>
+        <li data-fx="up">Hands on the stick. Agents running in parallel.</li>
+      </ul>
+    </div>
+    <div class="loopgraph" id="loopgraph" data-at="0.0 0.75" data-fx="graph">
+      <svg class="loopgraph__wires" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+        <path id="lg1" d="M190 110 C290 50 360 50 460 100" pathLength="1"/>
+        <path id="lg2" d="M600 100 C680 60 730 70 800 130" pathLength="1"/>
+        <path id="lg3" d="M800 210 C740 330 640 350 540 310" pathLength="1"/>
+        <path id="lg4" d="M440 310 C340 350 230 320 180 210" pathLength="1"/>
+      </svg>
+      <div class="lgnode" style="--x:18%;--y:38%" data-n="0"><i><svg><use href="#i-idea"/></svg></i><b>I set direction</b><span class="mono">hands on the stick</span></div>
+      <div class="lgnode lgnode--hot" style="--x:53%;--y:24%" data-n="1"><i><svg><use href="#i-agent"/></svg></i><b>Agents run in parallel</b><span class="mono">one, or many</span></div>
+      <div class="lgnode" style="--x:80%;--y:40%" data-n="2"><i><svg><use href="#i-eye"/></svg></i><b>I check what comes back</b><span class="mono">editable, never a black box</span></div>
+      <div class="lgnode" style="--x:49%;--y:76%" data-n="3"><i><svg><use href="#i-check"/></svg></i><b>I decide what stays</b><span class="mono">then push the design</span></div>
+    </div>
+
+    <!-- why it matters here -->
+    <div class="sheet why" data-edge="wave6" data-tone="volt" data-bands="wave4:ink,wave2:white" data-at="0.65 1.1" data-fx="sheet" style="--top:0vh">
+      <div class="why__copy">
+        <p class="kicker mono" data-at="0.9 1.15" data-fx="up">What excites me most about this role</p>
+        <p class="why__not" data-seq="0.95 1.2 0.06"><s data-fx="up">Viscom</s><s data-fx="up">Basic image generation</s></p>
+        <h3 class="display display--m" data-at="0.9 1.28" data-fx="lines"><span class="ln"><span>Agents that help</span></span><span class="ln"><span>make <em>decisions</em></span></span><span class="ln"><span>and build <em>tools.</em></span></span></h3>
+        <p class="why__line" data-at="1.08 1.3" data-fx="up">New capabilities it used to take entire engineering teams to build.</p>
+      </div>
+      <div class="build" aria-hidden="true">
+        <svg class="build__rail" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M40 150 C260 150 300 60 500 70 S780 40 960 40" pathLength="1" data-at="1.0 1.3" data-fx="draw"/></svg>
+        <ol class="build__steps" data-seq="1.05 1.24 0.03">
+          <li data-fx="pop" style="--x:8%;--y:74%"><i><svg><use href="#i-idea"/></svg></i><b>An idea</b></li>
+          <li data-fx="pop" style="--x:50%;--y:35%"><i><svg><use href="#i-agent"/></svg></i><b>Agents build it</b></li>
+          <li data-fx="pop" class="is-key" style="--x:92%;--y:20%"><i><svg><use href="#i-cube"/></svg></i><b>A new tool</b></li>
+        </ol>
+      </div>
+      <div class="swim swim--tools" id="toolSwim" aria-hidden="true"></div>
+    </div>
+
+    <!-- Meld: the film, full screen -->
+    <div class="sheet tool tool--meld" data-edge="wave8" data-tone="ink" data-bands="wave7:volt" data-at="1.8 2.25" data-fx="sheet" style="--top:0vh">
+      <video class="tool__bleed" id="meldFilm" muted loop playsinline preload="none" poster="../meldsdf/media/tread.webp" data-src="../meldsdf/media/tread.mp4" aria-label="MeldSDF tread study film"></video>
+      <div class="tool__copy tool__copy--tl">
+        <p class="kicker mono" data-at="2 2.25" data-fx="up">One example · Blender modeler · 2026</p>
+        <h3 class="display display--s" data-at="2.02 2.3" data-fx="up">Meld<em>SDF</em></h3>
+        <p class="tool__cap mono" data-at="2.08 2.35" data-fx="up"><i></i>Megagrip tread study · built by an agent from one reference photo</p>
+      </div>
+      <div class="tool__copy tool__copy--br">
+        <p class="tool__line" data-at="2.08 2.35" data-fx="up">I had an idea: use SDFs to speed up shapes like outsoles. So I built a fully agentic tool to do it.</p>
+        <ul class="tool__facts mono" data-at="2.14 2.4" data-fx="up"><li><b>9</b>editable areas</li><li><b>74</b>additions</li><li><b>66</b>cuts</li><li><b>693</b>teeth</li></ul>
+        <a class="btn btn--volt" href="../meldsdf/" target="_blank" rel="noopener" data-at="2.2 2.45" data-fx="up">Open the case study <b>↗</b></a>
+      </div>
+    </div>
+
+    <!-- Meld: the Field Atlas, live -->
+    <div class="sheet tool tool--field" data-edge="crest1" data-tone="ink" data-tone-right="paper" data-bands="crest2:white" data-at="2.9 3.35" data-fx="sheet" style="--top:0vh">
+      <div class="atlas" id="atlas">
+        <div class="atlas__stage">
+          <img id="atlasPoster" src="../meldsdf/media/atlas/gyroid.webp" width="1600" height="1440" loading="lazy" alt="" hidden>
+          <canvas id="atlasCanvas" hidden aria-label="Drag to rotate the field"></canvas>
+        </div>
+        <p class="atlas__title" aria-live="polite"><span class="mono" id="atlasIndex">01 / 07</span><b id="atlasName">Gyroid</b><span class="mono atlas__hint" id="atlasHint">Opening 3D…</span></p>
+        <div class="vpanel vpanel--right" data-vedge="wave6" data-tone="paper" data-vbands="wave4:volt">
+          <p class="kicker mono" data-at="3.1 3.35" data-fx="up">The same idea, live in this page</p>
+          <h3 class="display display--s" data-at="3.12 3.4" data-fx="up">Field <em>Atlas</em></h3>
+          <div class="atlas__group" data-at="3.16 3.42" data-fx="up">
+            <p class="mono atlas__label">Type of field</p>
+            <div class="atlas__picker" id="atlasPicker" role="group" aria-label="Type of field"></div>
+          </div>
+          <div class="atlas__group" data-at="3.2 3.46" data-fx="up">
+            <p class="mono atlas__label">Cross section <output id="atlasCutOut" for="atlasCut">Whole</output></p>
+            <input id="atlasCut" data-param="cut" type="range" min="0" max="90" step="1" value="0" aria-label="Cross section">
+            <div class="atlas__chips" id="atlasCuts" role="group" aria-label="Cross section presets">
+              <button type="button" data-cut="0" aria-pressed="true">Whole</button><button type="button" data-cut="25">25%</button><button type="button" data-cut="50">Center</button><button type="button" data-cut="75">75%</button>
+            </div>
+          </div>
+          <div class="atlas__group atlas__ranges" data-at="3.24 3.5" data-fx="up">
+            <label class="mono" data-range="pitch">Pitch <output></output><input data-param="pitch" type="range" min="6" max="14" step="0.5" value="9"></label>
+            <label class="mono" data-range="wall">Wall <output></output><input data-param="wall" type="range" min="0.6" max="2" step="0.1" value="1.2"></label>
+            <label class="mono" data-range="level">Level <output></output><input data-param="level" type="range" min="-1" max="1" step="0.05" value="0"></label>
+            <label class="mono" data-range="depth" hidden>Depth <output></output><input data-param="depth" type="range" min="1" max="3" step="1" value="2"></label>
+          </div>
+          <div class="atlas__actions" data-at="3.28 3.54" data-fx="up">
+            <button class="btn" type="button" id="atlasShuffle">Shuffle</button>
+            <button class="more mono" type="button" id="atlasReset">Reset</button>
+            <a class="more mono" href="../meldsdf/#atlas" target="_blank" rel="noopener">Case study ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rotoboss -->
+    <div class="sheet tool tool--roto" data-edge="wave5" data-tone="paper" data-tone-left="ink" data-bands="wave3:volt,wave1:ink" data-at="4 4.45" data-fx="sheet" style="--top:0vh">
+      <div class="roto__board"><div class="toolmedia toolmedia--paper" id="rotoMedia"></div></div>
+      <div class="vpanel vpanel--left" data-vedge="crest2" data-tone="ink" data-vbands="crest1:volt">
+        <p class="kicker mono" data-at="4.2 4.45" data-fx="up">Rotoscoping desk · 2026</p>
+        <h3 class="display display--s" data-at="4.22 4.5" data-fx="up">Roto<em>boss</em></h3>
+        <p class="tool__line" data-at="4.28 4.55" data-fx="up">How much of a drawing can I leave out? An agent redraws two heads after Raphael, stroke by stroke.</p>
+        <ul class="tool__facts mono" data-at="4.34 4.6" data-fx="up"><li><b>470</b>pencil strokes</li><li><b>110</b>to read both faces</li><li><b>Every mark</b>an editable curve</li></ul>
+        <p class="roto__count" data-at="4.36 4.62" data-fx="up"><b id="rotoCount">0</b><span class="mono">/ 470 strokes</span></p>
+        <a class="btn btn--volt" href="../rotoboss/" target="_blank" rel="noopener" data-at="4.4 4.65" data-fx="up">Open the case study <b>↗</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 INK ============ -->
+<section class="scene scene--ink" id="ink" data-hold="1.3" data-tone="ink" data-lip="wave7" data-lip-bands="wave5:volt,wave4:white" data-chapter="07 / INK" data-beats="0.15">
+  <div class="stage">
+    <div class="lines ink__lines" data-lines="panel" aria-hidden="true"></div>
+    <div class="tool tool--ink">
+      <div class="tool__copy">
+        <p class="kicker mono" data-at="-0.35 0.05" data-fx="up">Illustration tool · 2026</p>
+        <h2 class="display display--m ink__title" data-at="-0.3 0.1" data-fx="up"><small>Visualization Studio</small><em>INK</em></h2>
+        <p class="tool__line" data-at="-0.22 0.15" data-fx="up">3D product models in. Exploded illustrations, stills and spins out. Agents drive it end to end.</p>
+        <ul class="tool__facts mono" data-at="-0.15 0.2" data-fx="up"><li><b>MCP</b>agent-driven</li><li><b>11</b>tools</li><li><b>3D</b>to illustration</li></ul>
+        <a class="btn btn--volt" href="../ink/" target="_blank" rel="noopener" data-at="-0.05 0.3" data-fx="up">Open the case study <b>↗</b></a>
+      </div>
+      <div class="tool__media" data-at="-0.4 0.2" data-fx="slide-r">
+        <div class="screen" data-screen-edge="seam"><div class="toolmedia" id="inkMedia"></div></div>
+        <div class="screen__bar">
+          <p class="tool__cap mono"><i></i><span id="inkCap">Product demo</span></p>
+          <div class="thumbs inkthumbs" id="inkThumbs" role="group" aria-label="INK views"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 CLOSE ============ -->
+<section class="scene scene--close" id="close" data-hold="0.4" data-tone="ink" data-lip="sweep" data-lip-bands="seam:volt" data-lip-fin="hook:0.44:volt" data-lip-flip data-last data-chapter="08 / Hand back" data-beats="0.05">
+  <div class="stage">
+    <div class="lines close__lines" data-lines="waves" aria-hidden="true"></div>
+    <div class="close__in">
+      <p class="eyebrow mono"><span>Explore</span><span>/</span><span>Enable</span></p>
+      <h2 class="display" data-at="-0.5 0.05" data-fx="lines"><span class="ln"><span>3D Designer</span></span><span class="ln"><span><em>Innovation</em></span></span></h2>
+      <div class="close__links" data-at="-0.2 0.15" data-fx="up">
+        <a class="btn btn--volt" href="../../">All work <b>↗</b></a>
+        <a class="btn btn--ghost" href="../../#fragments">3D fragments <b>↗</b></a>
+        <a class="btn btn--ghost" href="../../cv/">CV <b>↗</b></a>
+        <button class="btn btn--ghost" type="button" id="replay">Back to the top <b>↑</b></button>
+      </div>
+      <p class="close__sig mono">Ken Bechtold · Portland, Oregon</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script type="module" src="bio.js"></script>
+</body>
+</html>

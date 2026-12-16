@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream City Studio — AI & 3D, Portland</title>
+<meta name="description" content="Dream City Studio is a Portland-based AI and 3D company.">
+<meta name="theme-color" content="#27AEA6">
+<link rel="icon" href="logo/app-icon-night.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://dream-city-studio.com/">
+<!-- A copy of the dream-city-studio.com home page, shown inside the Bio presentation (work/bio).
+     Only the opening scene is seen there, so the page is locked to it. Source of truth: the Dream City site. -->
+<style>
+html,body{overflow:hidden!important;height:100%;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+.run,.hero-slip,.hero-tag{display:none!important}
+a{pointer-events:none}
+</style>
+</head>
+<body class="is-loading">
+
+<!-- Preloader: the sun comes up, then stands up into a D -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark" id="loaderMark"></div>
+  <p class="serif loader-note">(one moment — the sun is coming up.)</p>
+  <svg class="loader-edge" viewBox="0 0 1600 40" preserveAspectRatio="none"><path id="loaderEdge"/></svg>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="drop" id="drop" aria-hidden="true"><i></i><span></span></div>
+
+<!-- Running header, as on every page of the film -->
+<header class="run" id="run" data-tone="ink">
+  <a class="run-brand" href="#top" aria-label="Dream City Studio — home">
+    <span class="run-mark" id="runMark"></span><b>Dream City</b>
+  </a>
+  <span class="run-chapter serif" aria-hidden="true"><span id="runChapter">— 01, in which everything is paper</span></span>
+  <nav class="run-nav" aria-label="Primary">
+    <a href="#studio">Studio</a><a href="#work">Work</a><a href="#craft">Craft</a><a href="#hello">Hello</a>
+  </nav>
+  <span class="run-page serif" aria-hidden="true">p. <span id="runPage">1</span></span>
+</header>
+
+<main id="top">
+
+  <!-- 01 PAPER -->
+  <section class="hero" id="hero" data-chapter="01, in which everything is paper" data-tone="ink">
+    <div class="hero-scene" id="heroScene" aria-hidden="true"></div>
+    <h1 class="hero-word" id="heroWord" aria-label="Dream City Studio"></h1>
+    <p class="hero-tag"><span class="fig">fig. 1 — A studio for AI &amp; 3D</span><span class="serif">(Portland, Oregon)</span></p>
+    <a class="slip hero-slip" href="#studio" data-cursor="go"><span class="serif">(scroll, scroll.)</span></a>
+  </section>
+
+  <!-- 02 TYPE -->
+  <section class="type" id="studio" data-chapter="02, in which everything is type" data-tone="ink">
+    <svg class="edge" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path data-scallop/></svg>
+    <svg class="pinwheel" id="pinwheel" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+    <div class="ghost" id="ghost" aria-hidden="true"><span>DREAM</span></div>
+    <span class="cloudword c1" aria-hidden="true">cloud</span>
+    <span class="cloudword c2" aria-hidden="true">cloud</span>
+    <span class="cloudword c3" aria-hidden="true">render</span>
+    <div class="type-copy">
+      <p class="fig" data-reveal>fig. 2 — The studio</p>
+      <p class="manifesto" data-words>We make films, worlds and tools at the seam where <em>generative AI</em> meets <em>precise 3D.</em> Small studio. Big weather. Everything moves.</p>
+      <p class="serif type-aside" data-reveal>(to be continued;)</p>
+    </div>
+    <div class="bands" id="bands" aria-hidden="true">
+      <div class="band b1"><div class="track"><span>ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ </span><span>ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ ai ~ 3d ~ </span></div></div>
+      <div class="band b2"><div class="track rev"><span>render ~ render ~ render ~ render ~ render ~ render ~ render ~ render ~ </span><span>render ~ render ~ render ~ render ~ render ~ render ~ render ~ render ~ </span></div></div>
+      <div class="band b3"><div class="track"><span>dream &amp; build &amp; dream &amp; build &amp; dream &amp; build &amp; dream &amp; build &amp; </span><span>dream &amp; build &amp; dream &amp; build &amp; dream &amp; build &amp; dream &amp; build &amp; </span></div></div>
+      <div class="band b4"><div class="track rev"><span>DREAM CITY · DREAM CITY · DREAM CITY · DREAM CITY · DREAM CITY · </span><span>DREAM CITY · DREAM CITY · DREAM CITY · DREAM CITY · DREAM CITY · </span></div></div>
+      <div class="band b5"><div class="track"><span>pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx </span><span>pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx pdx </span></div></div>
+    </div>
+  </section>
+
+  <!-- 03 PRINT -->
+  <section class="print" id="work" data-chapter="03, in which everything is print" data-tone="ink">
+    <div class="print-pin">
+      <div class="reg r1" aria-hidden="true"></div><div class="reg r2" aria-hidden="true"></div>
+      <div class="chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="print-head">
+        <p class="fig">fig. 3 — Selected work</p>
+        <h2 class="misprint" data-text="Things we made.">Things we made.</h2>
+        <p class="serif print-count"><span id="reelIdx">1</span> of 8</p>
+      </div>
+      <div class="reel" id="reel"></div>
+      <div class="reel-bar" aria-hidden="true"><i id="reelBar"></i></div>
+    </div>
+  </section>
+
+  <!-- 04 LIGHT -->
+  <section class="light" id="craft" data-chapter="04, in which everything is light" data-tone="paper">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="flare" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="light-inner">
+      <p class="fig" data-reveal>fig. 4 — What we do</p>
+      <h2 class="light-title" data-words>Six ways to get <em>there.</em></h2>
+      <ul class="crafts">
+        <li data-reveal data-cursor="✦"><span class="fig">fig. 4a</span><h3>AI film</h3><span class="serif">(directed, not prompted)</span></li>
+        <li data-reveal data-cursor="✦"><span class="fig">fig. 4b</span><h3>3D capture</h3><span class="serif">(the real thing, held still)</span></li>
+        <li data-reveal data-cursor="✦"><span class="fig">fig. 4c</span><h3>Motion design</h3><span class="serif">(letters with mass)</span></li>
+        <li data-reveal data-cursor="✦"><span class="fig">fig. 4d</span><h3>Custom models</h3><span class="serif">(yours, in every frame)</span></li>
+        <li data-reveal data-cursor="✦"><span class="fig">fig. 4e</span><h3>Real-time worlds</h3><span class="serif">(walk around in it)</span></li>
+        <li data-reveal data-cursor="✦"><span class="fig">fig. 4f</span><h3>Studio tools</h3><span class="serif">(we build our own)</span></li>
+      </ul>
+    </div>
+    <p class="slip light-slip serif" aria-hidden="true">(as seen from here, again;)</p>
+  </section>
+
+  <!-- 05 GLASS -->
+  <section class="glass" id="hello" data-chapter="05, in which everything is glass" data-tone="paper">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="glass-inner">
+      <div class="rose" id="rose" aria-hidden="true"></div>
+      <div class="glass-copy">
+        <p class="fig" data-reveal>fig. 5 — Hello</p>
+        <h2 class="glass-title" data-words>Let’s make somewhere <em>new.</em></h2>
+        <a class="mail" href="mailto:hello@dreamcity.studio" data-reveal data-cursor="write">hello@dreamcity.studio</a>
+        <a class="slip glass-slip" href="mailto:hello@dreamcity.studio" data-reveal data-cursor="tap"><span class="serif">(tap, tap.)</span></a>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="foot-word" id="footWord" aria-hidden="true"></div>
+      <div class="foot-row">
+        <span>© 2026 Dream City Studio</span>
+        <span>Portland, Oregon — AI &amp; 3D</span>
+        <span><a href="logo.html">The logo</a><a href="#">Instagram</a><a href="#">Vimeo</a></span>
+        <a href="#top" class="serif">(back to the top.)</a>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script src="js/brand.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -293,7 +293,8 @@ function createProgram(gl) {
   }
 }
 
-export function createAtlasRenderer(canvas, onFailure, onReady) {
+// `livePixels` and `sharpPixels` cap the render width while moving and at rest; a larger stage can raise them.
+export function createAtlasRenderer(canvas, onFailure, onReady, { livePixels = 350, sharpPixels = 688 } = {}) {
   const gl = canvas.getContext('webgl2', {
     alpha: false, antialias: false, depth: false, stencil: false,
   });
@@ -418,8 +419,8 @@ export function createAtlasRenderer(canvas, onFailure, onReady) {
     const { width, height } = canvas.getBoundingClientRect();
     if (width < 2 || height < 2) return;
     try {
-      const scale = refining ? Math.min(window.devicePixelRatio || 1, 1.25, 688 / width)
-        : Math.min(0.88, 350 / width);
+      const scale = refining ? Math.min(window.devicePixelRatio || 1, 1.25, sharpPixels / width)
+        : Math.min(0.88, livePixels / width);
       const w = Math.max(2, Math.round(width * scale));
       const h = Math.max(2, Math.round(height * scale));
       if (canvas.width !== w) canvas.width = w;
